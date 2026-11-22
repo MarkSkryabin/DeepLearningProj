@@ -1,0 +1,1804 @@
+CELL 0 markdown
+# Семинар 2. Полносвязные нейронные сети
+
+От классических моделей к первой нейросети на MNIST, а затем - как сделать её лучше.
+
+> **План занятия**
+> 1. **Базовые подходы** - повторим классификацию на MNIST: логистическая регрессия, дерево решений, градиентный бустинг
+> 2. **Что такое нейросеть** - нейрон, функция активации, функция ошибки, полносвязный слой, глубокое обучение
+> 3. **PyTorch: словарик** - как называются знакомые вещи из sklearn (сам PyTorch мы уже начали изучать на семинаре 1)
+> 4. **Первая нейросеть** - собираем, обучаем и проверяем полносвязную сеть на MNIST
+> 5. **Делаем сеть лучше** - Adam, Dropout и BatchNorm, свой `Dataset`, анализ ошибок, сохранение модели (на датасете FashionMNIST)
+
+CELL 1 markdown
+---
+
+## Часть 1. Базовые подходы на MNIST
+
+> Основная задача семинара - знакомство с построением полносвязной сети на датасете MNIST и закрепление работы с PyTorch. Но начнём мы с того, что поработаем с MNIST и повторим подходы к классификации: логистическую регрессию, градиентный бустинг и деревья решений.
+
+CELL 2 markdown
+### Датасет MNIST
+
+> Будем строить модель для решения задачи классификации рукописных цифр.
+
+CELL 3 markdown
+<img alt="Примеры MNIST" src="[image]" width="800">
+
+CELL 4 markdown
+> 1. **Задача**
+>
+>     * нужно распознать рукописные цифры по их изображениям
+>
+>     * цифр 10, поэтому в нашей задаче классификации 10 классов
+>
+> 2. **Почему MNIST**
+>
+>     * этот набор данных часто используют для демонстрации возможностей алгоритмов машинного и глубинного обучения, потому что на нём довольно просто добиться хорошей точности предсказаний
+
+CELL 5 markdown
+### Библиотеки
+
+CELL 6 code
+import time  # для замера времени
+
+# Импортируем numpy и matplotlib для визуализации данных
+import matplotlib.pyplot as plt
+import numpy as np
+
+CELL 7 code
+import torch  # основная библиотека для нейросетей
+
+# Подгружаем наш набор данных
+from torchvision.datasets import MNIST
+
+# Класс для трансформации изображений
+import torchvision.transforms as transforms
+
+CELL 8 markdown
+### Загрузка датасета и предобработка данных
+
+CELL 9 markdown
+> Воспользуемся датасетом из библиотеки PyTorch, с которой подробнее познакомимся чуть позже. Ранее мы использовали датасет из `sklearn`, но в `sklearn` и PyTorch примеры и их количество могут отличаться. Чтобы результаты были сравнимы, проведём все эксперименты на одной и той же выборке.
+
+CELL 10 markdown
+Код подготовки данных ниже скрыт: здесь загрузка данных - лишь способ получить таблицы `X` и `y` для `sklearn` (каждую картинку вытягиваем в вектор из 784 пикселей). Нужен только результат: формы и пример картинок. Чтобы увидеть код, нажмите «Показать код» в меню ячейки. Как устроены `Dataset`, `DataLoader` и батчи, разберём в части 4 на схеме.
+
+CELL 11 code
+#@title Подготовка данных (код можно не раскрывать)
+# Список преобразований, которые применятся к каждой картинке
+transform_steps = transforms.Compose([
+    transforms.ToTensor(), # Преобразуем в тензор: картинка 28x28 из чисел 0..255 -> тензор 1x28x28 из чисел 0..1
+    transforms.Normalize((0.1307,), (0.3081,)) # Нормализуем: (x - среднее) / std, константы посчитаны по всему MNIST
+])
+
+CELL 12 code
+#@title Подготовка данных (код можно не раскрывать)
+# Загружаем обучающую выборку MNIST, при этом сразу трансформируем в формат torch
+# root - куда сохранить данные, download - скачать, если их ещё нет, train=True - обучающая часть (60 000 картинок)
+train = MNIST(root='data/', download=True, train=True, transform=transform_steps)
+
+CELL 13 code
+#@title Подготовка данных (код можно не раскрывать)
+# Создание генератора для воспроизводимости
+generator = torch.Generator()
+generator.manual_seed(42)  # фиксируем случайность: при каждом запуске разбиение одинаковое
+
+# Выделяем обучающую подвыборку: 50 000 картинок в train_, остальные 10 000 нам здесь не нужны (они в "_")
+train_, _ = torch.utils.data.random_split(train, (50_000, 10_000), generator=generator)
+
+CELL 14 code
+#@title Подготовка данных (код можно не раскрывать)
+# Загружаем тестовую выборку MNIST (train=False - тестовая часть, 10 000 картинок)
+test_ = MNIST(root='data/', download=True, train=False, transform=transform_steps)
+
+CELL 15 code
+#@title Подготовка данных (код можно не раскрывать)
+from torch.utils.data import DataLoader
+
+# Для sklearn нам нужны ВСЕ картинки сразу, поэтому batch_size=len(...): весь набор - один огромный батч
+# (настоящие батчи по 128 штук появятся в части 4)
+train_loader = DataLoader(train_, batch_size=len(train_), shuffle=True, generator=generator)
+test_loader = DataLoader(test_, batch_size=len(test_), shuffle=False)
+
+# next(iter(...)) - достаём первый (и единственный) батч: картинки и их метки
+images_train, labels_train = next(iter(train_loader))
+images_test, labels_test = next(iter(test_loader))
+
+CELL 16 code
+# Форма тензоров: (число картинок, число каналов, высота, ширина) и (число меток,)
+images_train.shape, labels_train.shape
+
+CELL 17 code
+# То же самое для теста
+images_test.shape, labels_test.shape
+
+CELL 18 code
+#@title Подготовка данных (код можно не раскрывать)
+# sklearn ждёт таблицу "объекты x признаки", поэтому каждую картинку 1x28x28 вытягиваем в вектор из 784 чисел (пикселей)
+# .numpy() - sklearn работает с массивами numpy, а не с тензорами torch
+X_train = images_train.view(images_train.shape[0], -1).numpy()  # признаки train
+X_test = images_test.view(images_test.shape[0], -1).numpy()     # признаки test
+y_train = labels_train.numpy()  # ответы (цифры 0..9) для train
+y_test = labels_test.numpy()    # ответы для test
+
+CELL 19 code
+# Рисуем первые 5 картинок из train с их метками
+plt.figure(figsize=(20, 4))
+for index, (image, label) in enumerate(zip(X_train[0:5], y_train[0:5])):
+    plt.subplot(1, 5, index + 1)
+    plt.imshow(np.reshape(image, (28, 28)), cmap=plt.cm.gray)  # вектор из 784 чисел обратно в картинку 28x28
+    plt.title('Training: ' + str(label), fontsize=20);
+
+CELL 20 code
+# Таблица признаков: строка - одна картинка, 784 столбца - яркости пикселей (после нормализации)
+X_train.shape
+
+CELL 21 markdown
+### Логистическая регрессия
+
+CELL 22 code
+from sklearn.linear_model import LogisticRegression
+
+# Создаём модель; random_state фиксирует результат
+clf = LogisticRegression(random_state=42)
+
+CELL 23 code
+%%time
+# Обучаем модель: подбираем веса по обучающей выборке (X - признаки, y - ответы)
+clf.fit(X_train, y_train)
+
+CELL 24 markdown
+#### Точность на тестовой выборке
+
+CELL 25 code
+from sklearn.metrics import accuracy_score
+
+y_pred = clf.predict(X_test)  # предсказываем цифры для тестовых картинок
+accuracy_score(y_test, y_pred)  # доля верных ответов
+
+CELL 26 markdown
+### Задача №1. Дерево решений
+
+CELL 27 code
+from sklearn.tree import DecisionTreeClassifier
+
+# Проведите инициализацию модели и задайте параметр random_state
+dec_tree = DecisionTreeClassifier(random_state=42)
+
+CELL 28 code
+%%time
+# Проведите обучение модели
+dec_tree.fit(X_train, y_train)
+
+CELL 29 markdown
+#### Точность на тестовой выборке
+
+CELL 30 code
+from sklearn.metrics import accuracy_score
+
+# Посчитайте точность
+y_pred = dec_tree.predict(X_test)
+accuracy_score(y_test, y_pred)
+
+CELL 31 markdown
+### Градиентный бустинг
+
+CELL 32 code
+import xgboost as xgb
+
+# Градиентный бустинг над деревьями (XGBoost); seed - для воспроизводимости
+model = xgb.XGBClassifier(seed=42)
+
+CELL 33 code
+%%time
+# Обучаем бустинг; verbose=True - печатает ход обучения
+model.fit(X_train, y_train, verbose=True)
+
+CELL 34 markdown
+#### Точность на тестовой выборке
+
+CELL 35 code
+from sklearn import metrics
+
+# Делаем предсказания с помощью обученной модели
+expected_y = y_test
+predicted_y = model.predict(X_test)
+
+# Выводим результаты тестирования
+print(metrics.classification_report(expected_y, predicted_y))
+print(metrics.confusion_matrix(expected_y, predicted_y))
+
+CELL 36 code
+import seaborn as sns
+
+# Матрица ошибок: строки - настоящая цифра, столбцы - предсказанная, на диагонали - верные ответы
+sns.heatmap(metrics.confusion_matrix(expected_y, predicted_y), annot=True, fmt='g')
+
+CELL 37 markdown
+---
+
+## Часть 2. Что такое нейросеть
+
+### Machine Learning и Deep Learning
+
+CELL 38 markdown
+<img alt="ML и DL" src="[image]" width="800">
+
+CELL 39 markdown
+### От логистической регрессии к нейросети
+
+> Разберём концепции **нейрона**, **полносвязного слоя** и **глубокого обучения**.
+
+CELL 40 markdown
+> **Напомним!** Мы уже обучали логистическую регрессию на MNIST. Оказывается, она - самая простая нейросеть: вход, один слой весов и `softmax`. Если вставить между входом и ответом промежуточные слои, получится то, что мы и называем нейросетью.
+
+<img alt="От логрега к нейросети" src="[image]" width="800">
+
+CELL 41 markdown
+> **Вопрос на подумать:** Логистическая регрессия на MNIST уже дала около 92%. Зачем тогда нужны нейросети?
+
+CELL 42 markdown
+<details>
+<summary><b>Ответ</b> (нажмите, чтобы раскрыть)</summary>
+
+На MNIST разница небольшая: цифры простые. Но линейная модель умеет проводить только «прямые» границы между классами, а скрытые слои с `ReLU` позволяют строить гораздо более гибкие. На сложных данных (фото, текст) разница огромная.
+
+</details>
+
+CELL 43 markdown
+### Нейрон (модель перцептрона)
+
+CELL 44 markdown
+> Простейшая нейросеть состоит из **нейронов (neurons)** - вычислительных узлов.
+
+CELL 45 markdown
+<img alt="Нейрон" src="[image]" width="800">
+
+CELL 46 markdown
+> $Y = f(w_1 \cdot X_1 + w_2 \cdot X_2 + w_3 \cdot X_3)$
+
+CELL 47 markdown
+> 1. **Вход и выход**
+>
+>     * каждый узел принимает на вход числа **input** ($X_1, X_2, X_3$), выполняет над ними арифметическую операцию $f\left(\sum_{i=1}^{n} w_i X_i\right)$ и передаёт результат **output** ($Y$) дальше по сети
+>
+> 2. **Веса**
+>
+>     * $w_1, w_2, w_3$ - параметры нейрона, которые называются **весами (weights)**
+
+CELL 48 markdown
+<img alt="Нейрон на числах" src="[image]" width="800">
+
+CELL 49 markdown
+> **Вопрос на подумать:** Что выдаст нейрон из схемы (веса `0.5`, `1`, `0.4`, смещение `0.1`), если на вход пришло $x = (0,\ 2,\ 1)$?
+
+CELL 50 markdown
+<details>
+<summary><b>Ответ</b> (нажмите, чтобы раскрыть)</summary>
+
+$0 \cdot 0.5 + 2 \cdot 1 + 1 \cdot 0.4 + 0.1 = 2.5$. Число положительное, поэтому `ReLU` его не меняет: на выходе 2.5.
+
+</details>
+
+CELL 51 markdown
+> 1. **Функции активации (activation functions)**
+>
+>     * чтобы добавить к поведению нейрона **нелинейность** (умножение входов $X$ на веса $w$ - линейная операция), то есть усложнить сеть, используют функции активации $f$
+>
+> **Примеры:**
+
+CELL 52 markdown
+<img alt="Функции активации" src="[image]" width="800">
+
+CELL 53 markdown
+> 1. **Функции ошибки (loss functions)**
+>
+>     * чтобы оценить качество работы нейросети и отразить расхождение между ожидаемым и полученным ответами, существуют **функции ошибки**
+>
+> **Примеры:**
+>
+> * **Среднеквадратичная ошибка (регрессия):** $MSE(y,\hat{y}) = (y-\hat{y})^2$
+>
+> * **Логистическая функция ошибки (классификация):** $LogLoss(y,p) = -y\log(p)-(1-y)\log(1-p)$
+
+CELL 54 markdown
+### Полносвязный слой (Linear layer)
+
+CELL 55 markdown
+> 1. **Полносвязные слои (dense, linear)**
+>
+>     * нейроны объединяются в слои; из рассмотренной модели нейрона получаются **dense** (полносвязные) слои: все элементы входных данных связаны с каждым нейроном
+>
+> 2. **Скрытые слои (hidden)**
+>
+>     * слои нейронов между входными и выходными данными называются **hidden** (скрытыми)
+>
+>     * чем больше слоёв, тем **глубже** нейросеть
+
+CELL 56 markdown
+<img alt="Полносвязный слой" src="[image]" width="800">
+
+CELL 57 markdown
+### Глубокое обучение (deep learning)
+
+CELL 58 markdown
+> **Глубокое обучение** - совместное обучение большого числа различных слоёв нейросети.
+>
+> * нейросеть можно строить из множества «блоков» (слоёв), как конструктор
+>
+> * каждый блок может обладать своей архитектурой, независимо вычисляя выходные данные и градиенты
+
+<img alt="Слои как кубики конструктора" src="[image]" width="800">
+
+CELL 59 markdown
+---
+
+## Часть 3. Библиотека PyTorch
+
+CELL 60 markdown
+С PyTorch мы познакомились на семинаре 1: тензоры, автоматическое дифференцирование, простейший цикл обучения. Здесь мы соберём из этих кирпичиков настоящую нейросеть. Чтобы связать новое со знакомым, вот словарик.
+
+### Словарик: sklearn и PyTorch
+
+| В sklearn | В PyTorch |
+|---|---|
+| `model = LogisticRegression()` | собираем модель из слоёв (`nn.Sequential`), выбираем функцию потерь (`criterion`) и оптимизатор |
+| `model.fit(X, y)` | цикл обучения: батч, прямой проход, loss, обратный проход, шаг оптимизатора, и так много эпох |
+| `model.predict(X)` | `model(x)` выдаёт числа для каждого класса (логиты), берём `argmax` |
+| `accuracy_score(...)` | доля совпавших ответов: считаем сами |
+| `random_state=42` | `generator.manual_seed(42)` |
+
+### Слова, которые встретятся дальше
+
+> 1. **Нейрон (neuron)** - формула «взвешенная сумма входов + смещение, затем нелинейность»
+>
+> 2. **Слой (layer)** - много нейронов, которые смотрят на одни и те же входы
+>
+> 3. **Батч (batch)** - небольшая порция данных (у нас 128 картинок), на которой делается один шаг обучения
+>
+> 4. **Эпоха (epoch)** - один полный проход по всем обучающим данным
+>
+> 5. **Функция потерь (loss)** - число, которое показывает, насколько сеть ошиблась; обучение - это уменьшение loss
+>
+> 6. **Градиент (gradient)** - подсказка, в какую сторону и насколько менять каждый вес, чтобы loss стал меньше
+>
+> 7. **Оптимизатор (optimizer)** - тот, кто по градиентам меняет веса (сначала `SGD`, потом `Adam`)
+>
+> 8. **Скорость обучения (learning rate)** - размер шага оптимизатора
+
+CELL 61 markdown
+---
+
+## Часть 4. Первая нейросеть на MNIST
+
+> Как говорили выше, мы будем работать с выборкой рукописных цифр MNIST.
+
+CELL 62 markdown
+### План работы
+
+> 1. **Загрузим** данные для обучения и тестирования
+>
+> 2. **Предобработаем** данные
+>
+> 3. **Создадим** модель для обучения
+>
+> 4. **Обучим** модель
+>
+> 5. **Протестируем** модель
+>
+> 6. **Попробуем улучшить** модель
+
+CELL 63 markdown
+> 1. **Библиотеки**
+>
+>     * `torch` - для работы с нейросетями, `numpy` - для научных вычислений, `matplotlib` - для построения графиков
+>
+> 2. **Модуль `nn`**
+>
+>     * наша сеть будет делать ряд последовательных преобразований входных данных; для этого импортируем модуль `nn` из `torch.nn`: в нём лежат общий класс нейросети `nn.Module`, функции активации, разные виды слоёв и многое другое
+>
+> 3. **Библиотека `torchvision`**
+>
+>     * данные MNIST лежат в `torchvision` - надстройке над PyTorch с дополнительным функционалом для задач компьютерного зрения
+
+Запустим ячейку ниже.
+
+CELL 64 code
+# Импортируем сам torch
+import torch
+# Импортируем модуль со всеми нужными частями нейросети (слои, функции активации, функции потерь)
+from torch import nn
+
+import numpy as np  # научные вычисления
+from matplotlib import pyplot as plt  # графики
+
+import warnings
+warnings.filterwarnings("ignore")  # прячем предупреждения, чтобы не отвлекали
+
+CELL 65 code
+# Создание генератора для воспроизводимости
+generator = torch.Generator()
+generator.manual_seed(42)  # одинаковое разбиение на train / val и одинаковое перемешивание при каждом запуске
+
+CELL 66 markdown
+### Вспомогательные функции (utils)
+
+> Здесь собраны функции, которые облегчат нам работу с данными. В них разбираться не нужно - достаточно запустить ячейку.
+
+CELL 67 code
+def plot_MNIST_samples_grid(image_data, dataset_name='', N=8):
+  """
+    Эта функция строит NxN сэмплов из датасета image_data
+
+    Параметры
+    ----------
+    image_data : array
+        Array of shape
+        (number_of_samples, image_width, image_height, number of channels)
+        with images
+    dataset_name : str
+        Name of dataset to write in the title
+    N : int
+        Size of grid of samples
+  """
+  plt.figure(figsize=(10, 10))
+  data1=image_data[: N * N]
+
+  image_width = image_data.shape[1]
+  image_heigth = image_data.shape[2]
+
+  if len(data1.shape) == 4:
+    image_channels=image_data.shape[3]
+    data1 = data1.reshape(N, N, image_width, image_heigth, image_channels)
+    data1 = np.transpose(data1, (0, 2, 1, 3, 4))
+    data1 = data1.reshape(N * image_width, N * image_heigth, image_channels)
+    plt.imshow(data1)
+
+  elif len(data1.shape) == 3:
+    data1 = data1.reshape(N, N,image_width,image_heigth)
+    data1 = np.transpose(data1, (0, 2, 1, 3))
+    data1 = data1.reshape(N * image_width, N * image_heigth)
+    plt.imshow(data1, cmap='gray')
+  plt.xticks([])
+  plt.yticks([])
+  plt.grid(False)
+  plt.title('First ' + str(N * N) + ' ' + dataset_name + ' samples of training set')
+  plt.show()
+
+def plot_MNIST_samples(image_data, label_data, classes,  N=8):
+  """
+    Эта функция строит N самплов каждого класса из датасета image_data
+
+    Параметры
+    ----------
+    image_data : array
+        Array of shape
+        (number_of_samples, image_width, image_height, number of channels)
+        with images
+    label_data : array
+        Array of shape
+        (number_of_samples, )
+        with labels
+    classes : list
+        list with classes names
+    dataset_name : str
+        Name of dataset to write in the title
+    N : int
+        Number of samples for each class
+  """
+  plt.figure(figsize=(10, N))
+  num_classes = len(classes)
+  for i, y in enumerate(classes):
+      idxs = np.flatnonzero(label_data == y)
+      idxs = np.random.choice(idxs, N, replace=False)
+      for i, idx in enumerate(idxs):
+          plt_idx = i * num_classes + y + 1
+          plt.subplot(N, num_classes, plt_idx)
+          plt.imshow(image_data[idx], cmap='gray')
+          plt.axis('off')
+          if i == 0:
+              plt.title(str(y))
+  plt.show()
+
+from sklearn.metrics import confusion_matrix
+import itertools
+
+def plot_confusion_matrix(
+        cm, classes, normalize=False, title='Confusion matrix', cmap=plt.cm.Blues
+    ):
+    """
+    Эта функция выводит confusion matrix.
+    Нормализация может быть добавлена изменением значения флага
+    `normalize` на `True`
+    """
+    plt.imshow(cm, interpolation='nearest', cmap=cmap)
+    plt.title(title)
+    plt.colorbar()
+    tick_marks = np.arange(len(classes))
+    plt.xticks(tick_marks, classes, rotation=45)
+    plt.yticks(tick_marks, classes)
+
+    if normalize:
+        cm = cm.astype('float') / cm.sum(axis=1)[:, np.newaxis]
+
+    thresh = cm.max() / 2.
+    for i, j in itertools.product(range(cm.shape[0]), range(cm.shape[1])):
+        plt.text(j, i, cm[i, j],
+                 horizontalalignment="center",
+                 color="white" if cm[i, j] > thresh else "black")
+
+    plt.tight_layout()
+    plt.ylabel('True label')
+    plt.xlabel('Predicted label')
+
+def display_errors(errors_index, img_errors, pred_errors, obs_errors):
+    """
+    Эта функция показывает 6 картинок с предсказанными и настоящими классами
+    """
+    n = 0
+    nrows = 2
+    ncols = 3
+    fig, ax = plt.subplots(nrows,ncols,sharex=True,sharey=True)
+    for row in range(nrows):
+        for col in range(ncols):
+            error = errors_index[n]
+            ax[row,col].imshow((img_errors[error]).reshape((28,28)),cmap='gray')
+            ax[row,col].set_title("Predicted label :{}\nTrue label :{}".format(pred_errors[error],obs_errors[error]))
+            n += 1
+    plt.tight_layout()
+
+CELL 68 markdown
+### Шаги 1-2. Загрузка и предобработка данных
+
+> 1. **Загрузка**
+>
+>     * загрузим набор данных из `torchvision` - надстройки над PyTorch
+>
+> 2. **Трансформации**
+>
+>     * в `torchvision` есть разные трансформации изображений, например, перевороты и приближения; мы их импортируем
+>
+>     * сейчас нам нужны две: перевод в тензор PyTorch и нормализация значений
+>
+> 3. **Повторная загрузка**
+>
+>     * MNIST мы уже загружали выше для моделей из `sklearn`; теперь загружаем заново, но уже готовим данные для нейросети: делим на train / val / test и режем на батчи
+
+CELL 69 code
+# Подгружаем наш набор данных
+from torchvision.datasets import MNIST
+
+# Класс для трансформации изображений
+import torchvision.transforms as transforms
+
+CELL 70 markdown
+> 1. **Трансформации**
+>
+>     * создадим переменную, в которой лежат все трансформации
+>
+> 2. **Нормализация**
+>
+>     * в нормализации две константы: `0.1307` и `0.3081` - это **среднее (mean)** и **стандартное отклонение (std)** значений пикселей по всему датасету MNIST (их посчитали один раз заранее)
+>
+>     * для каждого пикселя вычисляется $(x - 0.1307)\,/\,0.3081$: данные сдвигаются к нулю и получают разброс около 1
+>
+>     * на таких данных нейросеть обучается быстрее и стабильнее
+
+CELL 71 code
+# Список преобразований, которые применятся к каждой картинке при обращении к ней
+transform_steps = transforms.Compose([
+    transforms.ToTensor(), # Преобразуем в тензор: картинка 28x28 из чисел 0..255 -> тензор 1x28x28 из чисел 0..1
+    transforms.Normalize((0.1307,), (0.3081,)) # Нормализуем: (x - среднее) / std, константы посчитаны по всему MNIST
+])
+
+CELL 72 markdown
+> Далее при загрузке указываем преобразования данных.
+
+CELL 73 code
+# Загружаем обучающую выборку MNIST, при этом сразу трансформируем в формат torch
+# train - это Dataset: объект, который по номеру возвращает пару (картинка, метка);
+# пока в нём все 60 000 картинок
+train = MNIST(root='data/', download=True, train=True, transform=transform_steps)
+
+CELL 74 markdown
+> Для нейросети нам понадобятся три выборки. У каждой своя роль:
+
+<img alt="Train, val, test" src="[image]" width="800">
+
+CELL 75 markdown
+> **Вопрос на подумать:** Почему число эпох нельзя подбирать по тестовой выборке?
+
+CELL 76 markdown
+<details>
+<summary><b>Ответ</b> (нажмите, чтобы раскрыть)</summary>
+
+Если подгонять настройки под test, мы начинаем «видеть» ответы заранее, и итоговая оценка получается завышенной. Для подбора есть val, а test остаётся честным экзаменом.
+
+</details>
+
+CELL 77 markdown
+> 1. **Разбиение на train и val**
+>
+>     * разделим обучающие данные на train и val с помощью `random_split`: передадим в него объект датасета и размеры двух новых выборок
+>
+>     * он вернёт две переменные класса `Subset` - это надстройка, в которой лежат сами данные без разбиения и индексы соответствующей выборки
+
+CELL 78 code
+# Делим 60 000 картинок на train (50 000) и val (10 000)
+# На выходе два Subset: те же данные, но у каждого свой набор индексов
+train, val = torch.utils.data.random_split(train, (50_000, 10_000), generator=generator)
+
+CELL 79 code
+# train[0] - пара (картинка, метка), поэтому train[0][0] - сама картинка (тензор 1x28x28)
+train[0]
+
+CELL 80 code
+# Загружаем тестовую выборку MNIST
+# test - отдельный Dataset из 10 000 картинок для финальной проверки: на нём мы не подбираем настройки
+test = MNIST(root='data/', download=True, train=False, transform=transform_steps)
+
+CELL 81 code
+# Печатаем описание Dataset (это ещё не батчи, а набор отдельных картинок)
+test
+
+CELL 82 markdown
+> 1. **Что возвращает MNIST**
+>
+>     * MNIST возвращает нам класс, а для решения задачи нужны сами изображения и метки классов; их мы выбираем двумя наборами значений
+>
+>     * `train.dataset.data` - массив со всеми изображениями
+>
+>     * `train.dataset.targets` - массив с метками классов
+>
+> Посмотрим на содержание датасета, вызвав функцию `plot_MNIST_samples`: она строит на одной картинке **N** примеров из `train.dataset.data` для каждого класса.
+
+CELL 83 code
+# Создадим лист с именами классов - цифрами от 0 до 9
+classes = list(range(0, 10))
+# train - это Subset, а исходный MNIST (картинки и метки) лежит в train.dataset
+plot_MNIST_samples(train.dataset.data, train.dataset.targets, classes, N=5)
+
+CELL 84 markdown
+#### Разделение на батчи
+
+> 1. **Зачем нужны батчи**
+>
+>     * для обучения нейросетей данные делят на небольшие подгруппы - **батчи (batches)**
+>
+>     * считать градиент на всех данных выборки вычислительно очень затратно, если вообще реально, поэтому мы берём небольшую подвыборку
+>
+>     * градиент по небольшому батчу - приближённая, но очень дешёвая оценка градиента по всей выборке; каждый раз мы берём новую группу изображений и шаг за шагом приближаемся к хорошему качеству
+>
+> 2. **Размер батча**
+>
+>     * `batch_size` - размер подвыборки, которая используется для одного шага оптимизации; у нас он равен `128`
+>
+>     * [эксперименты](https://arxiv.org/abs/1609.04836) показывают, что `batch_size` в диапазоне $32-512$ в среднем обеспечивает нормальную обобщающую способность нейросети, то есть помогает модели делать лучшие предсказания на новых данных, которых не было в тренировочной выборке
+
+CELL 85 markdown
+> 1. **`DataLoader`**
+>
+>     * сейчас наши данные не разделены на батчи; исправим это с помощью класса `DataLoader`, который позволяет итерироваться по данным, разбитым на части
+>
+>     * именно здесь к данным применится нормализация - в тот момент, когда мы запрашиваем новую порцию картинок
+>
+>     * подвыборка в нашем случае будет состоять из 128 наблюдений
+
+CELL 86 markdown
+> **Что есть что.** `Dataset` хранит данные и по номеру отдаёт одну пару (картинка, метка), `DataLoader` собирает такие пары в батчи, а батч - это то, что в итоге попадает в модель.
+
+<img alt="Dataset, DataLoader и батч" src="[image]" width="800">
+
+CELL 87 code
+from torch.utils.data import DataLoader
+
+# DataLoader берёт Dataset и отдаёт данные батчами по 128 картинок
+# shuffle=True - на каждой эпохе перемешиваем train, чтобы батчи каждый раз были разными
+# generator - чтобы перемешивание было воспроизводимым
+train_loader = DataLoader(train, batch_size=128, shuffle=True, generator=generator)
+# val и test не перемешиваем: нам нужна только точность, порядок не важен
+val_loader = DataLoader(val, batch_size=128, shuffle=False)
+test_loader = DataLoader(test, batch_size=128, shuffle=False)
+
+CELL 88 markdown
+> Посмотрим, что нам возвращает `DataLoader` при итерациях по нему.
+
+CELL 89 code
+# Берём один батч и смотрим на формы
+# image - картинки: (размер батча, каналы, высота, ширина); labels - метки: по одной на каждую картинку
+for image, labels in train_loader:
+  print(image.shape, labels.shape, type(image))
+  break  # останавливаемся после первого батча
+
+CELL 90 markdown
+### Шаг 3. Создание модели для обучения
+
+CELL 91 markdown
+<img alt="Картинка → вектор → сеть" src="[image]" width="800">
+
+CELL 92 markdown
+#### Этапы построения модели
+
+> 1. **`Flatten`**
+>
+>     * сначала растягиваем картинку в длинный вектор слоем `Flatten`
+>
+> 2. **`Linear`**
+>
+>     * потом идёт полносвязный слой: нейроны в следующем слое зависят от всех переменных в предыдущем
+>
+> 3. **`ReLU`**
+>
+>     * далее используем функцию активации `ReLU`
+>
+> 4. **`Linear`**
+>
+>     * потом идёт следующий полносвязный слой, в котором $10$ выходов - по числу классов
+>
+> `ReLU` - стандартный выбор для функции активации нейронов внутри нейросети. Несмотря на простоту функции, эксперименты показывают, что её достаточно для эффективного обучения нейросетей.
+
+CELL 93 markdown
+> Посмотрим, что происходит с данными внутри нашей сети (формы тензоров и число параметров):
+
+<img alt="Размеры внутри сети" src="[image]" width="800">
+
+CELL 94 markdown
+> **Вопрос на подумать:** Что поменяется на схеме, если `batch_size` станет 64 вместо 128? А число параметров?
+
+CELL 95 markdown
+<details>
+<summary><b>Ответ</b> (нажмите, чтобы раскрыть)</summary>
+
+Изменится только первое число во всех формах (128 → 64). Параметры (веса) от размера батча не зависят: их столько же, 468 874.
+
+</details>
+
+CELL 96 markdown
+> **Softmax** - функция активации для выходного слоя нейронов в задачах классификации с числом классов $>2$. Она переводит выходные значения сети в вероятности принадлежности элемента выборки к одному из классов.
+
+CELL 97 markdown
+<img alt="Softmax" src="[image]" width="800">
+
+CELL 98 markdown
+> 1. **Способы построить модель**
+>
+>     * модель в PyTorch можно построить разными способами, например, через наследование классов
+>
+> 2. **Контейнер `nn.Sequential`**
+>
+>     * в нашем случае используем `nn.Sequential`: в него поместим все слои и функции активации, а данные будут проходить через него постепенно, от слоя к слою
+
+CELL 99 code
+# Определение модели: слои идут друг за другом
+model = nn.Sequential(
+      nn.Flatten(),          # картинка 1x28x28 -> вектор из 784 чисел
+      nn.Linear(28*28, 512), # полносвязный слой: 784 числа на входе, 512 нейронов
+      nn.ReLU(),             # функция активации (нелинейность)
+      nn.Linear(512, 128),   # второй скрытый слой: 512 -> 128
+      nn.ReLU(),
+      nn.Linear(128, 10)     # выходной слой: 10 чисел (логитов), по одному на каждый класс; softmax здесь не нужен
+    )
+
+CELL 100 code
+# Печатаем структуру модели
+model
+
+CELL 101 markdown
+> 1. **Модель через класс**
+>
+>     * модель в PyTorch можно создать и по-другому - через класс; в `__init__` нужно прописать все слои
+>
+>     * здесь они сгруппированы в `nn.Sequential`, но их можно задать и через отдельные переменные
+>
+> 2. **Метод `forward`**
+>
+>     * принимает `x` - наши наблюдения; мы обрабатываем их через слои и возвращаем предсказания
+
+CELL 102 code
+class SimpleModel(nn.Module):  # nn.Module - базовый класс для всех моделей PyTorch
+  def __init__(self):
+    super().__init__()
+
+    # В __init__ объявляем слои
+    self.model = nn.Sequential(
+      nn.Flatten(),
+      nn.Linear(28 * 28, 512),
+      nn.ReLU(),
+      nn.Linear(512, 128),
+      nn.ReLU(),
+      nn.Linear(128, 10)
+    )
+
+    # Слои можно задавать например так:
+    # self.lin = nn.Linear(28*28, 128)
+
+  # forward - как данные проходят через модель; вызывается, когда мы пишем model(x)
+  def forward(self, x):
+    y = self.model(x)
+    return y
+
+CELL 103 code
+# Теперь модель нужно инициализировать: создаём объект (веса при этом выбираются случайно)
+model = SimpleModel()
+
+CELL 104 code
+# Структура та же, что у модели выше
+model
+
+CELL 105 markdown
+> (**!!!**) Вы могли заметить, что в нашей модели нет `softmax`. Дело в том, что функция потерь `CrossEntropyLoss` в PyTorch уже включает расчёт вероятностей по классам, то есть `softmax`.
+
+CELL 106 markdown
+> Как сеть узнаёт, насколько она ошиблась? На выходе у неё 10 чисел (логитов). `Softmax` превращает их в вероятности, а cross-entropy смотрит только на вероятность правильного класса:
+
+<img alt="Softmax и cross-entropy" src="[image]" width="800">
+
+CELL 107 markdown
+> **Вопрос на подумать:** Почему перед `CrossEntropyLoss` нельзя добавлять `Softmax` в саму модель?
+
+CELL 108 markdown
+<details>
+<summary><b>Ответ</b> (нажмите, чтобы раскрыть)</summary>
+
+`CrossEntropyLoss` сам применяет softmax (вместе с логарифмом, так надёжнее считается). Если добавить его в модель, softmax применится дважды: loss считается неверно, а обучение идёт хуже.
+
+</details>
+
+CELL 109 markdown
+### Как учится нейросеть
+
+> **Обучение** нейросети - изменение **весов** нейронов при помощи **backpropagation** (обратного распространения ошибки).
+
+CELL 110 markdown
+<img alt="Backpropagation" src="[image]" width="800">
+
+CELL 111 markdown
+#### Алгоритм обучения
+
+CELL 112 markdown
+<img alt="Шаги и эпохи обучения" src="[image]" width="800">
+
+CELL 113 markdown
+> **Подготовительный этап**
+>
+> 1. **Батчи**
+>
+>     * разбить датасет на небольшие части (**батчи**): весь датасет целиком не помещается в память видеокарты, а шаги по небольшим батчам делаются гораздо чаще; мы с вами это уже сделали
+>
+> 2. **Начальные веса**
+>
+>     * задать начальные значения весов нейросети (обычно маленькими случайными числами; есть и специальные схемы, например, **Xavier** - пока можно считать, что это просто «разумный» способ выбрать случайные веса)
+>
+> **Обучение по эпохам**
+>
+> 3. **Эпоха (epoch)**
+>
+>     * обучение производится по **эпохам**: в каждую эпоху в нейросеть по батчам подаётся весь датасет, и пошагово обновляются веса модели
+>
+>     * для каждого батча из датасета (`for batch in dataset`) делаем четыре действия:
+>
+>         1. (**!!!**) обнулить градиенты весов
+>
+>         2. посчитать значение функции потерь на батче
+>
+>         3. обратное распространение ошибки (посчитать градиенты для весов)
+>
+>         4. обновить веса
+>
+> 4. **Остановка**
+>
+>     * обычно обучение повторяется много эпох, пока не будут достигнуты определённые условия (например, пороговое значение количества эпох или точности оптимизируемой метрики)
+
+CELL 114 markdown
+<img alt="Роли выборок и шагов" src="[image]" width="800">
+
+CELL 115 markdown
+> Теперь сам шаг обучения подробно: один батч - четыре действия.
+
+<img alt="Шаг обучения" src="[image]" width="800">
+
+CELL 116 markdown
+> **Вопрос на подумать:** Что произойдёт, если забыть `optimizer.zero_grad()`?
+
+CELL 117 markdown
+<details>
+<summary><b>Ответ</b> (нажмите, чтобы раскрыть)</summary>
+
+Градиенты в PyTorch по умолчанию **накапливаются**: новые прибавятся к старым с предыдущих батчей. Шаг оптимизатора получится по «смеси» градиентов разных батчей, и обучение пойдёт неправильно.
+
+</details>
+
+CELL 118 markdown
+> 1. **Оптимизатор (optimizer)**
+>
+>     * всю работу по изменению весов и градиентов выполняет **оптимизатор**; создадим его и функцию потерь
+>
+>     * в оптимизатор мы должны передать все параметры нашей модели
+>
+>     * функцию потерь принято называть переменной `criterion`
+>
+> 2. **Какой оптимизатор выбрать**
+>
+>     * на семинаре 1 мы разобрали, как устроены `SGD`, `momentum`, `RMSprop`, `Adam` и как выбирать между ними
+>
+>     * сейчас намеренно берём самый простой `SGD` с маленьким `lr`: так хорошо видно, что такое «сеть обучается медленно»
+>
+>     * в части 5 заменим его одной строкой на `Adam` и сравним результат
+
+CELL 119 code
+# Оптимизатор SGD обновляет веса по градиентам; model.parameters() - все веса, которые нужно обновлять
+# lr (learning rate) - размер шага
+optimizer = torch.optim.SGD(model.parameters(), lr=0.001)
+# Функция потерь для классификации (softmax внутри неё уже есть)
+criterion = torch.nn.CrossEntropyLoss()
+
+CELL 120 markdown
+> 1. **GPU**
+>
+>     * GPU позволяют обучать нейросети гораздо быстрее; чтобы их использовать, нужно перенести все наши переменные на GPU
+>
+>     * для начала определим, есть ли он у вас
+
+CELL 121 code
+# cuda - видеокарта, cpu - процессор
+device = ("cuda" if torch.cuda.is_available() else "cpu")
+device
+
+CELL 122 markdown
+> **Осторожно!** Если ячейка выше вывела `cpu`, значит, в Google Colab не выбраны нужные настройки: нужно поменять среду выполнения с CPU на T4. Если вы используете ноутбук локально, то, возможно, у вас нет видеокарты NVIDIA или нужных драйверов `cuda`.
+
+CELL 123 markdown
+> Переведём модель на поддерживаемое устройство. Сами данные мы тоже будем переводить на него, но уже в самом цикле обучения.
+
+CELL 124 code
+# Переносим веса модели на выбранное устройство
+model.to(device)
+
+CELL 125 markdown
+### Шаг 4. Обучение модели
+
+> 1. **Что делаем**
+>
+>     * обучаем модель на заданных данных, указывая число эпох и размер подвыборки
+>
+>     * структура модели уже задана; теперь мы итерируемся по эпохам и батчам, а параметры оптимизируются градиентным спуском
+>
+>     * функция потерь при этом считается только по части полной выборки
+>
+> 2. **Число эпох**
+>
+>     * `num_epochs` - число эпох, то есть сколько раз мы проходим по всей выборке полностью
+>
+>     * количество эпох обычно выбирают так, чтобы метрика качества на валидационной выборке не начала ухудшаться (то есть не произошло переобучения)
+>
+>     * подбор таких гиперпараметров - отдельный класс задач: одна и та же архитектура может давать значительно лучшие или худшие результаты в зависимости от выбранных значений
+
+CELL 126 markdown
+#### Что происходит внутри функций обучения
+
+> 1. **Режимы модели: `model.train()` и `model.eval()`**
+>
+>     * некоторые слои ведут себя по-разному при обучении и при проверке (например, `Dropout`, с которым мы познакомимся в части 5)
+>
+>     * поэтому перед обучением переключаем модель в режим `train`, а перед проверкой - в режим `eval`
+>
+>     * (**!!!**) в нашей сети таких слоёв пока нет, но привычка важна: забытый `model.eval()` на сетях с такими слоями даёт неверную проверку
+>
+> 2. **Проверка без градиентов: `torch.no_grad()`**
+>
+>     * при проверке веса не обновляются, поэтому градиенты считать не нужно
+>
+>     * внутри `with torch.no_grad():` PyTorch их не считает - это быстрее и экономит память
+>
+> 3. **Как считается accuracy внутри цикла**
+>
+>     * `outputs` - 10 чисел (логитов) на каждую картинку; `torch.argmax(outputs, 1)` выбирает номер класса с наибольшим значением
+>
+>     * `(predicted == labels).sum()` - сколько ответов совпало с метками, а `.item()` превращает тензор из одного числа в обычное число Python
+
+CELL 127 code
+# train_step - одна эпоха обучения: проходим по всем батчам train и после каждого обновляем веса
+def train_step(model, train_dataloader, optimizer):
+
+    model.train() # Переводим модель в режим тренировки
+
+    # Сохраняем различные статистики внутри эпохи
+    running_loss = 0.0
+    correct_predictions = 0
+    total_samples = 0
+
+    # Итерация по батчам в датасете
+    for i, data in enumerate(train_dataloader):
+        inputs, labels = data  # один батч: (картинки, метки)
+
+        # Перемещение данных на GPU
+        inputs, labels = inputs.to(device), labels.to(device)
+
+        # Обнуление градиентов.
+        # Без данной строчки, торч просто добавит их к предыдущим
+        optimizer.zero_grad()
+
+        # Прямой проход
+        outputs = model(inputs) # Передаем изображения в модель
+        loss = criterion(outputs, labels) # Считаем функцию потерь
+        loss.backward() # Применяем обратное распространение ошибки
+        optimizer.step() # Делаем шаг обучения
+
+        # Статистика для вывода
+        running_loss += loss.item()
+        predicted = torch.argmax(outputs.data, 1)  # предсказание - класс с наибольшим логитом
+        total_samples += labels.size(0)
+        correct_predictions += (predicted == labels).sum().item()
+
+    # Вычисление среднего значения потерь и точности на эпохе
+    train_accuracy = correct_predictions / total_samples
+    average_loss = running_loss / len(train_dataloader)
+
+    return average_loss, train_accuracy
+
+# val_step - проверка качества: веса не меняются, градиенты не считаются
+def val_step(model, val_dataloader):
+    # Режим тестирования модели на val выборке
+    model.eval()
+
+    # Статистика для тестирования
+    val_correct_predictions = 0
+    val_total_samples = 0
+
+    # Итерация по батчам в валидационном датасете
+    with torch.no_grad():  # Не считаем градиенты, так как это тестирование
+        for i, data in enumerate(val_dataloader):
+            inputs, labels = data
+            inputs, labels = inputs.to(device), labels.to(device)
+
+            # Прямой проход
+            outputs = model(inputs)
+
+            # Статистика для вывода
+            predicted = torch.argmax(outputs.data, 1)
+            val_total_samples += labels.size(0)
+            val_correct_predictions += (predicted == labels).sum().item()
+
+    # Вычисление точности на val выборке
+    val_accuracy = val_correct_predictions / val_total_samples
+    return val_accuracy
+
+
+# train_model - num_epochs раз: обучаем одну эпоху на train, затем проверяем на val
+def train_model(model, train_dataloader, val_dataloader, optimizer, num_epochs=8):
+    #Будем складывать accuracy на каждой эпохе
+    train_accuracy_history = []
+    val_accuracy_history = []
+
+    for epoch in range(num_epochs): # Итерируемся по эпохам
+        # шаг обучения
+        average_loss, train_accuracy = train_step(model, train_dataloader, optimizer)
+        train_accuracy_history.append(train_accuracy)
+
+        #шаг тестирования
+        val_accuracy = val_step(model, val_dataloader)
+        val_accuracy_history.append(val_accuracy)
+
+        # Вывод результатов
+        print(f'Epoch {epoch + 1}/{num_epochs}')
+        print(f'Loss: {average_loss:.4f} | Train Accuracy: {train_accuracy:.4f} | Val Accuracy: {val_accuracy:.4f}')
+
+    return train_accuracy_history, val_accuracy_history
+
+CELL 128 code
+%%time
+# Запускаем обучение: num_epochs проходов по train, после каждого проверяем качество на val
+num_epochs = 13
+train_history, val_history = train_model(model, train_loader, val_loader, optimizer, num_epochs)
+
+CELL 129 markdown
+### Шаг 5. Проверка качества на тестовых данных
+
+> Протестируем модель на тестовой выборке, используя функцию `val_step`.
+
+CELL 130 code
+# Финальная проверка качества на тестовой выборке (модель её не видела)
+val_step(model, test_loader)
+
+CELL 131 markdown
+> **Вопрос на подумать:** Логистическая регрессия дала около 92%, а наша сеть после 13 эпох - около 88%. Значит ли это, что сеть хуже? Что можно сделать?
+
+CELL 132 markdown
+<details>
+<summary><b>Ответ</b> (нажмите, чтобы раскрыть)</summary>
+
+Нет, сеть просто недоучена: learning rate `0.001` у обычного `SGD` очень мал, и loss к 13-й эпохе всё ещё заметно падал. Можно обучать дольше, увеличить learning rate или взять оптимизатор получше (например, `Adam`, как на семинаре 1). Проверим это в части 5.
+
+</details>
+
+CELL 133 markdown
+### Задача №2. Где сеть ошибается?
+
+Найдите картинки из **тестовой** выборки, на которых сеть дала неверный ответ, и нарисуйте 8-10 из них, подписав «истина / предсказание».
+
+Подсказки по шагам:
+
+> 1. **Режим проверки** - переведите модель в режим проверки и посчитайте ответы на тестовых данных без градиентов
+>
+> 2. **Ответ сети** - для каждой картинки это номер класса с наибольшим значением логита
+>
+> 3. **Ошибки** - сравните ответы с метками: нужны только те картинки, где они не совпали
+>
+> 4. **Рисунок** - нарисуйте их так, как мы рисовали цифры раньше
+
+> **Вопрос на подумать:** какие цифры сеть, на ваш взгляд, путает чаще всего? Похожи ли они между собой?
+
+CELL 134 code
+# Ваш код
+model.eval()
+# 1. пройдите по test_loader без градиентов
+# 2. возьмите argmax логитов
+# 3. отберите картинки, где ответ не совпал с меткой
+# 4. нарисуйте их через plt.imshow
+
+CELL 135 markdown
+<details>
+<summary><b>Решение</b> (откройте после того, как попробуете сами)</summary>
+
+```python
+# Ваш код
+model.eval()
+plt.figure(figsize=(20, 4))
+for images, labels in test_loader:
+  images, labels = images.to(device), labels.to(device)
+  outputs        = model(images)
+  predictions    = torch.argmax(outputs.data, 1)
+  errors         = predictions != labels
+  wrong_answers  = predictions[errors]
+  wrong_images   = images[errors]
+
+  for index, image in enumerate(wrong_images):
+    plt.subplot(1, 5, index + 1)
+    plt.imshow(np.reshape(image.cpu().numpy(), (28, 28)), cmap=plt.cm.gray)  # вектор из 784 чисел обратно в картинку 28x28
+    plt.title(str(wrong_answers[index]), fontsize=7);
+
+    if index >= 3: break
+```
+
+</details>
+
+CELL 136 markdown
+---
+
+## Часть 5. Делаем сеть лучше
+
+> Наша сеть из части 4 работает, но результат нас не устроил: после 13 эпох около 88% против 92% у логистической регрессии. В этой части:
+>
+> 1. **Оптимизатор** - заменим `SGD` на `Adam` и посмотрим, что изменится
+>
+> 2. **Новый датасет** - перейдём на FashionMNIST: картинки одежды, задача заметно сложнее цифр
+>
+> 3. **Свой `Dataset`** - как завернуть в PyTorch собственные данные
+>
+> 4. **Dropout и BatchNorm** - два слоя, которые есть почти в любой сети
+>
+> 5. **Анализ результата** - кривые обучения, предсказания, матрица ошибок, сохранение модели
+>
+> 6. **Эксперимент** - что на самом деле дают Dropout и BatchNorm
+
+CELL 137 markdown
+### 5.1. Тот же цикл, другой оптимизатор
+
+> Возьмём ту же архитектуру `SimpleModel`, те же `train_loader` и `val_loader`, те же функции `train_model` и `val_step`. Поменяется ровно одна строка: вместо `SGD` будет `Adam` с `lr=0.001`.
+
+CELL 138 code
+# Новая модель с нуля: иначе мы бы продолжили дообучать уже обученные веса
+model = SimpleModel().to(device)
+
+# Единственное изменение: SGD -> Adam
+optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
+
+train_history, val_history = train_model(model, train_loader, val_loader, optimizer, num_epochs=5)
+
+CELL 139 markdown
+> **Вопрос на подумать:** сравните с обучением `SGD` в части 4. За сколько эпох `Adam` достиг того, чего `SGD` не достиг и за 13? Почему так, если архитектура и данные те же? (подсказка: формулы `Adam` в семинаре 1)
+
+<details>
+<summary><b>Ответ</b> (нажмите, чтобы раскрыть)</summary>
+
+`SGD` делает шаг `lr * градиент`, и при `lr=0.001` шаги просто очень маленькие. `Adam` нормирует шаг для каждого веса на историю его градиентов, поэтому маленький шаг не «застревает», а размер шага примерно один и тот же независимо от масштаба градиента. На MNIST это даёт точность выше 97% за пару эпох. Заодно мы подтвердили: «сеть хуже логистической регрессии» было следствием плохо подобранного оптимизатора, а не слабости самой идеи.
+
+</details>
+
+CELL 140 code
+# Финальная проверка на тесте, как в шаге 5
+val_step(model, test_loader)
+
+CELL 141 markdown
+### 5.2. Новый датасет: FashionMNIST
+
+> 1. **Что это**
+>
+>     * 70 000 чёрно-белых картинок одежды 28x28 и 10 классов (футболка, брюки, пальто, кроссовки и т. д.)
+>
+>     * формат такой же, как у MNIST, поэтому наши функции работают без изменений
+>
+> 2. **Зачем**
+>
+>     * на цифрах любая сеть быстро выходит на 97-98%, и различия между приёмами почти не видны
+>
+>     * на одежде ошибок больше: так проще увидеть, что дают Dropout и BatchNorm, и посмотреть на путаницу между похожими классами (рубашка и футболка)
+>
+> 3. **Что поменяется в коде**
+>
+>     * нормализацию мы здесь не делаем (только `ToTensor`), чтобы не усложнять; для сети с `BatchNorm` это не критично
+
+CELL 142 code
+# Импорты для этой части
+import os
+import pandas as pd
+from torch.utils.data import Dataset, TensorDataset, DataLoader
+from torchvision import datasets
+from torchvision.transforms import ToTensor
+from torchvision.io import read_image
+
+# Обучающая выборка FashionMNIST: 60 000 картинок
+training_data = datasets.FashionMNIST(
+    root="data",         # папка, куда скачаются данные
+    train=True,          # True - обучающая часть, False - тестовая
+    download=True,       # скачать, если ещё нет
+    transform=ToTensor() # картинка -> тензор 1x28x28 из чисел 0..1
+)
+
+# Тестовая выборка: 10 000 картинок
+test_data = datasets.FashionMNIST(root="data", train=False, download=True, transform=ToTensor())
+
+print('train:', len(training_data), '| test:', len(test_data))
+
+CELL 143 code
+# Визуализация примеров из набора данных FashionMNIST
+
+# Создаем словарь для сопоставления числовых меток (0-9) с названиями классов одежды
+labels_map = {
+    0: "T-Shirt",      # футболка
+    1: "Trouser",      # брюки
+    2: "Pullover",     # пуловер
+    3: "Dress",        # платье
+    4: "Coat",         # пальто
+    5: "Sandal",       # сандалии
+    6: "Shirt",        # рубашка
+    7: "Sneaker",      # кроссовки
+    8: "Bag",          # сумка
+    9: "Ankle Boot",   # ботинки
+}
+
+# Создаем объект figure (фигуру) для визуализации размером 8x8 дюймов
+figure = plt.figure(figsize=(8, 8))
+
+# Задаем количество столбцов и строк для сетки изображений (3x3 = 9 изображений)
+cols, rows = 3, 3
+
+# Проходим по каждой позиции в сетке (от 1 до 9)
+for i in range(1, cols * rows + 1):
+    # Генерируем случайный индекс от 0 до размера тренировочного набора
+    sample_idx = torch.randint(len(training_data), size=(1,)).item()
+    
+    # Получаем изображение и его метку по случайному индексу
+    img, label = training_data[sample_idx]
+    
+    # Добавляем подграфик (ячейку) в сетку на позиции i
+    figure.add_subplot(rows, cols, i)
+    
+    # Устанавливаем заголовок подграфика - название класса одежды
+    plt.title(labels_map[label])
+    
+    # Отключаем отображение осей координат для более чистого вида
+    plt.axis("off")
+    
+    # Отображаем изображение: squeeze() убирает лишние размерности, cmap="gray" задает черно-белую цветовую схему
+    plt.imshow(img.squeeze(), cmap="gray")
+
+# Отображаем всю фигуру с 9 изображениями
+plt.show()
+
+CELL 144 markdown
+### 5.3. Свой Dataset
+
+> 1. **Когда нужен**
+>
+>     * для популярных наборов (FashionMNIST, CIFAR и др.) в `torchvision` уже есть готовые классы
+>
+>     * если данные свои, нужно написать класс-наследник `Dataset` и реализовать два метода
+>
+> 2. **Два метода**
+>
+>     * `__len__` - сколько всего объектов
+>
+>     * `__getitem__(idx)` - вернуть объект номер `idx`, обычно пару «признаки, ответ»
+>
+> 3. **Шаблон ниже** рассчитан на случай, когда картинки лежат в папке, а метки - в CSV-файле; здесь мы его не запускаем, он пригодится в проектах и домашних заданиях
+
+CELL 145 code
+# Шаблон: пользовательский класс для работы с набором данных изображений
+class CustomImageDataset(Dataset):  # наследуемся от базового класса torch.utils.data.Dataset
+
+    # Метод инициализации класса - выполняется при создании объекта
+    def __init__(self, annotations_file, img_dir, transform=None, target_transform=None):
+        # annotations_file - путь к CSV-файлу с аннотациями (имена файлов и метки)
+        self.img_labels = pd.read_csv(annotations_file)
+
+        # img_dir - путь к папке с изображениями
+        self.img_dir = img_dir
+
+        # transform - преобразования, которые применяются к изображениям (например, ресайз, нормализация)
+        self.transform = transform
+
+        # target_transform - преобразования, которые применяются к меткам (например, one-hot encoding)
+        self.target_transform = target_transform
+
+    # Метод возвращает общее количество элементов в наборе данных
+    def __len__(self):
+        return len(self.img_labels)
+
+    # Метод получает один элемент данных по индексу idx
+    def __getitem__(self, idx):
+        # Создаем полный путь к изображению: объединяем папку img_dir с именем файла из первого столбца CSV
+        img_path = os.path.join(self.img_dir, self.img_labels.iloc[idx, 0])
+
+        # Загружаем изображение в тензор. ВАЖНО: read_image возвращает целые числа uint8 от 0 до 255,
+        # а модели нужны float32 - поэтому делим на 255 (или используем transform)
+        image = read_image(img_path).float() / 255
+
+        # Получаем метку класса из второго столбца CSV
+        label = self.img_labels.iloc[idx, 1]
+
+        # Если заданы преобразования для изображения - применяем их
+        if self.transform:
+            image = self.transform(image)
+
+        # Если заданы преобразования для метки - применяем их
+        if self.target_transform:
+            label = self.target_transform(label)
+
+        # Возвращаем кортеж из изображения и его метки
+        return image, label
+
+CELL 146 markdown
+Готовый FashionMNIST устроен точно так же: квадратные скобки вызывают `__getitem__`, а `len` вызывает `__len__`.
+
+CELL 147 code
+img, label = training_data[77]  # то же, что training_data.__getitem__(77)
+print(img.shape, label)
+print(len(training_data))      # то же, что training_data.__len__()
+
+CELL 148 markdown
+**Табличные данные.** Если признаки уже лежат в тензоре (например, таблица из pandas), свой класс писать не нужно - есть готовый `TensorDataset`. Он пригодится в домашних заданиях.
+
+CELL 149 code
+X_table = torch.randn(1000, 8)            # 1000 объектов, 8 признаков (например, из df.values)
+y_table = torch.randint(0, 2, (1000,))    # метки классов 0 или 1
+
+table_dataset = TensorDataset(X_table, y_table)
+print('Объектов в датасете:', len(table_dataset))
+
+x0, y0 = table_dataset[0]                 # как и у FashionMNIST: пара (признаки, ответ)
+print('Признаки нулевого объекта:', x0.shape, '| ответ:', y0)
+
+table_loader = DataLoader(table_dataset, batch_size=32, shuffle=True)
+X_batch, y_batch = next(iter(table_loader))
+print('Батч:', X_batch.shape, y_batch.shape)
+
+CELL 150 markdown
+Теперь оборачиваем FashionMNIST в `DataLoader` так же, как делали с MNIST.
+
+CELL 151 code
+BATCH_SIZE = 64  # сколько объектов в одном батче
+
+train_dataloader = DataLoader(training_data, batch_size=BATCH_SIZE, shuffle=True)   # для обучения перемешиваем
+test_dataloader = DataLoader(test_data, batch_size=BATCH_SIZE, shuffle=False)       # для теста не нужно
+
+print('Батчей в одной эпохе обучения:', len(train_dataloader))  # 60000 / 64 ≈ 938
+
+CELL 152 markdown
+### 5.4. Dropout и BatchNorm
+
+> Оба слоя ведут себя по-разному в режиме обучения (`model.train()`) и применения (`model.eval()`). Именно поэтому в части 4 мы приучали себя переключать режим.
+
+CELL 153 markdown
+<img alt="05_train_eval.png" src="[image]" width="800">
+
+CELL 154 markdown
+> 1. **Dropout**
+>
+>     * на обучении случайно зануляет часть нейронов (долю `p`), остальные умножает на `1/(1-p)`
+>
+>     * на применении ничего не делает
+>
+>     * мешает сети «запоминать» обучающие примеры, поэтому уменьшает переобучение
+
+CELL 155 code
+# Создаем слой Dropout с вероятностью отключения нейронов 40% (p=0.4)
+# Dropout - это метод регуляризации, который помогает бороться с переобучением
+dropout = nn.Dropout(p=0.4)
+
+# Создаем случайный тензор 3x7 со значениями от 0 до 1
+x = torch.rand(3, 7)
+
+# Переводим dropout в режим обучения (training mode)
+# В этом режиме нейроны будут случайно отключаться
+dropout.train()
+
+# Выводим исходный тензор
+print('x', x, '\n')
+
+# Выводим тензор, разделенный на 0.6 (1-p) для сравнения
+# Dropout масштабирует оставшиеся значения на 1/(1-p), чтобы сохранить ожидаемую сумму
+print('x/0.6', x / 0.6, '\n')
+
+# Применяем dropout 3 раза - каждый раз отключаются разные нейроны
+# Нулевые значения - это отключенные нейроны, остальные масштабированы
+for _ in range(3):
+    print(dropout(x))
+
+# Переводим dropout в режим тестирования (evaluation mode)
+# В этом режиме dropout не применяется - все нейроны активны
+dropout.eval()
+
+# Проверяем, что в режиме eval тензор не изменяется
+print(dropout(x))
+
+CELL 156 markdown
+`BatchNorm1d` для каждого признака (столбца) вычитает среднее по батчу и делит на стандартное отклонение - после него каждый столбец имеет среднее ≈ 0 и разброс ≈ 1. Это стабилизирует и ускоряет обучение. Затем результат масштабируется и сдвигается обучаемыми параметрами (`weight` и `bias`), которые в начале равны 1 и 0.
+
+CELL 157 code
+# Создаем слой Batch Normalization для 7 признаков
+batch_norm = nn.BatchNorm1d(num_features=7)
+
+# Берём батч из 64 объектов с «неудобным» масштабом: среднее около 5, разброс около 3
+x_bn = torch.randn(64, 7) * 3 + 5
+out = batch_norm(x_bn)  # слой в режиме train: нормирует по статистикам этого батча
+
+print('Среднее по столбцам ДО:   ', x_bn.mean(dim=0).numpy().round(2))
+print('Разброс по столбцам ДО:   ', x_bn.std(dim=0).numpy().round(2))
+print('Среднее по столбцам ПОСЛЕ:', out.mean(dim=0).detach().numpy().round(2))
+print('Разброс по столбцам ПОСЛЕ:', out.std(dim=0).detach().numpy().round(2))
+
+CELL 158 markdown
+### 5.5. Полная сеть с Dropout и BatchNorm
+
+> Соберём сеть для FashionMNIST: `Flatten -> Linear -> ReLU -> BatchNorm -> Dropout -> Linear`.
+
+CELL 159 code
+class NeuralNetwork(nn.Module):
+
+    def __init__(self):
+        super().__init__()
+        self.flatten = nn.Flatten()  # (1, 28, 28) -> 784
+        self.layers = nn.Sequential(
+            nn.Linear(28*28, 100),
+            nn.ReLU(),
+            nn.BatchNorm1d(100),
+            nn.Dropout(0.2),
+            nn.Linear(100, 10)
+        )
+
+    def forward(self, x):
+        x = self.flatten(x)
+        return self.layers(x)  # логиты: softmax не нужен, CrossEntropyLoss сделает его сам
+
+
+model = NeuralNetwork().to(device)
+print(model)
+print('Обучаемых параметров:', sum(p.numel() for p in model.parameters() if p.requires_grad))
+
+CELL 160 markdown
+Теперь оформим обучение и проверку в функции. Они делают то же, что `train_step` и `val_step` выше, но дополнительно возвращают **loss** и accuracy, чтобы мы могли нарисовать кривые.
+
+<details>
+<summary><b>Пояснение: зачем model.train() и model.eval()</b> (нажмите, чтобы раскрыть)</summary>
+
+* `Dropout` при обучении случайно зануляет часть нейронов, а при применении пропускает все.
+* `BatchNorm` при обучении нормирует по статистикам текущего батча и копит «бегущие» среднее и дисперсию, а при применении использует накопленные.
+* `model.train()` и `model.eval()` переключают все такие слои модели в нужный режим.
+* Если забыть `model.eval()` на тесте, предсказания будут «шумными», а качество заниженным и разным от запуска к запуску.
+* `model.eval()` **не** отключает подсчёт градиентов: для этого отдельно нужен `torch.no_grad()`. Обычно на проверке используют оба.
+
+</details>
+
+CELL 161 code
+def train_loop(dataloader, model, criterion, optimizer):
+    """Одна эпоха обучения. Возвращает средний loss и accuracy на обучающих данных."""
+    # Режим обучения: важно, потому что в модели есть BatchNorm и Dropout
+    model.train()
+    size = len(dataloader.dataset)
+    total_loss, correct = 0, 0
+
+    for batch, (X, y) in enumerate(dataloader):
+        X, y = X.to(device), y.to(device)
+
+        # Прогноз и ошибка
+        pred = model(X)
+        loss = criterion(pred, y)
+
+        # Обратный проход и шаг оптимизатора
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+
+        total_loss += loss.item() * len(X)
+        correct += (pred.argmax(1) == y).sum().item()
+
+        if batch % 300 == 0:
+            print(f"loss: {loss.item():>7f}  [{(batch + 1) * len(X):>5d}/{size:>5d}]")
+
+    return total_loss / size, correct / size
+
+
+def test_loop(dataloader, model, criterion):
+    """Проверка на данных без обучения. Возвращает средний loss и accuracy."""
+    # Режим применения: важно, потому что в модели есть BatchNorm и Dropout
+    model.eval()
+    size = len(dataloader.dataset)
+    test_loss, correct = 0, 0
+
+    # torch.no_grad(): на проверке градиенты не нужны - так быстрее и экономнее по памяти
+    with torch.no_grad():
+        for X, y in dataloader:
+            X, y = X.to(device), y.to(device)
+            pred = model(X)
+            test_loss += criterion(pred, y).item() * len(X)
+            correct += (pred.argmax(1) == y).sum().item()
+
+    test_loss /= size
+    correct /= size
+    print(f"Тест: accuracy = {(100 * correct):>0.1f}%, средний loss = {test_loss:>8f}")
+    return test_loss, correct
+
+CELL 162 code
+learning_rate = 1e-3
+epochs = 5
+
+torch.manual_seed(0)
+model = NeuralNetwork().to(device)  # обучаем с нуля
+criterion = nn.CrossEntropyLoss()
+optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
+
+history = {'train_loss': [], 'train_acc': [], 'test_loss': [], 'test_acc': []}
+
+for t in range(epochs):
+    print(f"Эпоха {t + 1}\n-------------------------------")
+    tr_loss, tr_acc = train_loop(train_dataloader, model, criterion, optimizer)
+    te_loss, te_acc = test_loop(test_dataloader, model, criterion)
+    history['train_loss'].append(tr_loss)
+    history['train_acc'].append(tr_acc)
+    history['test_loss'].append(te_loss)
+    history['test_acc'].append(te_acc)
+print("Готово!")
+
+CELL 163 markdown
+Посмотрим на кривые обучения:
+
+CELL 164 code
+ep = range(1, epochs + 1)
+fig, axs = plt.subplots(1, 2, figsize=(13, 4.5))
+
+axs[0].plot(ep, history['train_loss'], 'o-', color='#2f6df0', label='обучение')
+axs[0].plot(ep, history['test_loss'], 'o-', color='#f59e0b', label='тест')
+axs[0].set_title('Функция потерь (CrossEntropy)')
+axs[0].set_ylabel('loss')
+
+axs[1].plot(ep, history['train_acc'], 'o-', color='#2f6df0', label='обучение')
+axs[1].plot(ep, history['test_acc'], 'o-', color='#f59e0b', label='тест')
+axs[1].set_title('Доля правильных ответов (accuracy)')
+axs[1].set_ylabel('accuracy')
+
+for ax in axs:
+    ax.set_xlabel('эпоха')
+    ax.set_xticks(list(ep))
+    ax.grid(alpha=0.3)
+    ax.legend()
+plt.tight_layout()
+plt.show()
+
+CELL 165 markdown
+Не удивляйтесь, если на первых эпохах loss на тесте ниже, чем на обучении: loss на обучении усредняется по ходу эпохи (в начале эпохи модель ещё хуже) и считается с включённым Dropout, а тест - уже обученной моделью в режиме `eval`.
+
+CELL 166 markdown
+### 5.6. Что модель предсказывает
+
+Посмотрим на ответы обученной модели на тестовых картинках: зелёным - верные, красным - ошибки.
+
+CELL 167 code
+model.eval()
+X_test, y_test = next(iter(test_dataloader))  # первые 64 тестовые картинки
+with torch.no_grad():
+    probs = nn.Softmax(dim=1)(model(X_test.to(device))).cpu()
+preds = probs.argmax(dim=1)
+
+fig, axs = plt.subplots(3, 6, figsize=(13, 8.5))
+for ax, i in zip(axs.flat, range(18)):
+    ok = preds[i] == y_test[i]
+    ax.imshow(X_test[i].squeeze(), cmap='gray')
+    ax.set_title(f'{labels_map[preds[i].item()]} ({probs[i].max():.0%})\nправда: {labels_map[y_test[i].item()]}',
+                 color='#16a34a' if ok else '#ef4444', fontsize=10)
+    ax.axis('off')
+plt.suptitle('Предсказание (уверенность) и правильный ответ', fontsize=13)
+plt.tight_layout()
+plt.subplots_adjust(hspace=0.45)
+plt.show()
+
+CELL 168 code
+# Вероятности по классам для одной картинки
+i = 0
+plt.figure(figsize=(9, 3.5))
+colors = ['#16a34a' if k == y_test[i] else '#14b8a6' for k in range(10)]
+plt.bar([labels_map[k] for k in range(10)], probs[i].numpy(), color=colors)
+plt.ylabel('вероятность')
+plt.title(f'Ответ модели для картинки №{i} (правильный класс выделен зелёным: {labels_map[y_test[i].item()]})')
+plt.xticks(rotation=30)
+plt.grid(axis='y', alpha=0.3)
+plt.show()
+
+CELL 169 markdown
+### 5.7. Какие классы модель путает
+
+**Матрица ошибок** (confusion matrix): строка - правильный класс, столбец - предсказанный. На диагонали верные ответы, вне диагонали - ошибки.
+
+CELL 170 code
+model.eval()
+confusion = torch.zeros(10, 10, dtype=torch.long)
+with torch.no_grad():
+    for X, y in test_dataloader:
+        pred = model(X.to(device)).argmax(1).cpu()
+        for t, p in zip(y, pred):
+            confusion[t, p] += 1
+
+names = [labels_map[k] for k in range(10)]
+fig, ax = plt.subplots(figsize=(8.5, 7))
+im = ax.imshow(confusion, cmap='Blues')
+ax.set_xticks(range(10), names, rotation=45, ha='right')
+ax.set_yticks(range(10), names)
+ax.set_xlabel('предсказанный класс')
+ax.set_ylabel('правильный класс')
+for t in range(10):
+    for p in range(10):
+        v = confusion[t, p].item()
+        ax.text(p, t, v, ha='center', va='center', fontsize=8.5,
+                color='white' if v > confusion.max() / 2 else '#1f2937')
+ax.set_title('Матрица ошибок на тестовой выборке')
+plt.colorbar(im, fraction=0.046)
+plt.tight_layout()
+plt.show()
+
+CELL 171 markdown
+Чаще всего модель путает похожие вещи: рубашку (Shirt), футболку (T-Shirt), пуловер (Pullover) и пальто (Coat). Брюки, сумки и обувь распознаются почти без ошибок.
+
+CELL 172 markdown
+### 5.8. Сохранение модели
+
+CELL 173 code
+# Сохраняем веса обученной модели в файл 'model_weights.pth'
+# state_dict() возвращает словарь с параметрами модели (веса и смещения всех слоев)
+# Этот способ является предпочтительным, так как сохраняет только параметры, а не всю структуру
+torch.save(model.state_dict(), 'model_weights.pth')
+
+# Альтернативный способ: сохранение всей модели целиком
+# Этот метод сохраняет и структуру, и параметры, но менее гибкий
+#torch.save(model, 'model.pth')
+
+CELL 174 markdown
+<details>
+<summary><b>Пояснение: state_dict или модель целиком</b> (нажмите, чтобы раскрыть)</summary>
+
+* `model.state_dict()` - это обычный словарь «имя параметра → тензор» (веса, bias, а также `running_mean`/`running_var` у BatchNorm). Сохраняются **только числа**.
+* Чтобы загрузить такие веса, нужен код класса модели: создаём объект `NeuralNetwork()` и вызываем `model.load_state_dict(...)`. Это надёжно: файл не зависит от того, как устроен ваш код, и его можно открыть в другой версии проекта.
+* `torch.save(model, ...)` сохраняет объект целиком через `pickle`. Это хрупко: файл «помнит», где лежал класс модели, и может не открыться, если код переименовали или перенесли. Кроме того, загружать такие файлы из неизвестных источников небезопасно - при распаковке может выполниться чужой код.
+* Если модель обучали на видеокарте, а загружаете на компьютере без неё, используйте `torch.load(path, map_location='cpu')`.
+
+</details>
+
+CELL 175 code
+# Создаем новый экземпляр модели NeuralNetwork со случайными весами
+# Это необученная модель, чтобы продемонстрировать разницу в качестве
+model = NeuralNetwork().to(device)
+
+# Запускаем тестирование необученной модели на тестовых данных
+# Ожидаем низкую точность (~10%), так как веса случайные
+test_loop(test_dataloader, model, criterion)
+
+CELL 176 code
+# Загружаем сохраненные веса из файла 'model_weights.pth' в нашу модель
+# load_state_dict() подгружает параметры в существующую структуру модели
+model.load_state_dict(torch.load('model_weights.pth', map_location=device))
+
+# Тестируем модель с загруженными весами
+# Ожидаем ту же точность, что и после обучения, так как веса обученные
+test_loop(test_dataloader, model, criterion)
+
+CELL 177 markdown
+### 5.9. Эксперимент: что дают Dropout и BatchNorm?
+
+Чтобы переобучение было хорошо видно, обучим сети на **маленькой** части данных (5 000 картинок) много эпох. Сравним три варианта:
+
+* без регуляризации: `Linear → ReLU → Linear`;
+* с Dropout: `Linear → ReLU → Dropout → Linear`;
+* наша сеть: `Linear → ReLU → BatchNorm → Dropout → Linear`.
+
+Переобучение выглядит так: loss на обучении продолжает падать, а на тесте начинает **расти** - модель запоминает обучающие картинки вместо того, чтобы учиться обобщать.
+
+CELL 178 code
+def make_model(use_bn, dropout_p):
+    layers = [nn.Flatten(), nn.Linear(28*28, 100), nn.ReLU()]
+    if use_bn:
+        layers.append(nn.BatchNorm1d(100))
+    if dropout_p > 0:
+        layers.append(nn.Dropout(dropout_p))
+    layers.append(nn.Linear(100, 10))
+    return nn.Sequential(*layers).to(device)
+
+
+small_train = torch.utils.data.Subset(training_data, range(5000))
+small_loader = DataLoader(small_train, batch_size=BATCH_SIZE, shuffle=True)
+n_epochs_small = 30
+
+configs = {
+    'без регуляризации': dict(use_bn=False, dropout_p=0.0),
+    'Dropout': dict(use_bn=False, dropout_p=0.2),
+    'BatchNorm + Dropout': dict(use_bn=True, dropout_p=0.2),
+}
+
+curves = {}
+for name, cfg in configs.items():
+    torch.manual_seed(0)
+    net = make_model(**cfg)
+    opt = torch.optim.Adam(net.parameters(), lr=1e-3)
+    tr_hist, te_hist = [], []
+    for epoch in range(n_epochs_small):
+        net.train()
+        for X, y in small_loader:
+            X, y = X.to(device), y.to(device)
+            opt.zero_grad()
+            loss = criterion(net(X), y)
+            loss.backward()
+            opt.step()
+        net.eval()
+        with torch.no_grad():
+            tr_hist.append(np.mean([criterion(net(X.to(device)), y.to(device)).item() for X, y in small_loader]))
+            te_hist.append(np.mean([criterion(net(X.to(device)), y.to(device)).item() for X, y in test_dataloader]))
+    curves[name] = (tr_hist, te_hist)
+    best = int(np.argmin(te_hist))
+    print(f'{name:>20}: loss на тесте - лучший {te_hist[best]:.3f} (эпоха {best + 1}), в конце {te_hist[-1]:.3f}; '
+          f'loss на обучении после 3 эпох {tr_hist[2]:.3f}')
+
+CELL 179 code
+colors = {'без регуляризации': '#ef4444', 'Dropout': '#2f6df0', 'BatchNorm + Dropout': '#7c5cff'}
+ep = range(1, n_epochs_small + 1)
+fig, axs = plt.subplots(1, 2, figsize=(13, 4.5))
+for name, (tr_hist, te_hist) in curves.items():
+    axs[0].plot(ep, tr_hist, color=colors[name], label=name)
+    axs[1].plot(ep, te_hist, color=colors[name], label=name)
+    best = int(np.argmin(te_hist))
+    axs[1].scatter([best + 1], [te_hist[best]], color=colors[name], zorder=3)
+axs[0].set_title('loss на обучении')
+axs[1].set_title('loss на тесте (точка - лучшая эпоха)')
+for ax in axs:
+    ax.set_xlabel('эпоха')
+    ax.set_ylabel('loss')
+    ax.grid(alpha=0.3)
+    ax.legend()
+plt.suptitle('Обучение на 5 000 картинках', fontsize=13)
+plt.tight_layout()
+plt.show()
+
+CELL 180 markdown
+**Что видно на графиках:**
+
+* **Dropout** - настоящий регуляризатор: loss на тесте у него самый низкий и растёт медленнее всего, переобучение слабее.
+* **BatchNorm** в первую очередь **ускоряет** обучение: loss на обучении падает быстрее всех. Но от переобучения он сам по себе не спасает: на маленькой выборке модель с ним переобучается даже раньше - лучший результат на тесте достигается за несколько эпох, а дальше loss на тесте растёт.
+* Итог: BatchNorm нужен для быстрого и стабильного обучения (особенно в глубоких сетях), а с переобучением борются Dropout, weight decay, увеличение данных и **ранняя остановка** - когда берём модель из той эпохи, где качество на отложенных данных было лучшим.
+
+CELL 181 markdown
+### Попробуйте сами
+
+1. Увеличьте число нейронов в скрытом слое со 100 до 512. Как изменилось качество на тесте и скорость обучения?
+2. Добавьте второй скрытый слой. Стало ли лучше?
+3. Поменяйте `learning_rate` на `1e-1` и `1e-5`. Что происходит с кривыми обучения?
+4. Уберите `model.eval()` из `test_loop` и запустите проверку несколько раз. Почему результаты отличаются от запуска к запуску?
+5. Замените `Adam` на `SGD` с `lr=0.01` и на `SGD` с `momentum=0.9`. Как изменились кривые? (вспомните семинар 1)
+6. Добавьте `nn.Softmax(dim=1)` в конец модели и обучите заново. Как изменилось качество? (подсказка: объяснение про `CrossEntropyLoss` в шаге 3)

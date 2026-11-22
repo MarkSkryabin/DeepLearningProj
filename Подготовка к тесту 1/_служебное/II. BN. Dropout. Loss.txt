@@ -1,0 +1,119 @@
+PAGE 1
+Занятие IIНормализация. Регуляризация. Функции потерь
+
+PAGE 2
+Chapter I. 
+Normalization in DL
+
+PAGE 3
+x1
+x2
+x3
+w1,1
+w1,2
+w1,3
+LinearActivation  function
+ Batch 
+Norm
+Linear
+Activation  
+function
+Batch 
+Norm
+ReLU 
+Sigmoid 
+Tahn 
+GeLU
+Normalization/ idea
+
+PAGE 4
+Linear
+Activation  
+function
+Batch 
+Norm
+Normalization/ revising ML
+How it was in 
+Standard Scaler?
+
+PAGE 5
+Linear
+Activation  
+function
+Batch 
+Norm
+ Normalize
+Normalization/ revising ML
+How it was in 
+Standard Scaler?
+
+PAGE 6
+Linear
+Activation  
+function
+Batch 
+Norm
+Before Norm
+After Norm
+Normalization/ why it matters?
+
+PAGE 7
+BatchNorm/ scrutinising the concept 
+
+PAGE 8
+BatchNorm/ scrutinising the concept 
+
+PAGE 9
+γ⋅BNorm(σ(W1x+b1))+β
+BatchNorm/ training phase
+
+PAGE 10
+4. Batch-Norm
+Formula
+Vector Shapes
+
+PAGE 11
+Linear
+Activation  
+function
+Batch 
+Norm
+Normalize
+Denormalize
+Normalization/ revising ML
+How BN affects hidden 
+features distribution?
+
+PAGE 12
+4. Batch-Norm
+Inference Phase
+Training Phase
+
+PAGE 13
+Не одним BatchNorm богаты!
+
+PAGE 14
+Chapter II. 
+Regularization in DL
+
+PAGE 15
+
+
+PAGE 16
+5. DropOut
+Linear
+Activation  
+function
+Batch 
+Norm
+DropOut
+from torch import nn 
+model = nn.Sequential( 
+nn.Linear(input, hidden), 
+nn.ReLU(), 
+nn.BatchNorm(hidden), 
+nn.Dropout(p=0.4) 
+)
+
+PAGE 17
+5. DropOut

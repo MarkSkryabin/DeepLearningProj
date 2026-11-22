@@ -1,0 +1,1001 @@
+CELL 0 markdown
+# Семинар №1
+
+## <center>Введение в `PyTorch`</center>
+
+> **Тензоры**
+>    * Тензоры - это специализированная структура данных, по сути это массивы и матрицы. Тензоры очень похожи на массивы `numpy.array`. В `PyTorch` мы используем тензоры для кодирования входных и выходных данных модели, а также параметров модели - `torch.tensor`.
+>    * Тензор можно **создать напрямую** из каких-то данных - нам подходят **списки с числами**. Если у вашего списка есть какой-то уровень вложенности, то должны **совпадать размерности** у всех вложенных списков
+>    * Мы создаем тензор из `numpy.array` с помощью `torch.from_numpy`, они делят между собой память, где лежат их данные и, соответственно, при изменении тензора меняется numpy массив и наоборот
+>    * Можем создать тензор со **случайными или константными** значениями:
+>       *  `torch.rand(shape)` - равномерно распределённые числа из [0, 1) размерности shape
+>       * `torch.ones(shape)` - тензор единиц; `torch.zeros(shape)` - тензор нулей
+>       * `torch.randn(shape)` - тензор значений из нормального распределения
+>       * `torch.randint(low, high, shape)` - тензор целых чисел из промежутка [low, high)
+
+> **Размерность тензора**
+>    * У тензора есть какой-то размер, какая форма. Первое с чем нужно определиться, какой размерности тензор - количество осей у него: `dim` (аналог axis в numpy).
+>    * Получить доступ к размеру уже созданного тензора - метод `.shape`
+
+CELL 1 markdown
+<img alt="01_tensor_dims.png" src="[image]" width="800">
+
+CELL 2 code
+# импортируем библиотеки
+import torch
+import numpy as np
+
+# создаем из списка
+new_list = [1, 2, 3, 4]
+print(f'From list {new_list} to {torch.tensor(new_list)}')
+
+# создаем из вложенных списков
+new_list = [
+    [[1, 2], [3, 4], [8, 9]], 
+    [[5, 6], [7, 8]]
+]
+print(f'From list {new_list[0]} to \n{torch.tensor(new_list[0])}')
+
+# если длины вложенных списков не совпадают, тензор создать нельзя
+try:
+    torch.tensor(new_list)
+except ValueError as e:
+    print('\nОшибка:', e)
+
+CELL 3 code
+# из np.array в torch.tensor 
+new_array  = np.array([[1, 2], [3, 4]])
+new_tensor = torch.from_numpy(new_array)
+print(f'From array \n{new_array} to \n{new_tensor}\n')
+
+# из torch.tensor в np.array
+print(f'From \n{new_tensor} to array \n{new_tensor.numpy()}\n')
+
+# from_numpy НЕ копирует данные: тензор и массив смотрят в одну и ту же память
+new_array[0, 0] = 100
+print(f'Изменили массив - изменился и тензор:\n{new_tensor}')
+
+CELL 4 code
+# массив констант
+print(f'Consists of ones \n{torch.ones((3, 2))}\n\n Consists of zeros \n{torch.zeros((2, 3))}\n')
+
+# массив случайных чисел
+print(f'Random values [0, 1] \n{torch.rand((2, 2))}\n\n Random integers \n{torch.randint(-3, 3, (2, 4))}')
+
+CELL 5 code
+print(f'Shape of tensor {new_tensor.shape} № of dimensions {new_tensor.dim()}')
+
+CELL 6 markdown
+> **Работа с размерностями тензора**
+>
+>    * `tensor.ravel()` - «вытягивает» тензор в одномерный (flatten)
+>
+>    * `tensor.reshape(new_shape)` - те же элементы в новой форме. Одно из измерений можно указать как -1, тогда PyTorch вычислит его сам
+>
+>    * `torch.cat(tensors, dim=)` - склеивает тензоры вдоль уже существующей оси `dim`
+>
+>    * `torch.stack(tensors, dim=)` - складывает тензоры «стопкой» вдоль новой оси
+>
+>    * `tensor.squeeze()` - убирает все оси размера 1
+>
+>    * `tensor.unsqueeze(i)` - добавляет ось размера 1 в позицию `i`
+
+CELL 7 markdown
+<img alt="02_shape_ops.png" src="[image]" width="800">
+
+CELL 8 code
+# Форма тензора при unsqueeze и cat:
+# (4, 5); (10, 4, 5) -unsqueeze> (1, 4, 5); (10, 4, 5) -cat> (11, 4, 5)
+
+CELL 9 code
+c = 2
+h = 3
+w = 4
+
+shape = (c, h, w)
+
+image_tensor = torch.rand(shape)
+
+print(f'Shape of image {image_tensor.shape}')
+print(f'Ravel method {image_tensor.ravel().shape} = c * h * w = {c * h * w}')  # flatten
+print(f'Reshaped tensor \n{image_tensor.reshape(2, -1).shape}')
+
+CELL 10 code
+x = torch.randn((10, 3, 100, 100))
+z = torch.randn((20, 3, 100, 100))
+y = torch.cat((x, z), dim=0)
+print(y.shape)
+
+CELL 11 code
+x = torch.randn((3, 100, 100))
+print(f'Stack shape {torch.stack((x, x, x, x, x, x, x), dim=3).shape}')
+
+CELL 12 code
+x = torch.randn((4, 5))  # 4 строчки, 5 столбцов
+print(torch.stack((x, x), dim=0).shape)  # 2 таблицы по 4 строчки и 5 столбцов
+
+CELL 13 code
+print(torch.stack((x, x), dim=1).shape) # 4 таблицы по 2 строчки и 5 столбцов
+
+CELL 14 code
+print(torch.stack((x, x), dim=2).shape) # 4 таблицы по 2 строчки и 5 столбцов
+
+CELL 15 markdown
+> **Типы данных**
+
+CELL 16 code
+tensor = torch.tensor([1.5, 2.2, 3.7, 4.9])
+print('Initial tensor', tensor)
+print('Type of tensor data', tensor.dtype)
+print('Float16 type', tensor.to(torch.float16))
+print('Int32 type', tensor.to(torch.int32))  # дробная часть отбрасывается, а не округляется: 3.7 -> 3
+
+CELL 17 markdown
+<details>
+<summary><b>Пояснение: ошибка «mat1 and mat2 must have the same dtype»</b> (нажмите, чтобы раскрыть)</summary>
+
+* numpy и pandas по умолчанию хранят дробные числа в типе **`float64`**, а `torch.from_numpy` и `torch.tensor` этот тип сохраняют.
+* Параметры слоёв PyTorch (`nn.Linear` и др.) по умолчанию создаются в **`float32`**.
+* Смешивать тензоры разных типов в одной операции PyTorch не умеет, поэтому модель падает с ошибкой `mat1 and mat2 must have the same dtype`.
+
+**Как исправить:** переводить данные в `float32` при создании тензора:
+
+```python
+X = torch.tensor(X_np, dtype=torch.float32)   # или torch.from_numpy(X_np).float()
+y = torch.tensor(y_np, dtype=torch.float32)
+```
+
+Метки классов для классификации, наоборот, должны быть целыми: `torch.long`.
+
+**Почему именно `float32`:** он занимает вдвое меньше памяти, считается быстрее (особенно на GPU), а его точности для нейросетей хватает.
+
+</details>
+
+CELL 18 code
+# @title Демонстрация: float64 против float32
+import numpy as np
+import torch
+
+X_np_demo = np.random.randn(5, 3)             # numpy по умолчанию создаёт float64
+X_demo = torch.from_numpy(X_np_demo)
+layer_demo = torch.nn.Linear(3, 1)            # веса слоя - float32
+
+print('dtype данных:', X_demo.dtype)
+print('dtype весов: ', layer_demo.weight.dtype)
+
+try:
+    layer_demo(X_demo)
+except RuntimeError as e:
+    print('Ошибка:', e)
+
+print('После .float():', layer_demo(X_demo.float()).shape)   # теперь всё работает
+
+CELL 19 markdown
+> **GPU vs CPU**
+>
+>    * Нельзя делать совместные операции между тензорами на разных устройствах
+>    * Не все методы DL поддерживают обработку тензоров на GPU
+
+CELL 20 code
+device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
+print('Device', device)
+print('Cuda is available', torch.cuda.is_available())
+
+CELL 21 code
+tensor = torch.tensor([15, 22, 37, 49], device=device)
+print('Tensor on device', tensor)
+
+CELL 22 code
+print(torch.tensor([15, 22, 37, 49]).to(device))
+print(torch.tensor([15, 22, 37, 49]).cpu())
+
+CELL 23 markdown
+> **Операции с тензорами**
+
+CELL 24 code
+a = torch.rand(2, 3)
+b = torch.rand(2, 3)
+a, b
+
+CELL 25 code
+print('Sum\n', a + b)
+print('Sum\n', torch.add(a, b))
+print('-----')
+print('Difference\n', a - b)
+print('Difference\n', torch.sub(a, b))
+print('-----')
+print('Product\n', a * b)
+print('Product\n', torch.mul(a, b))
+
+CELL 26 code
+a = torch.rand(2, 3)
+b = torch.rand(3, 4)
+c = torch.rand(5, 5)
+
+a, b, c
+
+CELL 27 code
+# матричные операции
+
+print(a @ b, (a @ b).shape, '\n')
+print(torch.matmul(a, b), torch.matmul(a, b).shape, '\n')
+print(c.trace(), '\n')
+print(c.exp())
+
+CELL 28 markdown
+> **Индексация, агрегации и broadcasting**
+>
+>    * Индексация и срезы работают как в numpy: `x[0]`, `x[:, 1]`, `x[x > 5]`
+>    * Агрегации `sum`, `mean`, `max`, `argmax` считаются по всему тензору или вдоль оси `dim`
+>    * **Broadcasting**: если у тензоров разные формы, оси размера 1 «растягиваются». Это удобно, но может незаметно сломать подсчёт ошибки - см. картинку ниже
+
+CELL 29 code
+x = torch.arange(12).reshape(3, 4).float()
+x
+
+CELL 30 code
+print('Нулевая строка:', x[0])
+print('Первый столбец:', x[:, 1])
+print('Элементы больше 5:', x[x > 5])
+
+CELL 31 code
+print('Сумма по столбцам (dim=0):', x.sum(dim=0))
+print('Среднее по строкам (dim=1):', x.mean(dim=1))
+print(torch.max(x, dim=1))
+print('Индекс максимума в каждой строке:', x.argmax(dim=1))
+
+CELL 32 code
+x
+
+CELL 33 code
+# broadcasting: вектор (4,) прибавляется к каждой строке матрицы (3, 4)
+print(x + torch.tensor([100, 200, 300, 400]))
+
+CELL 34 code
+# ловушка: столбец (4, 1) минус вектор (4,) - получится матрица (4, 4)!
+y_pred = torch.rand(4, 1)
+y_true = torch.rand(4)
+print((y_pred - y_true).shape)          # torch.Size([4, 4]) - совсем не то, что хотели
+print((y_pred.squeeze() - y_true).shape)  # torch.Size([4]) - правильно
+
+CELL 35 markdown
+<img alt="03_broadcasting.png" src="[image]" width="800">
+
+CELL 36 markdown
+> **Автоматическое дифференцирование**
+>
+>    * **Пример №1**
+
+CELL 37 markdown
+<img alt="04_autograd_graph.png" src="[image]" width="800">
+
+CELL 38 code
+# y = sum(x @ w.T * v)
+x = torch.rand(5)  # один объект из 5 признаков
+w = torch.rand(3, 5, requires_grad=True)  # матрица весов первого слоя для 3 нейронов, обрабатывающих каждый 5 признаков
+
+CELL 39 code
+z = x @ w.T
+print(f'Выход 3 нейронов: {z}')
+
+CELL 40 code
+v = torch.rand(3, requires_grad=True)
+y = torch.sum(z * v)
+
+print(f'Итоговый результат функции sum(x @ w.T * v): {y}')
+
+CELL 41 code
+loss = (y - 2) ** 2
+print(f'Значение ошибки: {loss}')
+
+CELL 42 markdown
+<details>
+<summary><b>Пояснение: что такое grad_fn, .item() и .detach()</b> (нажмите, чтобы раскрыть)</summary>
+
+* **`grad_fn=<MeanBackward0>`** в выводе - это «ярлык» операции, которой был получен тензор (здесь - `mean`). По цепочке таких ярлыков PyTorch идёт назад при `backward()`. `grad_fn` есть только у тензоров, которые посчитаны из тензоров с `requires_grad=True`. У тензоров, которые мы создали сами (листьев графа), `grad_fn = None`.
+* **`.item()`** достаёт число из тензора с одним элементом как обычный питоновский `float`. Нужен для печати и логов, например `loss_history.append(loss.item())`. Если складывать в список сам тензор `loss`, вместе с ним в памяти останется весь граф вычислений.
+* **`.detach()`** возвращает тензор с теми же данными, но «отцепленный» от графа: без `grad_fn` и без `requires_grad`. Нужен, например, чтобы перевести тензор в numpy или нарисовать график: `w.detach().numpy()`. Просто `w.numpy()` у тензора с `requires_grad=True` вызывает ошибку.
+
+</details>
+
+CELL 43 code
+# @title Демонстрация: grad_fn, .item() и .detach()
+import torch
+
+w_demo = torch.randn(3, requires_grad=True)
+loss_demo = (w_demo ** 2).mean()
+
+print(loss_demo)                                        # tensor(..., grad_fn=<MeanBackward0>)
+print('grad_fn у loss:', loss_demo.grad_fn)
+print('grad_fn у листа w:', w_demo.grad_fn)
+print('.item():', loss_demo.item(), type(loss_demo.item()))
+
+try:
+    w_demo.numpy()
+except RuntimeError as e:
+    print('Ошибка:', e)
+
+print('.detach().numpy():', w_demo.detach().numpy())
+
+CELL 44 code
+# PyTorch предупредит, что z - не лист графа: у промежуточных тензоров градиент не сохраняется
+print(f'{x.grad=}\n')
+print(f'{w.grad=}\n')
+print(f'{z.grad=}\n')
+print(f'{v.grad=}\n')
+
+CELL 45 code
+loss.backward()
+print(f'{x.grad=}\n')
+print(f'{w.grad=}\n')
+print(f'{z.grad=}\n')
+print(f'{v.grad=}\n')
+
+CELL 46 markdown
+>    * **Пример №2**
+
+CELL 47 code
+a = torch.rand(1, requires_grad=True)
+b = torch.rand(1, requires_grad=True)
+print(a)
+print(b)
+
+CELL 48 code
+loss = (a - b)
+print(loss)
+
+CELL 49 code
+print(f'{a.grad=}\n')
+print(f'{b.grad=}\n')
+loss.backward()
+
+print(f'{a.grad=}\n') 
+print(f'{b.grad=}\n') 
+
+CELL 50 code
+a = torch.rand(1, requires_grad=True)
+b = torch.rand(1, requires_grad=True)
+print(a)
+print(b)
+
+loss = (a - b) ** 2
+loss.backward()
+print(f'{a.grad=}\n')  # 2 * (a - b)
+print(f'{b.grad=}\n')  # -2 * (a - b)
+
+CELL 51 markdown
+>    * **Пример №3**
+
+CELL 52 code
+a = torch.rand(3, 5, requires_grad=True)
+
+print(f'{a=}\n')
+
+CELL 53 code
+loss1 = torch.sum(a ** 2) # 2a
+loss2 = torch.sum(a) # 1
+
+print(f'{a.grad=}\n')
+
+loss1.backward()
+
+print(f'{a.grad=}\n')
+
+CELL 54 code
+loss2.backward()
+
+print(f'{a.grad=}\n')
+
+CELL 55 code
+print(f'{2*a=}\n')
+print(f'{2*a+1=}')
+
+CELL 56 markdown
+**Вывод:** градиенты накапливаются - каждый `backward()` прибавляет новый градиент к старому.
+
+<img alt="05_grad_accumulation.png" src="[image]" width="800">
+
+CELL 57 markdown
+>    * **Пример №4**
+
+CELL 58 code
+with torch.no_grad():  # или torch.inference_mode()
+    a = torch.rand(3, 5, requires_grad=True)
+    b = torch.rand(3, 5, requires_grad=True)
+
+    loss = torch.sum(a + b)
+
+    print(f'{loss=}')  # у loss нет grad_fn: операции внутри no_grad не запоминаются
+
+try:
+    loss.backward()
+except RuntimeError as e:
+    print('Ошибка:', e)
+
+CELL 59 markdown
+# <center>Basics of Deep Learning</center>
+
+>    * **Что теперь?**
+>      * *Deep Learning* – широкая область современных компьютерных наук, совмещающая в себя как программирование, так и многочисленные разделы высшей математики и являющаяся подобластью ML
+>      * **Основные термины**
+>        * *Объект* - для чего предсказываем? (квартира, пользователь и т.д.).
+>        * *Ответ* (target) - целевая переменная, метка, которую предсказываем каждому объекту (цена квартиры, рекомендованное видео и т.д.)
+>        * *Признаки* - характеристики объекта, за счет которых предсказываются ответы каждому объекту
+>      * *Основная задача* - создать модель, которая обучится на обучающей части данных, уловит основные закономерности предметной области и сможет перенести их на тестовую выборку
+>      * **Общая стратегия DL**
+>        * создать датасет, предобработать его и разбить на тестовую и обучающую выборки - **библиотеки pandas, numpy, matplotlib, seaborn**
+>        * разбить каждую из выборок на признаки (X) и метки (y). алгоритм должен выучить соответствие определенного набора признаков соответствующим меткам
+>        * выбрать архитектуру модели и обучить ее на обучающей выборке - библиотеки **torch**
+>        * сделать предсказание моделью меток тестовой выборки
+>        * сравнить с настоящими тестовыми метками, оценить качество предсказаний
+
+## <center>Регрессия</center>
+
+<img alt="image-2.png" src="[image]" width="800">
+
+>    * **Как обучается ML алгоритм?**
+>      * Базовый вид линейной модели:$g = w_0 + w_1x_1 + w_2x_2 + ... + w_nx_n$
+>      * Есть признаки $x_1, x_2, x_3, ... x_n$ - их мы получаем из датасета
+>      * Есть предсказание модели для конкретного объекта $g$
+>      * Есть веса $w_1, w_2, w_3, ... w_n$ - они случайно инициализируются и корректируются при обучении, чтобы минимизировать разницу между предсказанием $g$ и таргетом $y$
+>      * Есть функция потерь $L$, которая считает разницу между предсказанием и таргетом и возвращает ошибку алгоритма.
+>      * Веса сдвигаются в сторону антиградиента функции потерь, и шаг повторяется много раз: по всей выборке сразу (градиентный спуск) или по случайному объекту / мини-батчу (стохастический градиентный спуск).
+
+<img alt="image.png" src="[image]" width="800">
+
+>    * **PyTorch и базовая регрессия**
+>      * `nn.Linear(in, out)` - линейный слой, состоящий из матрицы весов **W** размера (out, in) и вектора bias **b**, принимающий на вход тензор размерности **in**, а выдающий тензор размера **out**
+>      * Функции активации
+>         * `nn.Sigmoid` = $f(x) = \frac{1}{1+e^{-x}}$
+>         * `nn.ReLU` = $f(x) = \max(0, x)$
+
+CELL 60 markdown
+### Одна итерация Gradient Descent на синтетических данных
+
+CELL 61 markdown
+<img alt="06_gd_step.png" src="[image]" width="800">
+
+CELL 62 code
+import matplotlib.pyplot as plt
+
+X = torch.randn(20)  # 20 объектов по одному признаку
+weights_true = 5  # идеальный вес
+bias_true = -3  # идеальный bias
+
+y_true = X * weights_true + bias_true  # настоящие ответы, правильные
+y_true += torch.randn(20)
+
+plt.scatter(X, y_true, label='Объекты')
+plt.plot(X, X * 5 - 3, color='red', label='Идеальная модель')
+plt.xlabel('Признак')
+plt.ylabel('Таргет, истинный ответ')
+plt.legend()
+
+CELL 63 code
+import torch  # библиотека с тензорами, запоминает операции, умеет считать производные (backpropagation)
+from torch import nn
+
+n_features = 10  # кол-во признаков
+n_objects = 400  # кол-во объектов
+
+X = torch.randn(n_objects, n_features)  # матрица объекты-признаки
+X
+
+CELL 64 code
+weights_true = torch.randn(10)
+bias_true = torch.randn(1)
+
+print(f'Идеальные веса, которые будем искать:\n{weights_true}\n')
+print(f'Идеальный bias, которые будем искать:\n{bias_true}')
+
+CELL 65 code
+y_true_zero = sum(X[0] * weights_true) + bias_true
+print(f'Истинный ответ (таргет) для нулевого объекта: {y_true_zero}')
+
+CELL 66 code
+# X: (400, 10); w: (10, 1) --> y_true (400, 1)
+
+y_true = (X @ weights_true) + bias_true + torch.randn(400) * 0.1 # Истинные ответы равные веса на признаки плюс шум
+
+CELL 67 code
+weights_to_be_trained = torch.randn(10, 1, requires_grad=True)  
+bias_to_be_trained = torch.randn(1, 1, requires_grad=True)
+learning_rate = 0.01
+
+# будем стараться обновить weights_to_be_trained так, 
+# чтобы они были максимально похожи на идеальные веса weights_true
+
+# .ravel(): (400, 1) -> (400,), иначе (400, 1) - (400,) даст матрицу (400, 400) - см. картинку про broadcasting
+y_pred = (X @ weights_to_be_trained + bias_to_be_trained).ravel()
+mse_loss = torch.mean((y_pred - y_true) ** 2)
+mse_loss
+
+CELL 68 code
+mse_loss.backward()  # сделали backpropagation, посчитали производную ошибки по каждому параметру
+
+CELL 69 code
+weights_to_be_trained.grad  # производные, появившиеся после mse_loss.backward()
+
+CELL 70 code
+# Gradient Descent
+# новые веса = старые веса - шаг обучения * производные
+
+with torch.no_grad():  # само обновление весов запоминать для производных не нужно
+    weights_to_be_trained_new = weights_to_be_trained - learning_rate * weights_to_be_trained.grad
+
+# далее то же самое, пока ошибка не перестанет падать или производные не станут слишком маленькими
+
+CELL 71 markdown
+### Напишем одну итерацию Gradient Descent для двухслойной нейросети
+
+CELL 72 markdown
+<img alt="07_two_layer_net.png" src="[image]" width="800">
+
+CELL 73 code
+# X, y - признаки и таргеты возьмем из прошлой задачи
+# понадобится модель!
+
+first_layer = nn.Linear(in_features=10, out_features=5)
+first_layer.weight.shape  # (out_features, in_features) = (5, 10): слой считает X @ W.T + b
+
+CELL 74 code
+first_layer.weight
+
+CELL 75 code
+second_layer = nn.Linear(5, 1)
+activation_function = nn.ReLU()  # ReLU(x) = max(0, x)
+
+CELL 76 code
+after_first_layer = first_layer(X)                         # X @ W_1.T: (400, 10) @ (10, 5) --> (400, 5)
+after_activation = activation_function(after_first_layer)  # ReLU( (400, 5) ) --> (400, 5)
+y_pred = second_layer(after_activation)                    # (400, 5) @ (5, 1) --> (400, 1)
+y_pred.shape
+
+CELL 77 code
+mse_loss = torch.mean((y_true - y_pred.ravel()) ** 2)  # ravel: (400, 1) -> (400,)
+mse_loss.backward()  # посчитали градиенты
+
+CELL 78 code
+# обновляем веса, руками выключая подсчет новых градиентов и не запоминая для производных
+# это операцию
+with torch.no_grad():  
+    first_layer.weight  -= first_layer.weight.grad * learning_rate
+    second_layer.weight -= second_layer.weight.grad * learning_rate
+    first_layer.bias    -= first_layer.bias.grad * learning_rate
+    second_layer.bias   -= second_layer.bias.grad * learning_rate
+
+# как только вышли из блока, режим "без градиентов" выключается
+
+CELL 79 markdown
+<details>
+<summary><b>Пояснение: зачем обновлять веса внутри torch.no_grad()</b> (нажмите, чтобы раскрыть)</summary>
+
+* PyTorch запоминает все операции с тензорами, у которых `requires_grad=True`, чтобы потом посчитать производные. Обновление весов - не часть модели, запоминать его не нужно.
+* Больше того, изменить «на месте» (`-=`, `+=`) лист графа с `requires_grad=True` вне `no_grad` вообще нельзя: будет ошибка `a leaf Variable that requires grad is being used in an in-place operation`.
+* Если написать `w = w - lr * w.grad` (без `-=`), ошибки не будет, но `w` станет **новым** тензором: у него появится `grad_fn`, он перестанет быть листом графа. После следующего `backward()` его `.grad` окажется `None`, а граф будет расти с каждой итерацией.
+
+**Правильно:**
+
+```python
+with torch.no_grad():
+    w -= lr * w.grad
+w.grad.zero_()
+```
+
+В реальных задачах всё это делает оптимизатор: `optimizer.step()` и `optimizer.zero_grad()`.
+
+</details>
+
+CELL 80 code
+# @title Демонстрация: обновление весов без no_grad
+import torch
+
+w_demo = torch.randn(3, requires_grad=True)
+loss_demo = (w_demo ** 2).sum()
+loss_demo.backward()
+
+try:
+    w_demo -= 0.1 * w_demo.grad          # in-place без no_grad
+except RuntimeError as e:
+    print('Ошибка:', e)
+
+w_new = w_demo - 0.1 * w_demo.grad       # без -= ошибки нет, но...
+print('w_new - лист графа?', w_new.is_leaf, '| grad_fn:', w_new.grad_fn)
+
+with torch.no_grad():
+    w_demo -= 0.1 * w_demo.grad          # правильно
+print('После no_grad: w - лист графа?', w_demo.is_leaf, '| grad_fn:', w_demo.grad_fn)
+
+CELL 81 markdown
+### Сделаем цикл итераций градиентного спуска
+
+CELL 82 markdown
+<img alt="08_training_loop.png" src="[image]" width="800">
+
+CELL 83 code
+import torch
+from torch import nn
+
+torch.manual_seed(42)  # сид задаём ДО создания слоёв, чтобы инициализация весов была воспроизводимой
+
+first_layer = nn.Linear(10, 5)
+act_func = nn.ReLU()
+second_layer = nn.Linear(5, 1)
+
+# гиперпараметры
+
+learning_rate = 0.01
+n_iterations = 150
+
+CELL 84 code
+from tqdm.notebook import tqdm
+
+for i in tqdm(range(n_iterations)): # бежим N эпох
+
+    # Шаг 1. Предсказания
+
+    y_pred = second_layer(act_func(first_layer(X))).ravel()
+
+    # Шаг 2. Функция ошибки
+
+    mse_loss = torch.mean((y_pred - y_true) ** 2)
+
+    # Шаг 3. Производные
+
+    mse_loss.backward()
+
+    # Шаг 4. Градиентный спуск, обновляем параметры
+
+    with torch.no_grad():
+        first_layer.weight -= first_layer.weight.grad * learning_rate
+        second_layer.weight -= second_layer.weight.grad * learning_rate
+        first_layer.bias -= first_layer.bias.grad * learning_rate
+        second_layer.bias -= second_layer.bias.grad * learning_rate
+
+    if i % 10 == 0:
+        print(f'MSE на {i} шаге: {mse_loss.item():.4f}')
+    if mse_loss < 0.03:
+        print(f'MSE на {i} шаге: {mse_loss.item():.4f}. Обучение завершено')
+        break
+
+    # Шаг 5. Обнуляем градиенты у весов и bias - иначе они накопятся (см. Пример №3)
+
+    first_layer.zero_grad()
+    second_layer.zero_grad()
+
+CELL 85 markdown
+### Пример посложнее: признаки разного масштаба
+
+Сгенерируем данные, в которых признаки имеют очень разный масштаб: первый меняется примерно от −5 до 5, а последний - от −45 до 45. Из-за этого градиенты по разным весам получаются очень разными, и шаг обучения приходится брать маленьким (`step_size = 3e-4`), иначе обучение разойдётся. На практике признаки поэтому обычно нормируют.
+
+CELL 86 code
+n_feat = 5
+n_obj = 300
+
+torch.manual_seed(0)
+
+w_true = torch.randn(n_feat)
+
+x = (torch.rand(n_obj, n_feat) - 0.5) * 10 * (torch.arange(n_feat) * 2 + 1)
+y = torch.matmul(x, w_true) + torch.randn(n_obj)
+
+n_steps = 1000
+step_size = 3e-4
+
+CELL 87 code
+layer1 = nn.Linear(in_features=n_feat, out_features=3)
+layer2 = nn.Linear(in_features=3, out_features=1)
+activation = nn.ReLU()
+
+
+for i in range(n_steps):
+    y_pred = layer2(activation(layer1(x))).ravel()
+
+    mse = torch.mean((y_pred - y) ** 2)
+
+    if i < 20 or i % 50 == 0:
+        print(f'MSE на шаге {i + 1} {mse.item():.5f}')
+
+    mse.backward()
+
+    with torch.no_grad():
+        layer1.weight -= layer1.weight.grad * step_size
+        layer1.bias -= layer1.bias.grad * step_size
+        layer2.weight -= layer2.weight.grad * step_size
+        layer2.bias -= layer2.bias.grad * step_size
+
+    layer1.zero_grad()
+    layer2.zero_grad()
+
+CELL 88 markdown
+### То же самое «по-взрослому»: модель, функция потерь и оптимизатор
+
+Руками обновлять каждый вес неудобно. В PyTorch для этого есть готовые кирпичики:
+
+- `nn.Sequential` - собирает слои в одну модель;
+- `nn.MSELoss` - функция потерь;
+- `torch.optim.SGD` - оптимизатор: сам делает шаг градиентного спуска по всем параметрам модели (`optimizer.step()`) и обнуляет градиенты (`optimizer.zero_grad()`).
+
+Именно такой цикл обучения мы будем писать весь курс.
+
+CELL 89 code
+model = nn.Sequential(
+    nn.Linear(10, 3),
+    nn.ReLU(),
+    nn.Linear(3, 1),
+)
+list(model.parameters())
+
+CELL 90 code
+torch.manual_seed(0)
+
+model = nn.Sequential(
+    nn.Linear(n_features, 3),
+    nn.ReLU(),
+    nn.Linear(3, 1),
+)
+criterion = nn.MSELoss()
+optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
+
+CELL 91 code
+from tqdm.notebook import tqdm
+
+n_steps = 5000
+loss_history = []
+for i in tqdm(range(n_steps)):
+    y_pred = model(X)
+    loss = criterion(y_pred.squeeze(), y_true)
+    loss.backward()
+    optimizer.step()
+    optimizer.zero_grad()
+    loss_history.append(loss.item())
+
+CELL 92 code
+plt.figure(figsize=(8, 4))
+plt.plot(loss_history)
+plt.yscale('log')
+plt.xlabel('итерация')
+plt.ylabel('MSE (лог. шкала)')
+plt.title('Кривая обучения')
+plt.grid(alpha=0.3)
+plt.show()
+
+print(f'MSE в конце обучения: {loss_history[-1]:.4f}')
+
+CELL 93 markdown
+### Попробуйте сами
+
+Поэкспериментируйте с ячейкой выше:
+
+1. Поменяйте `lr` на `1e-2` и на `1e-5`. Что происходит с кривой обучения?
+2. Уберите `optimizer.zero_grad()` из цикла. Как изменилось обучение и почему?
+3. Увеличьте число нейронов в скрытом слое с 3 до 32. Стало ли лучше?
+4. Замените `model(x).ravel()` на `model(x)`. Посмотрите на предупреждение PyTorch и на loss - что случилось? (подсказка: картинка про broadcasting)
+
+CELL 94 markdown
+## Оптимизаторы: как именно делать шаг
+
+> **Что делает оптимизатор**
+>
+>    * Градиент $g_t$ показывает, куда ошибка растёт быстрее всего. **Оптимизатор** решает, как именно по нему сдвинуть параметры $\theta$
+>    * Всё, что мы писали руками (`weight -= weight.grad * lr`), - это самый простой оптимизатор, **SGD**. Остальные устроены чуть хитрее, но в коде меняется одна строка: `torch.optim.SGD(...)` на `torch.optim.Adam(...)`, а цикл обучения остаётся прежним
+>    * У всех оптимизаторов есть **learning rate** $\eta$ (`lr`), и он влияет на результат обычно сильнее, чем выбор самого оптимизатора
+
+Посмотрим на четыре самых популярных оптимизатора на одной и той же задаче: узкий «овраг» (по одному весу ошибка растёт круто, по другому полого) и одна и та же стартовая точка.
+
+<img alt="Пути SGD, momentum, RMSProp и Adam в овраге" src="[image]" width="900">
+
+**1. SGD**
+
+$$\theta_{t+1} = \theta_t - \eta\, g_t$$
+
+Шаг строго против текущего градиента. Просто и предсказуемо, но в овраге прыгает поперёк и медленно идёт вдоль.
+
+**2. SGD с momentum**
+
+$$v_t = \mu\, v_{t-1} + g_t, \qquad \theta_{t+1} = \theta_t - \eta\, v_t$$
+
+К шагу добавляется «скорость» $v_t$ - накопленная сумма прошлых градиентов, как у тяжёлого шарика. Колебания поперёк оврага сглаживаются, а движение вдоль него накапливается. Коэффициент $\mu$ обычно берут 0.9. Инерция может занести за минимум, это видно на картинке.
+
+<img alt="Momentum: путь SGD и SGD с momentum" src="[image]" width="900">
+
+**3. RMSProp**
+
+$$s_t = \beta\, s_{t-1} + (1-\beta)\, g_t^2, \qquad \theta_{t+1} = \theta_t - \eta\,\frac{g_t}{\sqrt{s_t} + \varepsilon}$$
+
+Здесь $s_t$ - скользящее среднее квадрата градиента, то есть «типичный размер» градиента именно этого параметра. Шаг делится на него: у параметров с большими градиентами шаг становится меньше, с маленькими - больше. Так оптимизатор сам справляется с разным масштабом (вспомните пример с признаками разного масштаба выше). Малое число $\varepsilon \approx 10^{-8}$ нужно, чтобы не делить на ноль.
+
+**4. Adam** - momentum и нормировка вместе
+
+$$m_t = \beta_1 m_{t-1} + (1-\beta_1)\, g_t, \qquad v_t = \beta_2 v_{t-1} + (1-\beta_2)\, g_t^2$$
+
+$$\hat m_t = \frac{m_t}{1-\beta_1^{\,t}}, \qquad \hat v_t = \frac{v_t}{1-\beta_2^{\,t}}, \qquad \theta_{t+1} = \theta_t - \eta\,\frac{\hat m_t}{\sqrt{\hat v_t} + \varepsilon}$$
+
+Adam берёт лучшее от обоих: $m_t$ - сглаженное направление (как в momentum), $v_t$ - масштаб градиента (как в RMSProp). Поправки $\hat m_t$ и $\hat v_t$ нужны потому, что в начале обучения $m_0 = v_0 = 0$ и средние занижены. Стандартные значения $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\varepsilon = 10^{-8}$ стоят в `torch.optim.Adam` по умолчанию, а `lr` по умолчанию $10^{-3}$.
+
+<img alt="Как Adam делает шаг и чем он отличается от SGD" src="[image]" width="900">
+
+На правой картинке два параметра с градиентами 100 и 0.01. У SGD шаги отличаются в 10 000 раз, а у Adam первый шаг у обоих примерно равен `lr`: градиент делится на собственный масштаб.
+
+**5. AdamW**
+
+$$\theta_{t+1} = \theta_t - \eta\left(\frac{\hat m_t}{\sqrt{\hat v_t} + \varepsilon} + \lambda\,\theta_t\right)$$
+
+Это Adam с правильно подключённым **weight decay** $\lambda$ (штраф за слишком большие веса). В обычном Adam этот штраф добавляется к градиенту, и дальше его «съедает» нормировка на $\sqrt{\hat v_t}$. В AdamW штраф вынесен отдельно. Сейчас это стандартный выбор для трансформеров.
+
+> **Как выбирают оптимизатор на практике**
+>
+>    * **Старт по умолчанию:** Adam или AdamW с `lr=1e-3`. Почти всегда сразу даёт приличный результат и не требует тонкой настройки
+>    * **Свёрточные сети, когда важно лучшее итоговое качество:** часто берут SGD с momentum 0.9 и расписанием `lr`, но он чувствительнее к `lr` и требует больше подбора. Adam обычно быстрее выходит на хорошее качество
+>    * **Трансформеры и языковые модели:** AdamW с маленьким `lr` (порядка `1e-4` - `1e-5`) и **warmup** (в начале `lr` постепенно увеличивают)
+>    * **Не менять всё сразу:** сначала подбирают `lr` по кривой ошибки, и только потом пробуют другой оптимизатор
+
+<img alt="С чего начинать и когда менять оптимизатор" src="[image]" width="820">
+
+CELL 95 markdown
+Сравним четыре оптимизатора на нашей задаче: одна и та же сеть, одни и те же стартовые веса, отличается только оптимизатор. У RMSProp `lr` взят поменьше: на `0.01` он на этих данных слишком сильно «шумит».
+
+CELL 96 code
+# одна и та же сеть и одни и те же стартовые веса для каждого оптимизатора
+def make_model():
+    torch.manual_seed(0)
+    return nn.Sequential(nn.Linear(10, 7), nn.ReLU(), nn.Linear(7, 5), nn.ReLU(), nn.Linear(5, 1))
+
+optimizers = {
+    'SGD':            lambda params: torch.optim.SGD(params, lr=0.01),
+    'SGD + momentum': lambda params: torch.optim.SGD(params, lr=0.01, momentum=0.9),
+    'RMSprop':        lambda params: torch.optim.RMSprop(params, lr=0.003),
+    'Adam':           lambda params: torch.optim.Adam(params, lr=0.01),
+}
+criterion = nn.MSELoss()
+
+plt.figure(figsize=(8, 4))
+for name, make_optimizer in optimizers.items():
+    model = make_model()
+    optimizer = make_optimizer(model.parameters())
+    history = []
+    for step in range(300):
+        loss = criterion(model(X).ravel(), y_true)
+        loss.backward()
+        optimizer.step()
+        optimizer.zero_grad()
+        history.append(loss.item())
+    plt.plot(history, label=name)
+    print(f'{name:15s} MSE после 300 шагов: {history[-1]:.4f}')
+
+plt.yscale('log')
+plt.xlabel('итерация')
+plt.ylabel('MSE (лог. шкала)')
+plt.title('Сравнение оптимизаторов')
+plt.grid(alpha=0.3)
+plt.legend()
+plt.show()
+
+CELL 97 markdown
+### Попробуйте сами
+
+1. Поменяйте `lr` у Adam на `1e-1` и на `1e-4`. Как изменились кривые, и какое значение вы бы выбрали по умолчанию?
+2. Поставьте у SGD `momentum=0.99`. Что происходит с кривой и почему?
+3. Замените Adam на `torch.optim.AdamW(params, lr=0.01, weight_decay=0.1)`. Заметна ли разница на этих данных? Подумайте, почему здесь weight decay почти ничего не меняет.
+4. Дайте Adam `lr=0.5`. Что случилось с обучением?
+
+CELL 98 markdown
+### Тот же цикл с Adam
+
+Обучим сеть побольше с Adam и большим шагом.
+
+CELL 99 code
+X.shape, y_true.shape
+
+CELL 100 code
+# Гиперпараметры
+
+n_steps = 5000       # количество шагов градиентного спуска
+learning_rate = 0.1  # размер шага градиентного спуска
+
+CELL 101 code
+model = nn.Sequential(
+    nn.Linear(X.shape[1], 7),
+    nn.ReLU(),
+    nn.Linear(7, 5),
+    nn.ReLU(),
+    nn.Linear(5, 1)
+)
+optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
+criterion = nn.MSELoss()
+loss_history = []
+
+CELL 102 code
+for step in tqdm(range(n_steps)):
+    y_pred = model(X).ravel()  # forward pass, прямой проход
+    loss   = criterion(y_pred, y_true)  # посчитали ошибку
+    loss.backward()   # backward pass, считаем градиент от ошибки по параметрам модели
+    optimizer.step()  # шаг градиентного спуска (Adam) по ранее посчитанным градиентам на параметрах модели
+    optimizer.zero_grad()  # обнуление всех градиентов у всех параметров модели
+
+    loss_history.append(loss.item())
+
+CELL 103 code
+plt.figure(figsize=(8, 4))
+plt.plot(loss_history)
+plt.yscale('log')
+plt.xlabel('итерация')
+plt.ylabel('MSE (лог. шкала)')
+plt.title('Кривая обучения')
+plt.grid(alpha=0.3)
+plt.show()
+
+print(f'MSE в конце обучения: {loss_history[-1]:.4f}')
+
+CELL 104 markdown
+### Как размер шага влияет на SGD
+
+Проверим четыре значения `lr` для SGD на одной и той же сети.
+
+CELL 105 code
+X.shape, y_true.shape
+
+CELL 106 code
+from torch import nn
+
+# Гиперпараметры
+n_steps = 1000
+learning_rate = 0.01
+
+model = nn.Sequential(
+    nn.Linear(10, 7), 
+    nn.ReLU(), 
+    nn.Linear(7, 5), 
+    nn.ReLU(), 
+    nn.Linear(5, 1)
+)
+optimizer = torch.optim.SGD(model.parameters(), lr=learning_rate)
+criterion = nn.MSELoss()
+
+CELL 107 code
+# обучение
+
+general_history = []
+lrs = [0.1, 0.01, 0.001, 0.0001]
+for lr in lrs:
+    model = nn.Sequential(
+        nn.Linear(10, 7), 
+        nn.ReLU(), 
+        nn.Linear(7, 5), 
+        nn.ReLU(), 
+        nn.Linear(5, 1)
+    )
+    optimizer = torch.optim.SGD(model.parameters(), lr=lr)
+    loss_history = []
+    for i in range(n_steps):
+        y_pred = model(X)  # прямой проход, отправляем признаки в модель и получаем предсказания
+        loss   = criterion(y_pred.ravel(), y_true)  # автоматически считаем функцию ошибки MSE
+        loss.backward()   # посчитали градиенты функции ошибки по всем весам и bias модели
+        optimizer.step()  # делаем шаг градиентного спуска: w_new = w_old - learning_rate * gradient
+        optimizer.zero_grad()  # обнулить градиенты в тензорах параметров модель 
+    
+        loss_history.append(loss.item())
+
+    general_history.append(loss_history)
+
+CELL 108 code
+plt.figure(figsize=(8, 4))
+for i, color in enumerate(['red', 'blue', 'pink', 'green']):
+    plt.plot(general_history[i], label=str(lrs[i]))
+plt.yscale('log')
+plt.xlabel('итерация')
+plt.ylabel('MSE (лог. шкала)')
+plt.title('Кривая обучения')
+plt.grid(alpha=0.3)
+plt.legend()
+plt.show()
+
+CELL 109 markdown
+## Что дальше: недообучение и переобучение
+
+Сегодня мы смотрели только на ошибку на обучающих данных. Но главное - качество на **новых** данных, которых модель не видела. Слишком простая модель не может уловить закономерность (недообучение), слишком сложная - запоминает шум в обучающих данных и плохо работает на новых (переобучение). Как это замечать и как с этим бороться - на следующих занятиях.
+
+<img alt="image.png" src="[image]" width="800">
+
+-------
+<img alt="image-2.png" src="[image]" width="800">

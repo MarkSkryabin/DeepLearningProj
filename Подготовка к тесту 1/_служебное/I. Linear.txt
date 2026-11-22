@@ -1,0 +1,512 @@
+PAGE 1
+Занятие IВведение в глубинное обучение
+
+PAGE 2
+Chapter 0. Introduction
+
+PAGE 3
+Что такое 
+Искусственный Интеллект?
+
+PAGE 4
+Искусственный интеллект/
+•Искусственный интеллект (ИИ) - область информатики, 
+создающая системы для выполнения задач, требующих 
+человеческого интеллекта
+•Машинное обучение (МО) - сфера ИИ, где алгоритмы 
+самостоятельно улучшают результаты, находя зависимости в 
+данных без явных указаний от разработчика
+•Глубинное обучение - сфера МО, где создаются 
+многослойные, глубокие нейронные сети для работы со 
+сложными данными (например, изображения, речь, текст).
+Искусственный 
+Интеллект
+Машинное 
+Обучение
+Глубинное 
+Обучение
+
+PAGE 5
+Машинное обучение/подходы
+Машинное обучение
+Обучение            
+без учителя
+Обучение              
+с учителем
+Обучение              
+с учителем
+Обучение              
+с подкреплением
+
+PAGE 6
+Машинное обучение/с учителем
+Предсказание 
+непрерывных 
+чисел
+Предсказание 
+категорий 
+(классов)
+y=wx+b
+
+PAGE 7
+Модель
+ Ошибка
+Предсказания
+Таргет
+Данные
+Параметры
+Машинное обучение/процесс обучения модели
+Обновление весов
+Тестирование
+1 2 3
+4
+5
+Признаки 
+каждого объекта
+Коэффициенты, 
+которые будем 
+учить
+Настоящая цель
+
+PAGE 8
+Начальные веса
+Веса не обновляются  заметно
+Скорость обучения
+Градиент
+Градиентный Спуск/итоговый алгоритм
+w1
+w2
+wновые=wстарые−α⋅∇Ошибки
+=[w(0)1,w(0)2,...]
+
+PAGE 9
+Стохастиченский ГС/добавим хаоса
+Скорость обучения
+Градиент одной 
+квартиры
+Старые веса
+wновые=wстарые−α⋅∇Ошибкиi
+
+PAGE 10
+Стохастиченский ГС/кто такие батчи?
+
+
+PAGE 11
+Chapter I. 
+Fully-Connected layer
+
+PAGE 12
+•Линейная функция  
+ где  - входные признаки
+ и  - параметры, веса
+•  - обучающая выборка
+•  - выбранная функция ошибки
+•Наша цель   
+минимизировать функционал ошибки Градиентным спуском
+a(x)=w0+w1x1+...+wnxn
+x∈ℝd
+w∈W∈ℝd
+{xi,yi}ℓi
+L(y,̂y)
+𝒬(w)=1ℓ∑iL(a(xi),yi)→minw⟹
+Что мы знаем про МО?
+Нейросеть/как ее создать?
+
+PAGE 13
+Model 
+Object
+Parameters
+a(x)=w0+w1x1+...+wnxn
+w∈W∈ℝdx∈ℝd ̂y
+y
+ℒ(w)=1ℓ∑iL(a(xi),yi)
+ML/формально о процессе обучения модели
+
+PAGE 14
+How
+to catch non-linear and complex 
+dependencies?
+
+PAGE 15
+DL/building neural network 
+Neuron
+
+PAGE 16
+Neuronx1
+x2
+x3
+w1
+w2
+w3
+DL/building neural network 
+
+PAGE 17
+Neuronx1
+x2
+x3
+w1
+w2
+w3 a(x)=w0+w1x1+w2x2+w3x3
+y=a(x)
+DL/building neural network 
+
+PAGE 18
+Нейросеть/как ее создать?
+Первый 
+Нейрон
+a1(xi)=b1+∑w1jxij
+a2(xi)=b2+∑w2jxij
+a3(xi)=b3+∑w3jxij
+Второй 
+Нейрон
+Третий 
+Нейрон
+
+PAGE 19
+Нейросеть/как ее создать?
+a1(xi)=b1+∑w1jxij
+a2(xi)=b2+∑w2jxij
+a3(xi)=b3+∑w3jxij
+x1
+x2
+x3
+
+
+PAGE 20
+x1
+x2
+x3
+DL/building neural network 
+
+PAGE 21
+x1
+x2
+x3
+w1,1
+w1,2
+w1,3
+DL/building neural network 
+
+PAGE 22
+x1
+x2
+x3
+w1,1
+w1,2
+w1,3
+W1=
+w1,1w1,2w1,3
+w2,1w2,2w2,3
+w3,1w3,2w3,3
+DL/building neural network 
+
+PAGE 23
+x1
+x2
+x3
+w1,1
+w1,2
+w1,3
+W1=
+w1,1w1,2w1,3
+w2,1w2,2w2,3
+w3,1w3,2w3,3
+z(1)=a(x)
+z(2)=a(x)
+z(3)=a(x)
+DL/building neural network 
+
+PAGE 24
+Нейросеть/как ее создать?
+6
+x1
+x2
+x3
+1
+2
+3
+4
+5
+Предсказание 
+нейросети из 
+3 слоев
+k * (kx + b) + b = k2x+kb+b
+kx + b
+c=k2
+cx+d
+d=kb+b
+
+PAGE 25
+x1
+x2
+x3
+w1,1
+w1,2
+w1,3
+y=xW1W2W3=xW
+z(1)1 =a(x)=x1w1,1+x2w2,1+x3w3,1
+z(2)1 =a(x)
+z(3)1 =a(x)
+z(1)2 =a(x)=z(1)1w1,4+z(2)1w2,4+z(3)1w3,4
+W1=
+w1,1w1,2w1,3
+w2,1w2,2w2,3
+w3,1w3,2w3,3
+1
+2
+3
+4
+W2=
+w1,4w1,5
+w2,4w2,5
+w3,4w3,5
+5
+w1,4
+DL/building neural network 
+
+PAGE 26
+x1x2x3
+x1x2x3
+x1x2x3
+Linear 
+Regression 1
+Linear 
+Regression 2
+Linear 
+Regression 3
+z1
+z2
+z3
+z1z2z3
+Linear 
+Regression 4
+Linear 
+Regression 5
+z1=x1w1,1+x2w2,1+x3w3,1
+z4
+z4=z1w1,4+z2w2,4+z3w3,4
+z4=x1w1,1w1,4+x2w2,1w1,4+x3w3,1w1,4+...
+a(x)=w1x1+w2x2+w3x3
+DL/once again on how to build linear layers
+
+PAGE 27
+Linear network/overall architecture
+
+PAGE 28
+Code/своя модель 
+
+
+PAGE 29
+Code/цикл обучения 
+
+
+PAGE 30
+Chapter II. 
+How to update weights in NN?
+
+PAGE 31
+Backpropagation/general overview
+•Chain Rule  
+•Consequently, 
+y=f(g(x))⟹dydx=dfdg⋅dgdx
+y=f(g1(x),g2(x),...,gn(x))⟹dydx=∑dfdgi⋅dgidx
+
+PAGE 32
+•Chain Rule  
+•Consequently, 
+y=f(g(x))⟹dydx=dfdg⋅dgdx
+y=f(g1(x),g2(x),...,gn(x))⟹dydx=∑dfdgi⋅dgidx
+Backpropagation/computational graph
+
+PAGE 33
+•Chain Rule  
+•Consequently, 
+y=f(g(x))⟹dydx=dfdg⋅dgdx
+y=f(g1(x),g2(x),...,gn(x))⟹dydx=∑dfdgi⋅dgidx
+Backpropagation/computational graph
+
+PAGE 34
+Backpropagation/computational graph
+
+
+PAGE 35
+x1
+x2
+x3
+Linear network/training
+
+PAGE 36
+x1
+x2
+x3
+Input layer
+Hidden layer
+Output layer
+is it a Dog?
+is it a Cat?
+is it a Horse?
+Linear network/training
+
+PAGE 37
+x1
+x2
+x3
+Input layer
+Hidden layer
+Output layer
+is it a Dog?
+is it a Cat?
+is it a Horse?
+Linear network/training
+
+PAGE 38
+x1
+x2
+x3
+Input layer
+Hidden layer
+Output layer
+is it a Dog?
+is it a Cat?
+is it a Horse?
+Linear network/training
+
+PAGE 39
+x1
+x2
+x3
+Input layer
+Hidden layer
+Output layer
+is it a Dog?
+is it a Cat?
+is it a Horse?
+f(a,W,b)=w1a1+w2a2+ba1
+a2
+Linear network/training
+
+PAGE 40
+Linear network/training
+
+PAGE 41
+Linear network/training
+
+PAGE 42
+Linear network/training
+
+
+PAGE 43
+Chapter III. 
+Avoiding linearity
+
+PAGE 44
+x1
+x2
+x3
+w1,1
+w1,2
+w1,3
+y=xW1W2W3=xW
+z(1)1 =a(x)=x1w1,1+x2w2,1+x3w3,1
+z(2)1 =a(x)
+z(3)1 =a(x)
+z(1)2 =a(x)=x1w1,1w4+x2w2,1w4+x3w3,1w4+...
+W1=
+w1,1w1,2w1,3
+w2,1w2,2w2,3
+w3,1w3,2w3,3
+1
+2
+3
+4
+5
+Linear layers/still only LinReg
+xW1=z1
+
+PAGE 45
+x1
+x2
+x3
+w1,1
+w1,2
+w1,3
+y=xW1W2W3=xW
+z(1)1 =a(x)=x1w1,1+x2w2,1+x3w3,1
+z(2)1 =a(x)
+z(3)1 =a(x)
+z(1)2 =a(x)=x1w1,1w4
+w*1
++x2w2,1w4
+w*2
++x3w3,1w4+...
+z(1)2 =a(x)=σ(x1w1,1+x2w2,1+x3w3,1)w4+...
+Linear layers/still only LinReg
+
+PAGE 46
+x1
+x2
+x3
+w1,1
+w1,2
+w1,3
+y=σ2(σ1(XW1)W2)W3
+Linear layers/activation functions
+
+PAGE 47
+x1
+x2
+x3
+z(1)
+z(2)
+z(3)
+Linear layers/activation functions
+
+
+PAGE 48
+x1
+x2
+x3
+f(x,W,b)=Wx+bLinear layer:z(1)
+z(2)
+z(3)
+Hidden representation:zi=(z(1)i,z(2)i,z(3)i)
+W2σ(W1x+b1)+b2+ activation layer:
+f(x,W2,b2)=W2x+b2
+g(x,W1,b1)=σ(W1x+b1)
+W2W1x+W2b1+b2
+y=f(g(w))⟹dydw=dfdg⋅dgdw
+Linear layers/activation functions
+
+PAGE 49
+x1x2x3
+x1x2x3
+x1x2x3
+Linear 
+Regression 1
+Linear 
+Regression 2
+Linear 
+Regression 3
+z1
+z2
+z3
+z1z2z3
+Linear 
+Regression 4
+Linear 
+Regression 5
+z1=x1w1,1+x2w2,1+x3w3,1
+z4
+z4=σ(z1)w1,4+σ(z2)w2,4+σ(z3)w3,4
+Linear layers/once again about activation functions
+z5
+
+PAGE 50
+FFN/ Summary
+nn.Sequential( 
+nn.Linear(input, hidden), 
+nn.ReLU(), 
+nn.Linear(hidden, hidden), 
+nn.ReLU(), 
+nn.Linear(hidden, output) 
+)

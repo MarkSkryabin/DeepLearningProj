@@ -1,0 +1,750 @@
+{"id": "ru-ner-3f13c3f8c27878e82dd9", "entities": [{"start": 30, "end": 48, "label": "LOC"}, {"start": 51, "end": 57, "label": "LOC"}]}
+{"id": "ru-ner-5ef2bb5d0d1b962b26fd", "entities": [{"start": 61, "end": 66, "label": "PER"}]}
+{"id": "ru-ner-5e240b832f21b7c3bf58", "entities": [{"start": 91, "end": 103, "label": "LOC"}]}
+{"id": "ru-ner-045c01201041cece5458", "entities": []}
+{"id": "ru-ner-d3b7ef421bdb711a90d5", "entities": [{"start": 44, "end": 65, "label": "LOC"}, {"start": 68, "end": 92, "label": "LOC"}, {"start": 110, "end": 114, "label": "ORG"}]}
+{"id": "ru-ner-179b4db68df8b9579393", "entities": [{"start": 0, "end": 39, "label": "ORG"}, {"start": 40, "end": 54, "label": "ORG"}]}
+{"id": "ru-ner-76b114300b4720041e2e", "entities": [{"start": 26, "end": 34, "label": "PER"}]}
+{"id": "ru-ner-d2bf42bf600c447e2560", "entities": [{"start": 10, "end": 22, "label": "PER"}, {"start": 44, "end": 51, "label": "PER"}]}
+{"id": "ru-ner-ac7e9aba6ec9316faa9e", "entities": [{"start": 61, "end": 71, "label": "PER"}, {"start": 92, "end": 100, "label": "PER"}]}
+{"id": "ru-ner-da41fc1fb5b3c3b9baec", "entities": [{"start": 58, "end": 61, "label": "ORG"}]}
+{"id": "ru-ner-87426871df57bd554097", "entities": []}
+{"id": "ru-ner-898f141821c405762e2b", "entities": [{"start": 93, "end": 97, "label": "ORG"}]}
+{"id": "ru-ner-009cd289f7364588359b", "entities": []}
+{"id": "ru-ner-54ab30e90a492beee390", "entities": [{"start": 93, "end": 99, "label": "LOC"}, {"start": 102, "end": 108, "label": "LOC"}, {"start": 111, "end": 117, "label": "LOC"}, {"start": 153, "end": 166, "label": "PER"}, {"start": 169, "end": 175, "label": "LOC"}, {"start": 248, "end": 264, "label": "PER"}, {"start": 274, "end": 280, "label": "LOC"}, {"start": 283, "end": 292, "label": "LOC"}, {"start": 334, "end": 340, "label": "LOC"}, {"start": 380, "end": 390, "label": "LOC"}]}
+{"id": "ru-ner-40e7bd5c1bc4aa5398b3", "entities": [{"start": 27, "end": 41, "label": "LOC"}, {"start": 44, "end": 49, "label": "LOC"}, {"start": 56, "end": 66, "label": "ORG"}]}
+{"id": "ru-ner-8e4d41186718fc632868", "entities": [{"start": 62, "end": 79, "label": "PER"}, {"start": 95, "end": 108, "label": "PER"}]}
+{"id": "ru-ner-c3a40c11be61ff5ff76e", "entities": [{"start": 13, "end": 15, "label": "PER"}]}
+{"id": "ru-ner-a2c3a00b2f99b0d8921f", "entities": [{"start": 71, "end": 78, "label": "LOC"}]}
+{"id": "ru-ner-9d9b0c03fc40fc82205d", "entities": []}
+{"id": "ru-ner-67da586cee010fd69c14", "entities": []}
+{"id": "ru-ner-124963be69f8ac7d5690", "entities": []}
+{"id": "ru-ner-91bca8c1c840053f9416", "entities": []}
+{"id": "ru-ner-b4b265cd0864616c0e09", "entities": []}
+{"id": "ru-ner-477174ce9af81e00f8e6", "entities": [{"start": 60, "end": 87, "label": "LOC"}]}
+{"id": "ru-ner-6a69363acea10332372e", "entities": [{"start": 10, "end": 33, "label": "LOC"}]}
+{"id": "ru-ner-8d955292bb5897e70074", "entities": [{"start": 66, "end": 73, "label": "LOC"}]}
+{"id": "ru-ner-7679c29b4935ac1c12f5", "entities": [{"start": 19, "end": 28, "label": "PER"}, {"start": 77, "end": 85, "label": "PER"}]}
+{"id": "ru-ner-d2e9fa69a8fe6a6e4356", "entities": []}
+{"id": "ru-ner-e0698b80a97e4f8098a7", "entities": []}
+{"id": "ru-ner-354053b82e9434b928f9", "entities": []}
+{"id": "ru-ner-fb93b50454e2b469e6eb", "entities": [{"start": 27, "end": 33, "label": "PER"}]}
+{"id": "ru-ner-d5cd6fa3bfd65918f940", "entities": [{"start": 0, "end": 10, "label": "PER"}, {"start": 40, "end": 45, "label": "PER"}, {"start": 82, "end": 99, "label": "PER"}]}
+{"id": "ru-ner-c9e5bce8b9ad380bbf06", "entities": [{"start": 0, "end": 5, "label": "PER"}, {"start": 69, "end": 83, "label": "PER"}, {"start": 161, "end": 167, "label": "LOC"}, {"start": 168, "end": 182, "label": "PER"}]}
+{"id": "ru-ner-a6cbf05f73b8d50f1c97", "entities": [{"start": 32, "end": 48, "label": "PER"}, {"start": 60, "end": 64, "label": "LOC"}, {"start": 65, "end": 75, "label": "PER"}, {"start": 76, "end": 82, "label": "LOC"}]}
+{"id": "ru-ner-37db7ae78d542c334d0f", "entities": [{"start": 51, "end": 65, "label": "PER"}, {"start": 68, "end": 80, "label": "PER"}, {"start": 83, "end": 103, "label": "PER"}]}
+{"id": "ru-ner-c781deb4297b7529a0d5", "entities": [{"start": 47, "end": 56, "label": "LOC"}]}
+{"id": "ru-ner-660f5f4d1a081872cee3", "entities": [{"start": 26, "end": 41, "label": "ORG"}]}
+{"id": "ru-ner-b5278d78ebc043c04e83", "entities": [{"start": 16, "end": 45, "label": "ORG"}]}
+{"id": "ru-ner-7dc212c2c74a0db6e906", "entities": []}
+{"id": "ru-ner-f1db63c0b61bdd3649d1", "entities": [{"start": 51, "end": 55, "label": "LOC"}]}
+{"id": "ru-ner-9631e98775e6fd3c1e35", "entities": [{"start": 25, "end": 31, "label": "LOC"}]}
+{"id": "ru-ner-6069a91b49af3e879e86", "entities": [{"start": 39, "end": 46, "label": "LOC"}, {"start": 68, "end": 103, "label": "ORG"}]}
+{"id": "ru-ner-8583996504eb4bb261b5", "entities": [{"start": 14, "end": 23, "label": "PER"}, {"start": 51, "end": 69, "label": "PER"}]}
+{"id": "ru-ner-3b88b28167a9a76da55f", "entities": [{"start": 50, "end": 53, "label": "ORG"}]}
+{"id": "ru-ner-b5ded5c8b6f32ed0b80f", "entities": []}
+{"id": "ru-ner-6586b53025e391df5106", "entities": [{"start": 23, "end": 34, "label": "ORG"}]}
+{"id": "ru-ner-a83345a04d8d7a13991a", "entities": []}
+{"id": "ru-ner-8618585a4cd55e894dc2", "entities": [{"start": 22, "end": 30, "label": "LOC"}]}
+{"id": "ru-ner-296cd059e5066cea7f1a", "entities": [{"start": 16, "end": 24, "label": "ORG"}, {"start": 61, "end": 69, "label": "ORG"}, {"start": 81, "end": 93, "label": "PER"}]}
+{"id": "ru-ner-55376091169efdab3ea7", "entities": []}
+{"id": "ru-ner-3193bdd4b55587366191", "entities": []}
+{"id": "ru-ner-5df1864087cf33936497", "entities": [{"start": 0, "end": 48, "label": "ORG"}]}
+{"id": "ru-ner-5ca3ef79fa7c33dc82e3", "entities": []}
+{"id": "ru-ner-bbe77702d20269ad8d20", "entities": [{"start": 46, "end": 56, "label": "ORG"}]}
+{"id": "ru-ner-8a4ac544f5102b395200", "entities": [{"start": 8, "end": 12, "label": "PER"}, {"start": 15, "end": 22, "label": "PER"}, {"start": 57, "end": 63, "label": "LOC"}]}
+{"id": "ru-ner-3c8a4dce3bac37a4b6f0", "entities": [{"start": 18, "end": 31, "label": "LOC"}, {"start": 34, "end": 45, "label": "LOC"}]}
+{"id": "ru-ner-499b0fcab90cf4b4aeb1", "entities": [{"start": 13, "end": 18, "label": "LOC"}]}
+{"id": "ru-ner-33c7372a552451f1e7c8", "entities": []}
+{"id": "ru-ner-526dfcbb9b02654e6b2c", "entities": [{"start": 39, "end": 52, "label": "PER"}]}
+{"id": "ru-ner-02ed044f6c26e9e8f6ec", "entities": [{"start": 2, "end": 11, "label": "LOC"}]}
+{"id": "ru-ner-d1a9d038f70036c13e5f", "entities": []}
+{"id": "ru-ner-2a085befbbe5c626ccea", "entities": [{"start": 76, "end": 93, "label": "PER"}]}
+{"id": "ru-ner-a88bcc6f64112a360d4e", "entities": [{"start": 54, "end": 68, "label": "PER"}, {"start": 71, "end": 85, "label": "PER"}]}
+{"id": "ru-ner-979c06f25518b337a2f7", "entities": [{"start": 7, "end": 12, "label": "LOC"}]}
+{"id": "ru-ner-4395bcf4794de33b574b", "entities": [{"start": 71, "end": 77, "label": "ORG"}]}
+{"id": "ru-ner-bbcb9073220654a2ec4a", "entities": [{"start": 46, "end": 62, "label": "LOC"}]}
+{"id": "ru-ner-b47ea20fddfdfcbaa1fc", "entities": []}
+{"id": "ru-ner-a592e3263311f395c3ad", "entities": [{"start": 0, "end": 4, "label": "PER"}]}
+{"id": "ru-ner-fb2b5b229e217f2a0b7b", "entities": [{"start": 0, "end": 13, "label": "PER"}, {"start": 16, "end": 28, "label": "PER"}]}
+{"id": "ru-ner-d26dcb9d8265c75be1ec", "entities": [{"start": 47, "end": 53, "label": "LOC"}]}
+{"id": "ru-ner-2ef7469f14440b5ae76f", "entities": [{"start": 64, "end": 77, "label": "PER"}]}
+{"id": "ru-ner-adabd45f1c90831aa95a", "entities": []}
+{"id": "ru-ner-8df54657c44875e06e36", "entities": [{"start": 42, "end": 52, "label": "PER"}]}
+{"id": "ru-ner-61656f443ce72d82fcdb", "entities": [{"start": 39, "end": 61, "label": "ORG"}]}
+{"id": "ru-ner-b4cb188f93268c2c8ddf", "entities": [{"start": 41, "end": 49, "label": "LOC"}]}
+{"id": "ru-ner-7ae6b234ff2751ab5edc", "entities": [{"start": 10, "end": 43, "label": "ORG"}]}
+{"id": "ru-ner-0993aa80deb02db9438b", "entities": [{"start": 43, "end": 64, "label": "ORG"}]}
+{"id": "ru-ner-79ab2bc8f81c73bc70dd", "entities": [{"start": 40, "end": 49, "label": "LOC"}, {"start": 52, "end": 70, "label": "LOC"}]}
+{"id": "ru-ner-01094d4e2d9795887439", "entities": [{"start": 29, "end": 40, "label": "ORG"}, {"start": 99, "end": 109, "label": "ORG"}]}
+{"id": "ru-ner-cd4d3a3ba34e10d69a5c", "entities": [{"start": 166, "end": 173, "label": "ORG"}, {"start": 176, "end": 191, "label": "ORG"}]}
+{"id": "ru-ner-4eb204614acd67bda9dd", "entities": [{"start": 46, "end": 51, "label": "LOC"}]}
+{"id": "ru-ner-c4384f34972a790b4494", "entities": []}
+{"id": "ru-ner-75906cd0af92d2f791d9", "entities": [{"start": 0, "end": 38, "label": "ORG"}]}
+{"id": "ru-ner-393b633aae6c59be55b7", "entities": [{"start": 55, "end": 61, "label": "LOC"}, {"start": 64, "end": 73, "label": "LOC"}]}
+{"id": "ru-ner-a2afc2d4c2c58582463f", "entities": [{"start": 7, "end": 45, "label": "ORG"}]}
+{"id": "ru-ner-e419fa36dbf612ae444b", "entities": []}
+{"id": "ru-ner-ad02b911568be7f25d70", "entities": [{"start": 0, "end": 11, "label": "PER"}, {"start": 51, "end": 59, "label": "LOC"}, {"start": 97, "end": 109, "label": "LOC"}]}
+{"id": "ru-ner-9f7eeb91cf03f68e3c94", "entities": [{"start": 53, "end": 65, "label": "PER"}]}
+{"id": "ru-ner-ab5aff41b866308fdd99", "entities": [{"start": 0, "end": 4, "label": "PER"}, {"start": 85, "end": 92, "label": "PER"}]}
+{"id": "ru-ner-44987042c647b67c50ac", "entities": [{"start": 0, "end": 13, "label": "PER"}]}
+{"id": "ru-ner-793ffad45b4d007806b4", "entities": [{"start": 10, "end": 16, "label": "ORG"}]}
+{"id": "ru-ner-fd31f8218952d529399c", "entities": [{"start": 10, "end": 34, "label": "PER"}, {"start": 36, "end": 58, "label": "PER"}, {"start": 63, "end": 75, "label": "LOC"}, {"start": 118, "end": 127, "label": "LOC"}]}
+{"id": "ru-ner-e689733a3c15012e675d", "entities": [{"start": 101, "end": 112, "label": "LOC"}, {"start": 120, "end": 128, "label": "LOC"}]}
+{"id": "ru-ner-f1b40e1e96b0f9c113a3", "entities": []}
+{"id": "ru-ner-ff872d3adc1f93cd2918", "entities": []}
+{"id": "ru-ner-2eb531be08bd012cdf08", "entities": [{"start": 86, "end": 92, "label": "LOC"}, {"start": 95, "end": 99, "label": "LOC"}]}
+{"id": "ru-ner-86cb8cf2d11d37345c96", "entities": []}
+{"id": "ru-ner-17b0d286ac3f85cf0686", "entities": [{"start": 10, "end": 33, "label": "ORG"}]}
+{"id": "ru-ner-b8fe8e375c5f1f7a3fe0", "entities": [{"start": 48, "end": 80, "label": "ORG"}]}
+{"id": "ru-ner-d52007cc55a6bb8b876d", "entities": [{"start": 44, "end": 57, "label": "PER"}, {"start": 105, "end": 115, "label": "LOC"}]}
+{"id": "ru-ner-5e18d88365b7900dc9d1", "entities": [{"start": 16, "end": 27, "label": "PER"}]}
+{"id": "ru-ner-b76f2c6c6c676318964a", "entities": [{"start": 27, "end": 33, "label": "LOC"}]}
+{"id": "ru-ner-6a1e59b911ea74a30917", "entities": []}
+{"id": "ru-ner-3a44b16bb178949a888f", "entities": [{"start": 12, "end": 20, "label": "LOC"}, {"start": 23, "end": 42, "label": "LOC"}]}
+{"id": "ru-ner-be8cf725e91a63b53dea", "entities": [{"start": 22, "end": 26, "label": "LOC"}, {"start": 30, "end": 37, "label": "LOC"}, {"start": 39, "end": 53, "label": "LOC"}, {"start": 55, "end": 62, "label": "LOC"}, {"start": 65, "end": 73, "label": "LOC"}]}
+{"id": "ru-ner-ebdeb2e32f368785463c", "entities": [{"start": 39, "end": 51, "label": "PER"}]}
+{"id": "ru-ner-c2c74a3138eb1d292b9a", "entities": [{"start": 26, "end": 41, "label": "LOC"}, {"start": 46, "end": 52, "label": "LOC"}, {"start": 55, "end": 72, "label": "LOC"}]}
+{"id": "ru-ner-8167945e47331038da44", "entities": [{"start": 2, "end": 14, "label": "PER"}]}
+{"id": "ru-ner-1d9ef2c3d4b0d946c15b", "entities": []}
+{"id": "ru-ner-fbb5d6d39f0df8541c9c", "entities": [{"start": 9, "end": 22, "label": "PER"}, {"start": 25, "end": 42, "label": "PER"}, {"start": 55, "end": 62, "label": "LOC"}, {"start": 99, "end": 104, "label": "LOC"}, {"start": 106, "end": 126, "label": "LOC"}, {"start": 128, "end": 138, "label": "LOC"}, {"start": 170, "end": 179, "label": "LOC"}, {"start": 181, "end": 189, "label": "LOC"}]}
+{"id": "ru-ner-5bba4acb74cf1cd03c5a", "entities": [{"start": 0, "end": 15, "label": "PER"}, {"start": 18, "end": 29, "label": "ORG"}, {"start": 32, "end": 46, "label": "ORG"}, {"start": 49, "end": 60, "label": "ORG"}, {"start": 63, "end": 67, "label": "LOC"}]}
+{"id": "ru-ner-de37204a9bdae9bf8ac1", "entities": []}
+{"id": "ru-ner-93a75b327d5d4844e144", "entities": [{"start": 63, "end": 73, "label": "ORG"}]}
+{"id": "ru-ner-31d75c7158d2bd009843", "entities": [{"start": 56, "end": 78, "label": "PER"}]}
+{"id": "ru-ner-f8d42443363a06d1ecb5", "entities": [{"start": 0, "end": 33, "label": "ORG"}]}
+{"id": "ru-ner-de88dfa1666553b531ec", "entities": []}
+{"id": "ru-ner-69b3da69670d4ef22195", "entities": []}
+{"id": "ru-ner-156318668ce40e9280be", "entities": [{"start": 20, "end": 42, "label": "ORG"}]}
+{"id": "ru-ner-6454512f7f71ef6d776f", "entities": [{"start": 69, "end": 76, "label": "LOC"}, {"start": 111, "end": 123, "label": "LOC"}, {"start": 144, "end": 167, "label": "LOC"}]}
+{"id": "ru-ner-2beb8e5e79132f528b6f", "entities": [{"start": 42, "end": 62, "label": "ORG"}, {"start": 179, "end": 199, "label": "ORG"}]}
+{"id": "ru-ner-10dd986479beabfb223d", "entities": [{"start": 42, "end": 48, "label": "LOC"}, {"start": 51, "end": 58, "label": "LOC"}, {"start": 61, "end": 71, "label": "LOC"}]}
+{"id": "ru-ner-93898f3e6fdd8e8714eb", "entities": [{"start": 17, "end": 22, "label": "ORG"}, {"start": 36, "end": 66, "label": "ORG"}]}
+{"id": "ru-ner-44ec2157d606fcccbf7b", "entities": [{"start": 7, "end": 35, "label": "PER"}]}
+{"id": "ru-ner-863bb7e3b053348ef3bf", "entities": [{"start": 47, "end": 83, "label": "ORG"}]}
+{"id": "ru-ner-c611c825986203080d55", "entities": [{"start": 50, "end": 62, "label": "PER"}]}
+{"id": "ru-ner-94063cdef2af78987d78", "entities": [{"start": 44, "end": 50, "label": "ORG"}]}
+{"id": "ru-ner-272d4fb5d0c38bb422a3", "entities": [{"start": 36, "end": 64, "label": "ORG"}, {"start": 67, "end": 75, "label": "ORG"}, {"start": 98, "end": 113, "label": "PER"}]}
+{"id": "ru-ner-f1c66aad912d77b640dc", "entities": [{"start": 109, "end": 113, "label": "PER"}]}
+{"id": "ru-ner-4f81bddf32f2262bfa5e", "entities": [{"start": 0, "end": 18, "label": "PER"}, {"start": 55, "end": 70, "label": "PER"}, {"start": 73, "end": 90, "label": "PER"}]}
+{"id": "ru-ner-876022127508dd03c350", "entities": [{"start": 33, "end": 47, "label": "LOC"}]}
+{"id": "ru-ner-a0c784658ada279f2f64", "entities": [{"start": 26, "end": 49, "label": "ORG"}]}
+{"id": "ru-ner-3f67de30432e1b6f6387", "entities": [{"start": 10, "end": 37, "label": "ORG"}]}
+{"id": "ru-ner-4fc0f9696c3f25934f18", "entities": [{"start": 22, "end": 46, "label": "ORG"}, {"start": 89, "end": 104, "label": "PER"}, {"start": 106, "end": 126, "label": "PER"}, {"start": 131, "end": 145, "label": "LOC"}]}
+{"id": "ru-ner-813175642f52df17f768", "entities": [{"start": 40, "end": 45, "label": "LOC"}, {"start": 48, "end": 57, "label": "LOC"}]}
+{"id": "ru-ner-8df8e53e0eea84a45a30", "entities": [{"start": 12, "end": 20, "label": "LOC"}]}
+{"id": "ru-ner-ff8defd7922552d2657a", "entities": [{"start": 12, "end": 30, "label": "PER"}]}
+{"id": "ru-ner-180e8317b5823f01e378", "entities": [{"start": 10, "end": 34, "label": "ORG"}]}
+{"id": "ru-ner-7a7f740a00e7c1978d8d", "entities": [{"start": 34, "end": 59, "label": "ORG"}]}
+{"id": "ru-ner-e88c6279b01f894c4850", "entities": [{"start": 10, "end": 45, "label": "ORG"}]}
+{"id": "ru-ner-777df16b1cb673dd0e7c", "entities": [{"start": 15, "end": 42, "label": "ORG"}]}
+{"id": "ru-ner-731fc65652cb7cd1f9db", "entities": [{"start": 45, "end": 52, "label": "ORG"}]}
+{"id": "ru-ner-d978990afc34bee6b490", "entities": [{"start": 0, "end": 8, "label": "PER"}, {"start": 9, "end": 25, "label": "PER"}]}
+{"id": "ru-ner-f52e7efa6dc35868de78", "entities": [{"start": 39, "end": 49, "label": "LOC"}, {"start": 60, "end": 74, "label": "LOC"}, {"start": 75, "end": 81, "label": "ORG"}]}
+{"id": "ru-ner-f43b4b0f5a39182a644e", "entities": []}
+{"id": "ru-ner-b00f69197c2935c0b9ce", "entities": [{"start": 2, "end": 9, "label": "LOC"}]}
+{"id": "ru-ner-4052b7c6ff75d6caa678", "entities": [{"start": 156, "end": 169, "label": "ORG"}]}
+{"id": "ru-ner-1dee38c0e369eb715633", "entities": [{"start": 47, "end": 54, "label": "LOC"}]}
+{"id": "ru-ner-4819ed3a87a90e75bd66", "entities": [{"start": 44, "end": 54, "label": "LOC"}]}
+{"id": "ru-ner-8c9f97a4dd42e04a7daf", "entities": []}
+{"id": "ru-ner-e5ff759f92ceb576937c", "entities": [{"start": 0, "end": 20, "label": "PER"}, {"start": 34, "end": 51, "label": "LOC"}]}
+{"id": "ru-ner-aed391993f89193c241a", "entities": [{"start": 54, "end": 69, "label": "LOC"}, {"start": 71, "end": 74, "label": "LOC"}, {"start": 105, "end": 114, "label": "LOC"}, {"start": 116, "end": 122, "label": "LOC"}]}
+{"id": "ru-ner-afa73e78f8a0a152c69c", "entities": [{"start": 0, "end": 5, "label": "PER"}]}
+{"id": "ru-ner-47d6e7932f7422e507e7", "entities": [{"start": 26, "end": 36, "label": "PER"}, {"start": 37, "end": 47, "label": "LOC"}]}
+{"id": "ru-ner-1c5154acc2684d5b4c60", "entities": []}
+{"id": "ru-ner-19f5d6f9af9f1294de90", "entities": [{"start": 99, "end": 105, "label": "LOC"}]}
+{"id": "ru-ner-b3b7ff84c2b96a4cf67c", "entities": [{"start": 36, "end": 50, "label": "PER"}]}
+{"id": "ru-ner-8bdfaa79936b94a4a63b", "entities": [{"start": 29, "end": 37, "label": "LOC"}]}
+{"id": "ru-ner-c97ab5d30caee423967c", "entities": []}
+{"id": "ru-ner-75a7b003997ed246c247", "entities": [{"start": 10, "end": 16, "label": "LOC"}, {"start": 17, "end": 31, "label": "PER"}, {"start": 83, "end": 92, "label": "LOC"}]}
+{"id": "ru-ner-02b0167abd0283135724", "entities": [{"start": 77, "end": 97, "label": "PER"}]}
+{"id": "ru-ner-b07ba8c0f7f6e22c6f00", "entities": [{"start": 67, "end": 72, "label": "ORG"}, {"start": 73, "end": 91, "label": "PER"}, {"start": 150, "end": 155, "label": "LOC"}]}
+{"id": "ru-ner-bd20734df22e1277534f", "entities": []}
+{"id": "ru-ner-08c38b47a329206afe20", "entities": [{"start": 6, "end": 15, "label": "LOC"}, {"start": 18, "end": 23, "label": "LOC"}]}
+{"id": "ru-ner-d1c40fcda1493799c5cb", "entities": [{"start": 25, "end": 29, "label": "PER"}]}
+{"id": "ru-ner-7a81d1e63f6a1d940dd9", "entities": [{"start": 56, "end": 62, "label": "LOC"}]}
+{"id": "ru-ner-e193d3f81e247d860748", "entities": []}
+{"id": "ru-ner-83604664cc1ebc9eb9b1", "entities": [{"start": 25, "end": 39, "label": "PER"}, {"start": 42, "end": 57, "label": "PER"}]}
+{"id": "ru-ner-9b092843e092161c6219", "entities": [{"start": 122, "end": 130, "label": "ORG"}]}
+{"id": "ru-ner-72d3dd80d27c6d7cfdd1", "entities": [{"start": 29, "end": 41, "label": "PER"}]}
+{"id": "ru-ner-0fe431a2041e6cf214ec", "entities": [{"start": 80, "end": 92, "label": "ORG"}]}
+{"id": "ru-ner-680553eff1ea4750f4f9", "entities": [{"start": 0, "end": 10, "label": "PER"}, {"start": 12, "end": 26, "label": "PER"}, {"start": 29, "end": 47, "label": "PER"}]}
+{"id": "ru-ner-996ba3aa6b5c5df8d523", "entities": [{"start": 30, "end": 49, "label": "ORG"}, {"start": 90, "end": 92, "label": "ORG"}, {"start": 191, "end": 200, "label": "ORG"}]}
+{"id": "ru-ner-afa37906f8a353b8b12c", "entities": [{"start": 33, "end": 43, "label": "PER"}]}
+{"id": "ru-ner-3fc2879baf68f8bc1670", "entities": [{"start": 77, "end": 91, "label": "PER"}]}
+{"id": "ru-ner-0475d50f90e89b48dae9", "entities": [{"start": 44, "end": 85, "label": "ORG"}, {"start": 87, "end": 97, "label": "ORG"}, {"start": 99, "end": 109, "label": "ORG"}, {"start": 111, "end": 137, "label": "ORG"}, {"start": 141, "end": 152, "label": "ORG"}, {"start": 167, "end": 176, "label": "ORG"}, {"start": 217, "end": 223, "label": "ORG"}, {"start": 234, "end": 240, "label": "ORG"}]}
+{"id": "ru-ner-43badc62c4ef552fe9b1", "entities": [{"start": 10, "end": 13, "label": "ORG"}]}
+{"id": "ru-ner-0deb577078140ce09275", "entities": [{"start": 80, "end": 98, "label": "ORG"}]}
+{"id": "ru-ner-cfa28aadfc0f75246f73", "entities": [{"start": 121, "end": 128, "label": "LOC"}]}
+{"id": "ru-ner-80e388078246617a583d", "entities": [{"start": 98, "end": 105, "label": "LOC"}, {"start": 178, "end": 184, "label": "LOC"}]}
+{"id": "ru-ner-3d8abdd31ba4027da3c9", "entities": [{"start": 0, "end": 3, "label": "LOC"}, {"start": 47, "end": 68, "label": "ORG"}, {"start": 106, "end": 117, "label": "ORG"}, {"start": 118, "end": 142, "label": "ORG"}, {"start": 198, "end": 203, "label": "LOC"}]}
+{"id": "ru-ner-91ab9584e279f51a94b2", "entities": [{"start": 0, "end": 34, "label": "ORG"}]}
+{"id": "ru-ner-c6523d0aadbd800e47a8", "entities": [{"start": 37, "end": 48, "label": "LOC"}]}
+{"id": "ru-ner-43685c33636d85b9e75a", "entities": [{"start": 12, "end": 19, "label": "ORG"}, {"start": 39, "end": 46, "label": "ORG"}]}
+{"id": "ru-ner-0c3c5799157945617577", "entities": []}
+{"id": "ru-ner-50ec8b125757884972c1", "entities": [{"start": 130, "end": 143, "label": "PER"}]}
+{"id": "ru-ner-76346edac89cabe828e3", "entities": [{"start": 45, "end": 53, "label": "LOC"}, {"start": 146, "end": 161, "label": "PER"}]}
+{"id": "ru-ner-0babf7911a2abb292244", "entities": [{"start": 27, "end": 41, "label": "LOC"}]}
+{"id": "ru-ner-09766fdee9178c17fb08", "entities": [{"start": 6, "end": 12, "label": "PER"}, {"start": 49, "end": 66, "label": "ORG"}, {"start": 143, "end": 154, "label": "ORG"}, {"start": 228, "end": 231, "label": "LOC"}]}
+{"id": "ru-ner-37e023df83d7b149d431", "entities": [{"start": 39, "end": 47, "label": "ORG"}, {"start": 48, "end": 52, "label": "PER"}]}
+{"id": "ru-ner-917c320ffe8d1257485e", "entities": []}
+{"id": "ru-ner-718a25405972b8c2c945", "entities": [{"start": 54, "end": 66, "label": "PER"}, {"start": 95, "end": 108, "label": "PER"}]}
+{"id": "ru-ner-227b0f92e3299cb40c83", "entities": [{"start": 135, "end": 143, "label": "PER"}]}
+{"id": "ru-ner-074d99615fcc866e4c21", "entities": [{"start": 62, "end": 72, "label": "LOC"}]}
+{"id": "ru-ner-15ca5aea8665b9240273", "entities": [{"start": 26, "end": 41, "label": "PER"}]}
+{"id": "ru-ner-6088f5c65ee324e90fb3", "entities": [{"start": 86, "end": 93, "label": "PER"}]}
+{"id": "ru-ner-2eb31084ba10a2cb1999", "entities": []}
+{"id": "ru-ner-6b2377fb91095d5821f7", "entities": [{"start": 19, "end": 25, "label": "LOC"}, {"start": 40, "end": 74, "label": "ORG"}]}
+{"id": "ru-ner-1e84b2d07f6eb6bf2750", "entities": [{"start": 0, "end": 12, "label": "PER"}]}
+{"id": "ru-ner-231cc8a1f2ffcbf16a54", "entities": [{"start": 16, "end": 30, "label": "PER"}]}
+{"id": "ru-ner-336e2fb998fbd7552012", "entities": []}
+{"id": "ru-ner-86a2210c809c5e9eba66", "entities": [{"start": 60, "end": 71, "label": "PER"}]}
+{"id": "ru-ner-4a8fe68b2bd064874583", "entities": []}
+{"id": "ru-ner-8a7ae46515f9382db443", "entities": [{"start": 40, "end": 58, "label": "PER"}]}
+{"id": "ru-ner-fbf697b617a1a7421354", "entities": [{"start": 0, "end": 14, "label": "PER"}, {"start": 30, "end": 67, "label": "ORG"}, {"start": 80, "end": 87, "label": "ORG"}]}
+{"id": "ru-ner-75ea2c7e60412933c35b", "entities": []}
+{"id": "ru-ner-38c73cf6dfafc9fab972", "entities": [{"start": 51, "end": 65, "label": "PER"}]}
+{"id": "ru-ner-8c8b43bd31a79366535c", "entities": [{"start": 36, "end": 50, "label": "ORG"}]}
+{"id": "ru-ner-01718ca9c4e0079b46e9", "entities": []}
+{"id": "ru-ner-d99f21967a7ab8e4e645", "entities": [{"start": 0, "end": 9, "label": "PER"}]}
+{"id": "ru-ner-099665c9b6ee05a65390", "entities": []}
+{"id": "ru-ner-f72efd970d1a99ae74d3", "entities": [{"start": 0, "end": 3, "label": "ORG"}, {"start": 27, "end": 31, "label": "ORG"}]}
+{"id": "ru-ner-86cec0b0e6432c2b8771", "entities": []}
+{"id": "ru-ner-58283133573333e448d5", "entities": [{"start": 21, "end": 29, "label": "PER"}]}
+{"id": "ru-ner-ca19fba83736c10d5d96", "entities": [{"start": 34, "end": 45, "label": "ORG"}, {"start": 46, "end": 49, "label": "PER"}]}
+{"id": "ru-ner-da2cdf4407ccf40e7a6b", "entities": [{"start": 12, "end": 17, "label": "PER"}, {"start": 31, "end": 44, "label": "PER"}]}
+{"id": "ru-ner-15fe04f3262e9cbc3207", "entities": [{"start": 35, "end": 46, "label": "LOC"}]}
+{"id": "ru-ner-fcee0a1ca87cef36abc4", "entities": [{"start": 98, "end": 105, "label": "LOC"}, {"start": 188, "end": 201, "label": "ORG"}]}
+{"id": "ru-ner-909a269849cfe277cacb", "entities": [{"start": 12, "end": 18, "label": "LOC"}]}
+{"id": "ru-ner-55a74881f48ea1e311df", "entities": [{"start": 34, "end": 38, "label": "ORG"}]}
+{"id": "ru-ner-3cd4d3b854b373b67263", "entities": [{"start": 30, "end": 34, "label": "LOC"}, {"start": 37, "end": 43, "label": "LOC"}]}
+{"id": "ru-ner-b6f6a5359306eb0d2197", "entities": [{"start": 31, "end": 43, "label": "PER"}]}
+{"id": "ru-ner-d49f2ade53fe0de2d25c", "entities": [{"start": 32, "end": 38, "label": "LOC"}, {"start": 52, "end": 67, "label": "PER"}, {"start": 113, "end": 129, "label": "PER"}]}
+{"id": "ru-ner-910579ec811d46b6f218", "entities": [{"start": 26, "end": 34, "label": "ORG"}]}
+{"id": "ru-ner-2469904f25c4a427136d", "entities": [{"start": 0, "end": 40, "label": "PER"}]}
+{"id": "ru-ner-3fb0e8ab959d166e0006", "entities": [{"start": 14, "end": 43, "label": "ORG"}, {"start": 46, "end": 68, "label": "ORG"}]}
+{"id": "ru-ner-63bf796f3008c87d07ae", "entities": [{"start": 10, "end": 37, "label": "ORG"}]}
+{"id": "ru-ner-1278461b30df157085cd", "entities": [{"start": 2, "end": 19, "label": "ORG"}, {"start": 94, "end": 107, "label": "LOC"}]}
+{"id": "ru-ner-d4688c735ab2aac85b89", "entities": []}
+{"id": "ru-ner-e8a5674be254b7b9e014", "entities": [{"start": 91, "end": 98, "label": "LOC"}, {"start": 146, "end": 163, "label": "PER"}]}
+{"id": "ru-ner-c90148625281e9cdab50", "entities": [{"start": 13, "end": 18, "label": "ORG"}, {"start": 19, "end": 25, "label": "PER"}]}
+{"id": "ru-ner-884f9e2ce96bc2e40f42", "entities": []}
+{"id": "ru-ner-1955f40e929919c052f2", "entities": [{"start": 152, "end": 164, "label": "PER"}, {"start": 167, "end": 183, "label": "PER"}, {"start": 186, "end": 197, "label": "PER"}]}
+{"id": "ru-ner-f252175df2df8ff69ded", "entities": [{"start": 6, "end": 19, "label": "PER"}, {"start": 90, "end": 113, "label": "PER"}, {"start": 184, "end": 196, "label": "PER"}]}
+{"id": "ru-ner-431e1231f778fe8edfb7", "entities": [{"start": 5, "end": 67, "label": "ORG"}]}
+{"id": "ru-ner-b7b803b91e0b44720a4d", "entities": []}
+{"id": "ru-ner-5b441e4d26efcf1b5d4c", "entities": [{"start": 80, "end": 85, "label": "LOC"}]}
+{"id": "ru-ner-cfede713719ad77b320c", "entities": [{"start": 19, "end": 29, "label": "ORG"}]}
+{"id": "ru-ner-6fe77b669a16c66e07d3", "entities": [{"start": 44, "end": 47, "label": "LOC"}, {"start": 50, "end": 56, "label": "LOC"}]}
+{"id": "ru-ner-16d4419fe3675461ea87", "entities": []}
+{"id": "ru-ner-c95a00942b05ed560f71", "entities": [{"start": 74, "end": 86, "label": "PER"}]}
+{"id": "ru-ner-22d2c0119b22bc2ef856", "entities": [{"start": 28, "end": 40, "label": "ORG"}, {"start": 51, "end": 62, "label": "LOC"}, {"start": 117, "end": 121, "label": "ORG"}]}
+{"id": "ru-ner-541add55617989a3c831", "entities": [{"start": 70, "end": 79, "label": "PER"}]}
+{"id": "ru-ner-81223d700e60475008cb", "entities": [{"start": 0, "end": 8, "label": "PER"}, {"start": 88, "end": 105, "label": "PER"}, {"start": 108, "end": 124, "label": "PER"}]}
+{"id": "ru-ner-ba6b1e616eb3a73bde40", "entities": []}
+{"id": "ru-ner-efde0b29304d46c87a0b", "entities": [{"start": 102, "end": 114, "label": "LOC"}, {"start": 150, "end": 156, "label": "LOC"}]}
+{"id": "ru-ner-90c4af86f4900c0abb2c", "entities": [{"start": 28, "end": 41, "label": "PER"}]}
+{"id": "ru-ner-470c673c167ccbac818f", "entities": [{"start": 21, "end": 33, "label": "PER"}]}
+{"id": "ru-ner-bdb9b2328abf30902924", "entities": [{"start": 45, "end": 58, "label": "LOC"}, {"start": 77, "end": 81, "label": "LOC"}, {"start": 84, "end": 93, "label": "LOC"}, {"start": 110, "end": 114, "label": "LOC"}]}
+{"id": "ru-ner-9b28c4925dc840db2088", "entities": []}
+{"id": "ru-ner-62b0623c197d9c0e0a3d", "entities": [{"start": 16, "end": 42, "label": "ORG"}]}
+{"id": "ru-ner-3366ff6c75801016d1a1", "entities": [{"start": 68, "end": 84, "label": "LOC"}]}
+{"id": "ru-ner-c55791cbed774aefd0c6", "entities": [{"start": 9, "end": 16, "label": "LOC"}, {"start": 32, "end": 53, "label": "ORG"}]}
+{"id": "ru-ner-c670240933028a2f8c96", "entities": [{"start": 10, "end": 17, "label": "PER"}, {"start": 19, "end": 20, "label": "ORG"}, {"start": 21, "end": 37, "label": "LOC"}, {"start": 77, "end": 95, "label": "PER"}, {"start": 111, "end": 118, "label": "PER"}]}
+{"id": "ru-ner-59a09fe289fcb90d8f7e", "entities": [{"start": 22, "end": 30, "label": "LOC"}, {"start": 41, "end": 48, "label": "LOC"}]}
+{"id": "ru-ner-278b38b58ae9dad35b2a", "entities": []}
+{"id": "ru-ner-220b14799e48efeb6539", "entities": [{"start": 10, "end": 23, "label": "LOC"}, {"start": 33, "end": 47, "label": "LOC"}]}
+{"id": "ru-ner-affb54016e0c092bb40c", "entities": [{"start": 9, "end": 33, "label": "ORG"}]}
+{"id": "ru-ner-b2a886a14c3fe9f50480", "entities": [{"start": 9, "end": 29, "label": "ORG"}]}
+{"id": "ru-ner-0050d0bef2c9cedbe56d", "entities": [{"start": 10, "end": 37, "label": "ORG"}, {"start": 38, "end": 45, "label": "LOC"}]}
+{"id": "ru-ner-4cbc7cfcf79e168e992b", "entities": []}
+{"id": "ru-ner-9bddbbf640547eed3e01", "entities": [{"start": 58, "end": 63, "label": "LOC"}]}
+{"id": "ru-ner-88e7a522dfa0994d9f0e", "entities": [{"start": 45, "end": 56, "label": "ORG"}, {"start": 58, "end": 63, "label": "ORG"}, {"start": 90, "end": 102, "label": "PER"}, {"start": 128, "end": 142, "label": "PER"}, {"start": 162, "end": 166, "label": "ORG"}, {"start": 173, "end": 180, "label": "PER"}, {"start": 266, "end": 279, "label": "PER"}]}
+{"id": "ru-ner-65610bcae04398b8f3c4", "entities": [{"start": 14, "end": 53, "label": "ORG"}, {"start": 88, "end": 98, "label": "PER"}, {"start": 144, "end": 153, "label": "ORG"}, {"start": 154, "end": 160, "label": "ORG"}]}
+{"id": "ru-ner-c7083e7b8a4523cc3393", "entities": [{"start": 27, "end": 50, "label": "ORG"}]}
+{"id": "ru-ner-8b524eae2b12567f9dce", "entities": [{"start": 21, "end": 51, "label": "ORG"}]}
+{"id": "ru-ner-b1f6096aade5831fcdc3", "entities": [{"start": 0, "end": 12, "label": "PER"}, {"start": 58, "end": 85, "label": "PER"}, {"start": 157, "end": 172, "label": "PER"}, {"start": 322, "end": 325, "label": "ORG"}, {"start": 326, "end": 345, "label": "PER"}]}
+{"id": "ru-ner-f2a5c8d2aa076c245c78", "entities": [{"start": 23, "end": 27, "label": "LOC"}]}
+{"id": "ru-ner-95bb6705005568b2dd6e", "entities": []}
+{"id": "ru-ner-d260d44a584a4c9af6bb", "entities": []}
+{"id": "ru-ner-86e44fd14afb516b7fbf", "entities": [{"start": 20, "end": 26, "label": "LOC"}]}
+{"id": "ru-ner-d81c93347478d5c75472", "entities": [{"start": 9, "end": 24, "label": "PER"}, {"start": 72, "end": 78, "label": "LOC"}, {"start": 79, "end": 93, "label": "PER"}, {"start": 113, "end": 130, "label": "PER"}, {"start": 139, "end": 158, "label": "PER"}, {"start": 242, "end": 257, "label": "PER"}]}
+{"id": "ru-ner-2b52ae8c5b07e8e0cea7", "entities": [{"start": 21, "end": 34, "label": "PER"}, {"start": 55, "end": 64, "label": "ORG"}]}
+{"id": "ru-ner-49e7abf0eecd8c051ca4", "entities": [{"start": 149, "end": 162, "label": "PER"}]}
+{"id": "ru-ner-833f436dc8112b777f75", "entities": [{"start": 74, "end": 94, "label": "PER"}]}
+{"id": "ru-ner-e56caa1623de3e65ccaa", "entities": [{"start": 0, "end": 8, "label": "PER"}]}
+{"id": "ru-ner-501595a65d01e54b38de", "entities": [{"start": 57, "end": 60, "label": "ORG"}, {"start": 61, "end": 77, "label": "PER"}]}
+{"id": "ru-ner-0805d386a08d5272aee7", "entities": [{"start": 54, "end": 92, "label": "ORG"}]}
+{"id": "ru-ner-780e7ad8e43de3e5d9e1", "entities": [{"start": 56, "end": 64, "label": "PER"}]}
+{"id": "ru-ner-f734b4e0f758f516c104", "entities": [{"start": 181, "end": 195, "label": "PER"}]}
+{"id": "ru-ner-db9f63714c144c2df68d", "entities": [{"start": 0, "end": 9, "label": "LOC"}, {"start": 12, "end": 30, "label": "PER"}, {"start": 33, "end": 49, "label": "LOC"}]}
+{"id": "ru-ner-e1457679889440a2f450", "entities": [{"start": 9, "end": 23, "label": "PER"}]}
+{"id": "ru-ner-fac682557ffb9b144984", "entities": [{"start": 0, "end": 56, "label": "ORG"}]}
+{"id": "ru-ner-d1fd5aa2afd02200c266", "entities": [{"start": 38, "end": 51, "label": "LOC"}, {"start": 52, "end": 63, "label": "ORG"}]}
+{"id": "ru-ner-f31cd9c1dec0fe848b92", "entities": []}
+{"id": "ru-ner-ffd401f8156985566fed", "entities": [{"start": 0, "end": 7, "label": "ORG"}]}
+{"id": "ru-ner-1ae3f0168984c36faeec", "entities": []}
+{"id": "ru-ner-b83aa653185fb23a86d2", "entities": []}
+{"id": "ru-ner-055d4bde5e03fb20ddc6", "entities": [{"start": 43, "end": 51, "label": "LOC"}, {"start": 54, "end": 61, "label": "LOC"}]}
+{"id": "ru-ner-0de4fa194529be60f0f5", "entities": [{"start": 30, "end": 36, "label": "LOC"}, {"start": 41, "end": 48, "label": "LOC"}]}
+{"id": "ru-ner-e8d082f1d0379cc37552", "entities": [{"start": 11, "end": 16, "label": "ORG"}, {"start": 17, "end": 22, "label": "LOC"}]}
+{"id": "ru-ner-3d3677fd2d19164e0f69", "entities": [{"start": 18, "end": 20, "label": "PER"}, {"start": 23, "end": 60, "label": "ORG"}]}
+{"id": "ru-ner-500fd2c029e158b32baa", "entities": [{"start": 24, "end": 30, "label": "LOC"}]}
+{"id": "ru-ner-70f15ba767460a5f78c0", "entities": [{"start": 0, "end": 52, "label": "ORG"}]}
+{"id": "ru-ner-e3ac13af72b6b601cb58", "entities": [{"start": 2, "end": 11, "label": "LOC"}, {"start": 95, "end": 104, "label": "LOC"}, {"start": 107, "end": 116, "label": "LOC"}]}
+{"id": "ru-ner-76c0f34cc1b2de754248", "entities": [{"start": 47, "end": 63, "label": "LOC"}]}
+{"id": "ru-ner-bb2974546fdd2720794e", "entities": [{"start": 0, "end": 33, "label": "ORG"}]}
+{"id": "ru-ner-09f444453d611599983a", "entities": [{"start": 22, "end": 37, "label": "LOC"}, {"start": 40, "end": 44, "label": "ORG"}]}
+{"id": "ru-ner-e1ab7658b4ae0e25b250", "entities": [{"start": 0, "end": 24, "label": "ORG"}, {"start": 25, "end": 40, "label": "LOC"}, {"start": 41, "end": 42, "label": "ORG"}]}
+{"id": "ru-ner-544387ca6df62334998e", "entities": [{"start": 17, "end": 23, "label": "LOC"}, {"start": 26, "end": 32, "label": "LOC"}, {"start": 38, "end": 44, "label": "LOC"}, {"start": 47, "end": 56, "label": "LOC"}, {"start": 57, "end": 65, "label": "ORG"}, {"start": 66, "end": 76, "label": "LOC"}]}
+{"id": "ru-ner-610c435a7d37cae78397", "entities": [{"start": 0, "end": 8, "label": "PER"}]}
+{"id": "ru-ner-4219a3d9790b7ba35e6d", "entities": [{"start": 10, "end": 26, "label": "PER"}, {"start": 40, "end": 66, "label": "PER"}]}
+{"id": "ru-ner-68763b40c9bfd4b0902f", "entities": [{"start": 47, "end": 52, "label": "LOC"}, {"start": 53, "end": 66, "label": "PER"}, {"start": 83, "end": 89, "label": "PER"}]}
+{"id": "ru-ner-99f3391a2dddd96df8d0", "entities": [{"start": 38, "end": 41, "label": "ORG"}]}
+{"id": "ru-ner-baad7717e766e7daff10", "entities": [{"start": 63, "end": 80, "label": "PER"}, {"start": 103, "end": 120, "label": "PER"}]}
+{"id": "ru-ner-284ff012e50c03185bbc", "entities": [{"start": 41, "end": 53, "label": "ORG"}]}
+{"id": "ru-ner-e18656d3ebef6c7abcc0", "entities": [{"start": 72, "end": 81, "label": "LOC"}]}
+{"id": "ru-ner-b992f13bcc05318f4598", "entities": [{"start": 57, "end": 59, "label": "ORG"}]}
+{"id": "ru-ner-12ba6aa899f34e6bd34e", "entities": [{"start": 0, "end": 7, "label": "ORG"}, {"start": 27, "end": 42, "label": "ORG"}]}
+{"id": "ru-ner-def46538694b37e85a31", "entities": [{"start": 2, "end": 10, "label": "PER"}]}
+{"id": "ru-ner-85ec928a3acc92b147e0", "entities": [{"start": 0, "end": 35, "label": "ORG"}]}
+{"id": "ru-ner-ca0982adbd30d8fc6370", "entities": [{"start": 39, "end": 63, "label": "ORG"}]}
+{"id": "ru-ner-54ac90ca1e58926cac3c", "entities": [{"start": 85, "end": 104, "label": "PER"}]}
+{"id": "ru-ner-d87feced257de356be1d", "entities": [{"start": 36, "end": 40, "label": "ORG"}]}
+{"id": "ru-ner-ae9394810233f569413e", "entities": [{"start": 44, "end": 59, "label": "PER"}]}
+{"id": "ru-ner-215dba6139b3f25fb149", "entities": [{"start": 50, "end": 63, "label": "LOC"}]}
+{"id": "ru-ner-b61992be5eb931a0d6bc", "entities": [{"start": 35, "end": 40, "label": "LOC"}, {"start": 79, "end": 84, "label": "LOC"}]}
+{"id": "ru-ner-9fc5c636b0bfcab9ce78", "entities": [{"start": 29, "end": 33, "label": "PER"}]}
+{"id": "ru-ner-133e19f4d8eb825e67c1", "entities": [{"start": 27, "end": 41, "label": "PER"}]}
+{"id": "ru-ner-3108f362ffb8cf03494d", "entities": [{"start": 23, "end": 42, "label": "ORG"}, {"start": 45, "end": 52, "label": "ORG"}]}
+{"id": "ru-ner-e629e2e08bc649a62375", "entities": []}
+{"id": "ru-ner-23292719976c5c783ff9", "entities": [{"start": 76, "end": 86, "label": "ORG"}, {"start": 87, "end": 99, "label": "LOC"}]}
+{"id": "ru-ner-8a411ed96fd3b5a91663", "entities": [{"start": 25, "end": 31, "label": "LOC"}]}
+{"id": "ru-ner-e0df7021009839539cf4", "entities": [{"start": 41, "end": 60, "label": "PER"}]}
+{"id": "ru-ner-1ddddf5706915bc84a47", "entities": [{"start": 14, "end": 24, "label": "ORG"}, {"start": 39, "end": 44, "label": "LOC"}, {"start": 65, "end": 74, "label": "LOC"}, {"start": 77, "end": 82, "label": "LOC"}, {"start": 85, "end": 93, "label": "LOC"}]}
+{"id": "ru-ner-d06a39bb9e2c2f0725bc", "entities": [{"start": 0, "end": 9, "label": "LOC"}, {"start": 12, "end": 28, "label": "LOC"}, {"start": 29, "end": 36, "label": "LOC"}]}
+{"id": "ru-ner-70cc4b99aff3b0e85d7c", "entities": [{"start": 32, "end": 38, "label": "ORG"}, {"start": 56, "end": 63, "label": "ORG"}]}
+{"id": "ru-ner-70e2d6d6a44548726636", "entities": [{"start": 8, "end": 40, "label": "ORG"}]}
+{"id": "ru-ner-40c017e9afde552ad06f", "entities": [{"start": 16, "end": 21, "label": "LOC"}, {"start": 24, "end": 31, "label": "LOC"}, {"start": 34, "end": 46, "label": "LOC"}]}
+{"id": "ru-ner-e250faaae0ec79f4340d", "entities": []}
+{"id": "ru-ner-4bb1dd71db33553b57b1", "entities": [{"start": 84, "end": 102, "label": "ORG"}, {"start": 102, "end": 109, "label": "PER"}]}
+{"id": "ru-ner-7055d42772cf4cba8d1b", "entities": [{"start": 49, "end": 66, "label": "ORG"}]}
+{"id": "ru-ner-8101fbb39d7372ac4ea0", "entities": []}
+{"id": "ru-ner-90d66ab84b2908fc1c21", "entities": []}
+{"id": "ru-ner-90a47e21c05413401f48", "entities": [{"start": 11, "end": 22, "label": "LOC"}, {"start": 56, "end": 68, "label": "LOC"}, {"start": 79, "end": 90, "label": "LOC"}, {"start": 126, "end": 129, "label": "LOC"}, {"start": 180, "end": 191, "label": "LOC"}]}
+{"id": "ru-ner-987f278e0440121a9b10", "entities": [{"start": 105, "end": 120, "label": "PER"}]}
+{"id": "ru-ner-438f446594a343520a34", "entities": [{"start": 0, "end": 95, "label": "ORG"}]}
+{"id": "ru-ner-fce3bb1ca2af6498376b", "entities": [{"start": 46, "end": 51, "label": "LOC"}]}
+{"id": "ru-ner-b80cdd4c9b17f84ebae7", "entities": [{"start": 72, "end": 87, "label": "PER"}]}
+{"id": "ru-ner-cdb7bfaa8066193942a4", "entities": [{"start": 63, "end": 68, "label": "LOC"}, {"start": 103, "end": 111, "label": "LOC"}, {"start": 112, "end": 136, "label": "PER"}, {"start": 148, "end": 154, "label": "LOC"}, {"start": 155, "end": 170, "label": "PER"}, {"start": 182, "end": 189, "label": "LOC"}, {"start": 197, "end": 206, "label": "PER"}, {"start": 218, "end": 226, "label": "LOC"}, {"start": 227, "end": 246, "label": "PER"}, {"start": 258, "end": 265, "label": "LOC"}, {"start": 266, "end": 280, "label": "PER"}, {"start": 292, "end": 298, "label": "LOC"}, {"start": 299, "end": 320, "label": "PER"}, {"start": 335, "end": 354, "label": "ORG"}, {"start": 355, "end": 367, "label": "PER"}, {"start": 382, "end": 402, "label": "ORG"}, {"start": 403, "end": 417, "label": "PER"}, {"start": 459, "end": 465, "label": "LOC"}, {"start": 468, "end": 473, "label": "LOC"}]}
+{"id": "ru-ner-5ac4a0f09ddefb0e3382", "entities": [{"start": 25, "end": 76, "label": "ORG"}]}
+{"id": "ru-ner-5b7dfc9508c7eb172634", "entities": [{"start": 85, "end": 91, "label": "PER"}, {"start": 94, "end": 101, "label": "LOC"}]}
+{"id": "ru-ner-2f2cb2c7a15dcba0e345", "entities": [{"start": 46, "end": 67, "label": "ORG"}, {"start": 68, "end": 74, "label": "LOC"}]}
+{"id": "ru-ner-895e4270671fa732b6a4", "entities": []}
+{"id": "ru-ner-acb2072f2b803890a4c8", "entities": [{"start": 0, "end": 7, "label": "LOC"}, {"start": 8, "end": 13, "label": "LOC"}, {"start": 39, "end": 45, "label": "LOC"}, {"start": 48, "end": 55, "label": "LOC"}, {"start": 87, "end": 93, "label": "LOC"}, {"start": 96, "end": 103, "label": "LOC"}]}
+{"id": "ru-ner-f9df89726a9d8f5eaa92", "entities": [{"start": 44, "end": 48, "label": "PER"}]}
+{"id": "ru-ner-32961d8610556878c6f6", "entities": []}
+{"id": "ru-ner-c5098a7a5e9d94a8b342", "entities": [{"start": 105, "end": 114, "label": "ORG"}]}
+{"id": "ru-ner-4495e6c253d0cecbf03a", "entities": [{"start": 25, "end": 31, "label": "LOC"}, {"start": 34, "end": 51, "label": "LOC"}]}
+{"id": "ru-ner-961e7f27160e4b9f70f5", "entities": [{"start": 51, "end": 58, "label": "LOC"}, {"start": 61, "end": 65, "label": "LOC"}]}
+{"id": "ru-ner-c8b2e9d97f5b4be2dbb2", "entities": [{"start": 29, "end": 35, "label": "LOC"}, {"start": 38, "end": 44, "label": "LOC"}]}
+{"id": "ru-ner-985a7a4a43c1745fd7d8", "entities": []}
+{"id": "ru-ner-37d97693d86dd296fcde", "entities": [{"start": 0, "end": 26, "label": "LOC"}]}
+{"id": "ru-ner-92358aa2c230e7a5fd88", "entities": [{"start": 15, "end": 36, "label": "ORG"}]}
+{"id": "ru-ner-41c01986d66920c5ebb5", "entities": [{"start": 83, "end": 97, "label": "PER"}]}
+{"id": "ru-ner-5f7ce131483c333be4ea", "entities": [{"start": 89, "end": 102, "label": "PER"}]}
+{"id": "ru-ner-a0fc72f1f2cac42e4ed2", "entities": [{"start": 47, "end": 67, "label": "PER"}, {"start": 116, "end": 134, "label": "PER"}, {"start": 189, "end": 205, "label": "PER"}]}
+{"id": "ru-ner-d220b489e589cd7bd227", "entities": [{"start": 25, "end": 38, "label": "ORG"}, {"start": 41, "end": 49, "label": "ORG"}]}
+{"id": "ru-ner-76aeb628dcc6c643f95e", "entities": [{"start": 0, "end": 44, "label": "ORG"}]}
+{"id": "ru-ner-239436c9b3e27b9a54ee", "entities": [{"start": 52, "end": 54, "label": "PER"}]}
+{"id": "ru-ner-e5beb14e66acadd9a759", "entities": [{"start": 26, "end": 35, "label": "PER"}]}
+{"id": "ru-ner-f08c961ed0aeacb3ce3d", "entities": [{"start": 42, "end": 43, "label": "PER"}]}
+{"id": "ru-ner-95453354ed1b831648ca", "entities": [{"start": 53, "end": 56, "label": "LOC"}]}
+{"id": "ru-ner-4ebd4d2f6d4a7ab0c34f", "entities": [{"start": 21, "end": 29, "label": "LOC"}, {"start": 40, "end": 46, "label": "LOC"}]}
+{"id": "ru-ner-d83a8ceda8d388704b29", "entities": [{"start": 82, "end": 88, "label": "ORG"}]}
+{"id": "ru-ner-9e14f4142e75d613a3c9", "entities": []}
+{"id": "ru-ner-ddaee40eb78d71dd7cf6", "entities": []}
+{"id": "ru-ner-64ca53a6f7ffc97f7dbf", "entities": [{"start": 43, "end": 46, "label": "ORG"}]}
+{"id": "ru-ner-298eeba16089df5669c3", "entities": [{"start": 60, "end": 68, "label": "ORG"}]}
+{"id": "ru-ner-cc0ddfa17e11e3bec627", "entities": [{"start": 0, "end": 41, "label": "ORG"}]}
+{"id": "ru-ner-29ff4418c50f74a8fff2", "entities": [{"start": 23, "end": 31, "label": "LOC"}]}
+{"id": "ru-ner-5d6ab598def4a371be6e", "entities": [{"start": 95, "end": 104, "label": "LOC"}, {"start": 107, "end": 112, "label": "LOC"}, {"start": 115, "end": 122, "label": "LOC"}, {"start": 125, "end": 139, "label": "LOC"}]}
+{"id": "ru-ner-b08b62956f77481150c8", "entities": [{"start": 31, "end": 34, "label": "LOC"}]}
+{"id": "ru-ner-9021ea9cdba65f31a5bf", "entities": [{"start": 78, "end": 83, "label": "ORG"}]}
+{"id": "ru-ner-4711ec2454b7adc834a1", "entities": [{"start": 10, "end": 51, "label": "ORG"}, {"start": 54, "end": 59, "label": "LOC"}, {"start": 62, "end": 76, "label": "ORG"}, {"start": 85, "end": 92, "label": "ORG"}]}
+{"id": "ru-ner-e4a9564ebf8c84149848", "entities": [{"start": 20, "end": 63, "label": "ORG"}, {"start": 63, "end": 64, "label": "PER"}, {"start": 64, "end": 65, "label": "ORG"}, {"start": 65, "end": 66, "label": "PER"}, {"start": 67, "end": 75, "label": "ORG"}]}
+{"id": "ru-ner-5a845ecabf3a0296e5d2", "entities": [{"start": 104, "end": 110, "label": "LOC"}]}
+{"id": "ru-ner-1dddc46119219f2f8b34", "entities": []}
+{"id": "ru-ner-a96d7c4b6909e2983e8a", "entities": [{"start": 54, "end": 61, "label": "LOC"}, {"start": 64, "end": 73, "label": "LOC"}]}
+{"id": "ru-ner-7a192d4a9d263e78f00e", "entities": [{"start": 0, "end": 8, "label": "PER"}]}
+{"id": "ru-ner-65bb8021dc5257d0fba0", "entities": [{"start": 45, "end": 58, "label": "ORG"}]}
+{"id": "ru-ner-07d19b94ac211173dc45", "entities": [{"start": 48, "end": 65, "label": "PER"}, {"start": 68, "end": 81, "label": "PER"}]}
+{"id": "ru-ner-75551869ed19af417dd2", "entities": []}
+{"id": "ru-ner-7d89cf5a5f17ea7018c8", "entities": []}
+{"id": "ru-ner-993ed01aa33591f640e3", "entities": [{"start": 0, "end": 13, "label": "ORG"}, {"start": 16, "end": 20, "label": "LOC"}]}
+{"id": "ru-ner-ec1dd39fb1af757f1bd9", "entities": [{"start": 68, "end": 77, "label": "ORG"}]}
+{"id": "ru-ner-d0df5e89e71dba00f0da", "entities": [{"start": 75, "end": 81, "label": "LOC"}, {"start": 84, "end": 94, "label": "LOC"}]}
+{"id": "ru-ner-079315a38df88b794b42", "entities": []}
+{"id": "ru-ner-9ae0d798aedb1e0d0e1a", "entities": [{"start": 28, "end": 35, "label": "ORG"}, {"start": 36, "end": 59, "label": "ORG"}]}
+{"id": "ru-ner-f32f575e2510eb03e16b", "entities": [{"start": 0, "end": 6, "label": "PER"}]}
+{"id": "ru-ner-1388be1843d5ab468f5d", "entities": [{"start": 48, "end": 77, "label": "ORG"}]}
+{"id": "ru-ner-f97327392dda86dffaf8", "entities": [{"start": 43, "end": 48, "label": "LOC"}]}
+{"id": "ru-ner-2856e755cde8311fd8a7", "entities": [{"start": 15, "end": 21, "label": "PER"}]}
+{"id": "ru-ner-a1e6dae5abae798b59dc", "entities": [{"start": 25, "end": 40, "label": "PER"}]}
+{"id": "ru-ner-aa82cda86ec1dfec7c7f", "entities": [{"start": 17, "end": 58, "label": "ORG"}]}
+{"id": "ru-ner-e44de7ec4f28a7c4006e", "entities": [{"start": 4, "end": 12, "label": "LOC"}, {"start": 20, "end": 37, "label": "LOC"}]}
+{"id": "ru-ner-a147b6ed01d44f15377a", "entities": []}
+{"id": "ru-ner-7a2c74dc639571f3bef3", "entities": [{"start": 36, "end": 57, "label": "ORG"}]}
+{"id": "ru-ner-0f5aa4cf793a951fa393", "entities": []}
+{"id": "ru-ner-9d928741ae32f9d38cbd", "entities": [{"start": 0, "end": 4, "label": "PER"}, {"start": 57, "end": 70, "label": "PER"}, {"start": 172, "end": 192, "label": "PER"}, {"start": 214, "end": 219, "label": "LOC"}]}
+{"id": "ru-ner-a8326c69a894c6853535", "entities": [{"start": 2, "end": 9, "label": "ORG"}, {"start": 54, "end": 67, "label": "ORG"}]}
+{"id": "ru-ner-fa733ae9105239800001", "entities": [{"start": 0, "end": 9, "label": "PER"}]}
+{"id": "ru-ner-e993813db0064dffaee2", "entities": [{"start": 106, "end": 112, "label": "LOC"}]}
+{"id": "ru-ner-27a98258f165f66d297b", "entities": [{"start": 45, "end": 52, "label": "PER"}]}
+{"id": "ru-ner-e968454fc5093a96566c", "entities": []}
+{"id": "ru-ner-c0f322c8b5bf3e664a5e", "entities": [{"start": 50, "end": 52, "label": "ORG"}, {"start": 92, "end": 106, "label": "PER"}, {"start": 155, "end": 157, "label": "ORG"}]}
+{"id": "ru-ner-57c1b72ed21ae7343537", "entities": []}
+{"id": "ru-ner-534f12f5cc9ceddd836b", "entities": [{"start": 2, "end": 7, "label": "LOC"}, {"start": 27, "end": 35, "label": "ORG"}]}
+{"id": "ru-ner-834dff224619292b0350", "entities": []}
+{"id": "ru-ner-24308af2b52d985c4db9", "entities": [{"start": 1, "end": 8, "label": "ORG"}, {"start": 36, "end": 45, "label": "ORG"}, {"start": 89, "end": 95, "label": "LOC"}]}
+{"id": "ru-ner-a72fac1d732ce0e508d1", "entities": [{"start": 34, "end": 57, "label": "ORG"}]}
+{"id": "ru-ner-a0c0db38f07c74a20764", "entities": [{"start": 50, "end": 63, "label": "ORG"}]}
+{"id": "ru-ner-6bc0ae882374833ecb27", "entities": [{"start": 176, "end": 185, "label": "ORG"}, {"start": 188, "end": 202, "label": "LOC"}, {"start": 210, "end": 226, "label": "LOC"}, {"start": 238, "end": 241, "label": "ORG"}]}
+{"id": "ru-ner-538ba2fbd547622ddffc", "entities": [{"start": 36, "end": 46, "label": "LOC"}, {"start": 50, "end": 59, "label": "LOC"}, {"start": 233, "end": 243, "label": "LOC"}, {"start": 244, "end": 251, "label": "ORG"}]}
+{"id": "ru-ner-3f08610d53aebc4da3ca", "entities": [{"start": 0, "end": 58, "label": "ORG"}, {"start": 102, "end": 108, "label": "ORG"}]}
+{"id": "ru-ner-69865da7f1b6274a3dd9", "entities": [{"start": 2, "end": 7, "label": "LOC"}, {"start": 94, "end": 97, "label": "ORG"}, {"start": 110, "end": 115, "label": "LOC"}, {"start": 192, "end": 215, "label": "ORG"}, {"start": 226, "end": 238, "label": "PER"}, {"start": 241, "end": 258, "label": "PER"}]}
+{"id": "ru-ner-1f3316f5ae4fcb6d0b57", "entities": [{"start": 16, "end": 24, "label": "LOC"}]}
+{"id": "ru-ner-ec94108b0514327dd892", "entities": [{"start": 33, "end": 41, "label": "PER"}]}
+{"id": "ru-ner-8712beea6c0bff8c8f7b", "entities": [{"start": 29, "end": 37, "label": "ORG"}, {"start": 46, "end": 53, "label": "PER"}, {"start": 56, "end": 68, "label": "PER"}, {"start": 71, "end": 85, "label": "PER"}]}
+{"id": "ru-ner-aa03eac99d67be89b202", "entities": [{"start": 71, "end": 86, "label": "PER"}]}
+{"id": "ru-ner-9a4446ef41e29ec77df1", "entities": []}
+{"id": "ru-ner-03f69582902a7bc6c8a0", "entities": [{"start": 17, "end": 34, "label": "ORG"}]}
+{"id": "ru-ner-7c83e9521925511cda45", "entities": [{"start": 37, "end": 41, "label": "ORG"}]}
+{"id": "ru-ner-efe2a018739a11dc37f0", "entities": [{"start": 49, "end": 54, "label": "LOC"}]}
+{"id": "ru-ner-09e16a8c7fb974b77794", "entities": [{"start": 55, "end": 58, "label": "LOC"}]}
+{"id": "ru-ner-e5ab125f58e4900c7779", "entities": [{"start": 29, "end": 36, "label": "PER"}]}
+{"id": "ru-ner-cc9d0f5d69a7d5327f89", "entities": [{"start": 38, "end": 41, "label": "ORG"}]}
+{"id": "ru-ner-faefa3367e3f828cf167", "entities": [{"start": 0, "end": 7, "label": "LOC"}, {"start": 8, "end": 15, "label": "ORG"}, {"start": 30, "end": 48, "label": "LOC"}]}
+{"id": "ru-ner-6d1eb562b2837f890052", "entities": []}
+{"id": "ru-ner-30832e525f310aa116dd", "entities": [{"start": 40, "end": 49, "label": "LOC"}]}
+{"id": "ru-ner-312687e1a22f8af9d6b5", "entities": [{"start": 101, "end": 116, "label": "PER"}]}
+{"id": "ru-ner-d0d851696b1a50584f5f", "entities": [{"start": 44, "end": 57, "label": "PER"}]}
+{"id": "ru-ner-33d88fe4f3aab67580ac", "entities": [{"start": 183, "end": 189, "label": "LOC"}, {"start": 192, "end": 213, "label": "LOC"}]}
+{"id": "ru-ner-1460bb41b4d3e8479432", "entities": [{"start": 55, "end": 69, "label": "PER"}]}
+{"id": "ru-ner-250c04bd17e72582aaf4", "entities": [{"start": 27, "end": 33, "label": "LOC"}]}
+{"id": "ru-ner-f2589374e2b86958c30f", "entities": [{"start": 0, "end": 15, "label": "LOC"}, {"start": 18, "end": 39, "label": "LOC"}]}
+{"id": "ru-ner-c4568c087b29dd58584a", "entities": [{"start": 56, "end": 61, "label": "LOC"}]}
+{"id": "ru-ner-5e79bbc4504d30384008", "entities": [{"start": 15, "end": 41, "label": "PER"}, {"start": 83, "end": 101, "label": "PER"}, {"start": 176, "end": 197, "label": "PER"}]}
+{"id": "ru-ner-1931d3c3274d627ad3ff", "entities": [{"start": 80, "end": 88, "label": "LOC"}, {"start": 91, "end": 97, "label": "LOC"}]}
+{"id": "ru-ner-a1c6a910cc46b09418b9", "entities": [{"start": 58, "end": 73, "label": "PER"}]}
+{"id": "ru-ner-64f8736e98264bccff55", "entities": [{"start": 0, "end": 8, "label": "PER"}]}
+{"id": "ru-ner-793c3abfdc552c300ebe", "entities": [{"start": 61, "end": 73, "label": "PER"}]}
+{"id": "ru-ner-87707d0c06596e767e42", "entities": []}
+{"id": "ru-ner-1321900952956a1b5654", "entities": [{"start": 38, "end": 47, "label": "LOC"}]}
+{"id": "ru-ner-31e1c47f3c21bce67aa7", "entities": [{"start": 76, "end": 92, "label": "PER"}]}
+{"id": "ru-ner-6558f46d30788f40d16f", "entities": [{"start": 62, "end": 71, "label": "ORG"}]}
+{"id": "ru-ner-44d9cab98a05b4c528de", "entities": [{"start": 0, "end": 41, "label": "ORG"}]}
+{"id": "ru-ner-dbbe7c7e710a413cb13b", "entities": []}
+{"id": "ru-ner-82bef5b72efaf6726301", "entities": [{"start": 47, "end": 65, "label": "LOC"}, {"start": 146, "end": 152, "label": "LOC"}]}
+{"id": "ru-ner-8e13e376ddb14af95c65", "entities": [{"start": 72, "end": 78, "label": "PER"}, {"start": 81, "end": 88, "label": "PER"}]}
+{"id": "ru-ner-6568c3320737bc0e07d9", "entities": [{"start": 0, "end": 10, "label": "PER"}, {"start": 33, "end": 40, "label": "LOC"}, {"start": 41, "end": 47, "label": "PER"}, {"start": 55, "end": 64, "label": "PER"}]}
+{"id": "ru-ner-6d454b62219da94ec48e", "entities": [{"start": 0, "end": 15, "label": "PER"}, {"start": 27, "end": 32, "label": "LOC"}]}
+{"id": "ru-ner-f2cabc5a3771371f38fa", "entities": [{"start": 115, "end": 133, "label": "PER"}]}
+{"id": "ru-ner-1ecfd5fb3a57c6d4ca87", "entities": [{"start": 0, "end": 15, "label": "PER"}]}
+{"id": "ru-ner-e7c144cf57eba6a728c4", "entities": [{"start": 30, "end": 45, "label": "ORG"}, {"start": 48, "end": 56, "label": "LOC"}, {"start": 57, "end": 65, "label": "ORG"}, {"start": 145, "end": 164, "label": "ORG"}]}
+{"id": "ru-ner-a9b43368497ba854a254", "entities": []}
+{"id": "ru-ner-973705f97163bbfb3450", "entities": [{"start": 26, "end": 31, "label": "ORG"}, {"start": 111, "end": 115, "label": "ORG"}, {"start": 116, "end": 121, "label": "PER"}]}
+{"id": "ru-ner-731cceadb588ff8eabff", "entities": []}
+{"id": "ru-ner-d827e3124106aacce9fb", "entities": [{"start": 0, "end": 15, "label": "PER"}]}
+{"id": "ru-ner-db5a32de609f9c9d6df1", "entities": [{"start": 37, "end": 62, "label": "ORG"}, {"start": 65, "end": 72, "label": "ORG"}]}
+{"id": "ru-ner-5705a87515430e84f62b", "entities": [{"start": 2, "end": 7, "label": "LOC"}]}
+{"id": "ru-ner-05f1cbf57d5cb178f790", "entities": [{"start": 44, "end": 50, "label": "LOC"}]}
+{"id": "ru-ner-8251d4b200de4693a04c", "entities": [{"start": 173, "end": 213, "label": "ORG"}, {"start": 236, "end": 261, "label": "ORG"}]}
+{"id": "ru-ner-1d13405cd07402ea8567", "entities": []}
+{"id": "ru-ner-3db2cd8918381bab1708", "entities": [{"start": 55, "end": 103, "label": "ORG"}]}
+{"id": "ru-ner-578d9491b0a120c8aff1", "entities": [{"start": 0, "end": 56, "label": "ORG"}]}
+{"id": "ru-ner-e681979d5572e94394fd", "entities": [{"start": 0, "end": 25, "label": "ORG"}]}
+{"id": "ru-ner-5d4d8774cf91921f1ba8", "entities": [{"start": 55, "end": 63, "label": "LOC"}]}
+{"id": "ru-ner-93bde95fc850775ebc52", "entities": [{"start": 41, "end": 46, "label": "ORG"}]}
+{"id": "ru-ner-4f08746c07c947c3f77d", "entities": []}
+{"id": "ru-ner-14f4e21a1eea2548d402", "entities": [{"start": 7, "end": 21, "label": "PER"}]}
+{"id": "ru-ner-be96798baae005f098aa", "entities": [{"start": 117, "end": 129, "label": "PER"}, {"start": 138, "end": 150, "label": "PER"}, {"start": 153, "end": 174, "label": "PER"}, {"start": 183, "end": 194, "label": "PER"}, {"start": 204, "end": 215, "label": "PER"}, {"start": 249, "end": 256, "label": "LOC"}, {"start": 257, "end": 274, "label": "PER"}, {"start": 283, "end": 298, "label": "PER"}]}
+{"id": "ru-ner-36c2fdb75a2f9d2615f2", "entities": [{"start": 34, "end": 51, "label": "PER"}]}
+{"id": "ru-ner-956effb5df2a410861c0", "entities": [{"start": 0, "end": 8, "label": "LOC"}, {"start": 9, "end": 30, "label": "ORG"}]}
+{"id": "ru-ner-4d36850e79ab7005d82a", "entities": []}
+{"id": "ru-ner-ad183a424e9740deb310", "entities": [{"start": 43, "end": 53, "label": "LOC"}]}
+{"id": "ru-ner-edc17f39e6e9fb88d626", "entities": [{"start": 47, "end": 59, "label": "LOC"}, {"start": 62, "end": 70, "label": "LOC"}, {"start": 73, "end": 80, "label": "LOC"}]}
+{"id": "ru-ner-d71d439e8fbcfacdcb10", "entities": [{"start": 59, "end": 74, "label": "LOC"}]}
+{"id": "ru-ner-c22a2557765380f81aeb", "entities": [{"start": 32, "end": 38, "label": "LOC"}, {"start": 39, "end": 57, "label": "PER"}, {"start": 115, "end": 126, "label": "LOC"}]}
+{"id": "ru-ner-9a06646d246a0b0d93d9", "entities": []}
+{"id": "ru-ner-81618b867b35347eb05d", "entities": [{"start": 34, "end": 48, "label": "PER"}, {"start": 157, "end": 170, "label": "PER"}]}
+{"id": "ru-ner-fdce2a151873bf772138", "entities": [{"start": 20, "end": 26, "label": "PER"}, {"start": 29, "end": 36, "label": "LOC"}, {"start": 56, "end": 63, "label": "LOC"}, {"start": 64, "end": 77, "label": "PER"}, {"start": 80, "end": 94, "label": "PER"}, {"start": 149, "end": 155, "label": "LOC"}, {"start": 187, "end": 190, "label": "LOC"}, {"start": 191, "end": 206, "label": "PER"}, {"start": 221, "end": 227, "label": "LOC"}, {"start": 228, "end": 246, "label": "PER"}]}
+{"id": "ru-ner-75f7feb813396e122417", "entities": []}
+{"id": "ru-ner-29b7ea71785609913c2c", "entities": [{"start": 9, "end": 17, "label": "LOC"}]}
+{"id": "ru-ner-b46f4235eb67d39a3bb9", "entities": [{"start": 19, "end": 25, "label": "LOC"}, {"start": 28, "end": 35, "label": "LOC"}]}
+{"id": "ru-ner-2d4f10f2b1e5b6d369ba", "entities": [{"start": 0, "end": 11, "label": "PER"}]}
+{"id": "ru-ner-10b586ab1e5e720d9b01", "entities": [{"start": 26, "end": 47, "label": "ORG"}]}
+{"id": "ru-ner-183566640b28bdf0a888", "entities": [{"start": 27, "end": 34, "label": "PER"}]}
+{"id": "ru-ner-d0e977def5598a85f604", "entities": [{"start": 75, "end": 88, "label": "LOC"}]}
+{"id": "ru-ner-50d116435ca7d28b394c", "entities": [{"start": 46, "end": 64, "label": "ORG"}, {"start": 142, "end": 146, "label": "ORG"}]}
+{"id": "ru-ner-29aa2fe42e096d1f40f6", "entities": [{"start": 31, "end": 40, "label": "LOC"}]}
+{"id": "ru-ner-04dc329a860dd70071ad", "entities": [{"start": 0, "end": 36, "label": "ORG"}, {"start": 37, "end": 45, "label": "ORG"}, {"start": 78, "end": 89, "label": "PER"}, {"start": 91, "end": 98, "label": "PER"}]}
+{"id": "ru-ner-dcfbe952da990f9e0c38", "entities": [{"start": 2, "end": 10, "label": "LOC"}]}
+{"id": "ru-ner-1f45d8ae7c24be864ab4", "entities": [{"start": 54, "end": 64, "label": "ORG"}]}
+{"id": "ru-ner-dd23456737a68d1089cf", "entities": []}
+{"id": "ru-ner-39d957426d5e51e5b085", "entities": []}
+{"id": "ru-ner-d0377cbaf6885baf994e", "entities": [{"start": 91, "end": 101, "label": "LOC"}]}
+{"id": "ru-ner-ad3450d8ed5f20805dd9", "entities": [{"start": 29, "end": 42, "label": "ORG"}]}
+{"id": "ru-ner-1699027e4171067918c3", "entities": []}
+{"id": "ru-ner-1cf5ef2fc3fc9de146c1", "entities": [{"start": 9, "end": 20, "label": "ORG"}]}
+{"id": "ru-ner-d0f269586e2bab4ac259", "entities": [{"start": 14, "end": 46, "label": "ORG"}]}
+{"id": "ru-ner-07d293a4936f2e2c1f8c", "entities": [{"start": 26, "end": 35, "label": "ORG"}, {"start": 36, "end": 49, "label": "PER"}, {"start": 97, "end": 100, "label": "LOC"}]}
+{"id": "ru-ner-b3725cf12f60d4825370", "entities": [{"start": 0, "end": 21, "label": "PER"}]}
+{"id": "ru-ner-8c0ee09f2a53ec8084d0", "entities": [{"start": 13, "end": 29, "label": "LOC"}, {"start": 30, "end": 45, "label": "LOC"}]}
+{"id": "ru-ner-21ec0a5106c2f4750117", "entities": []}
+{"id": "ru-ner-01edc9671bf89bc07193", "entities": [{"start": 4, "end": 19, "label": "PER"}]}
+{"id": "ru-ner-fa2d8cfa5a38d23013e0", "entities": [{"start": 99, "end": 111, "label": "PER"}]}
+{"id": "ru-ner-39dbfdeaa2b2b2303f3b", "entities": []}
+{"id": "ru-ner-74ba83e0ec657c826658", "entities": [{"start": 28, "end": 38, "label": "ORG"}, {"start": 39, "end": 45, "label": "PER"}, {"start": 71, "end": 82, "label": "ORG"}]}
+{"id": "ru-ner-092d474f63ee26d1385e", "entities": [{"start": 25, "end": 45, "label": "PER"}]}
+{"id": "ru-ner-8953b59cce971ad94655", "entities": []}
+{"id": "ru-ner-2729ebb67e482ca2255d", "entities": [{"start": 72, "end": 78, "label": "PER"}]}
+{"id": "ru-ner-485606758d0519b6f078", "entities": [{"start": 30, "end": 42, "label": "ORG"}, {"start": 54, "end": 68, "label": "ORG"}, {"start": 91, "end": 98, "label": "ORG"}, {"start": 110, "end": 119, "label": "ORG"}, {"start": 122, "end": 135, "label": "ORG"}, {"start": 168, "end": 174, "label": "LOC"}]}
+{"id": "ru-ner-4a45c7fe68a836d3345e", "entities": [{"start": 26, "end": 32, "label": "LOC"}, {"start": 44, "end": 48, "label": "LOC"}, {"start": 51, "end": 65, "label": "LOC"}, {"start": 77, "end": 82, "label": "LOC"}, {"start": 85, "end": 90, "label": "LOC"}, {"start": 94, "end": 101, "label": "LOC"}, {"start": 104, "end": 113, "label": "LOC"}, {"start": 116, "end": 123, "label": "LOC"}]}
+{"id": "ru-ner-66d87c0a3f486c302ad0", "entities": [{"start": 46, "end": 56, "label": "LOC"}]}
+{"id": "ru-ner-7c9ea02e514a460508f3", "entities": [{"start": 36, "end": 42, "label": "LOC"}]}
+{"id": "ru-ner-ac78ec500f78ece76430", "entities": [{"start": 0, "end": 38, "label": "ORG"}, {"start": 45, "end": 50, "label": "ORG"}]}
+{"id": "ru-ner-942b24934821303772bc", "entities": [{"start": 0, "end": 34, "label": "ORG"}]}
+{"id": "ru-ner-5802b6b719d5cbe5a9ba", "entities": [{"start": 0, "end": 14, "label": "PER"}, {"start": 55, "end": 65, "label": "PER"}]}
+{"id": "ru-ner-0f20503fa48c23d77a33", "entities": [{"start": 42, "end": 55, "label": "PER"}]}
+{"id": "ru-ner-8e52ddb4e36a6afa5023", "entities": [{"start": 30, "end": 46, "label": "ORG"}]}
+{"id": "ru-ner-28bbf7ee09f25f292cdf", "entities": [{"start": 0, "end": 12, "label": "PER"}, {"start": 63, "end": 66, "label": "PER"}]}
+{"id": "ru-ner-67447d7b504b19910e1f", "entities": [{"start": 0, "end": 32, "label": "ORG"}]}
+{"id": "ru-ner-071a41fa733d3fdebcdf", "entities": [{"start": 56, "end": 64, "label": "ORG"}]}
+{"id": "ru-ner-bfb603a3e281d99db9c5", "entities": [{"start": 15, "end": 21, "label": "PER"}, {"start": 24, "end": 39, "label": "PER"}, {"start": 78, "end": 101, "label": "PER"}, {"start": 103, "end": 128, "label": "PER"}]}
+{"id": "ru-ner-0a00fbe1fbd8ded1b8b9", "entities": [{"start": 0, "end": 4, "label": "PER"}, {"start": 7, "end": 26, "label": "LOC"}]}
+{"id": "ru-ner-96856aa2b68804ae0c23", "entities": [{"start": 19, "end": 31, "label": "LOC"}, {"start": 132, "end": 145, "label": "PER"}, {"start": 153, "end": 212, "label": "ORG"}, {"start": 213, "end": 230, "label": "PER"}]}
+{"id": "ru-ner-b32b23f189a3c943f141", "entities": [{"start": 26, "end": 47, "label": "ORG"}, {"start": 51, "end": 64, "label": "ORG"}]}
+{"id": "ru-ner-f1fbb7b7ef0667d36fce", "entities": [{"start": 0, "end": 10, "label": "ORG"}]}
+{"id": "ru-ner-65ba0990b3b6a7819e86", "entities": [{"start": 9, "end": 49, "label": "LOC"}, {"start": 50, "end": 57, "label": "LOC"}]}
+{"id": "ru-ner-fd999f1b024bdab03c71", "entities": [{"start": 60, "end": 67, "label": "ORG"}]}
+{"id": "ru-ner-ea8f66c1090b5ce389ea", "entities": []}
+{"id": "ru-ner-23434debefe673671252", "entities": [{"start": 76, "end": 82, "label": "ORG"}]}
+{"id": "ru-ner-dac35b7a6cc038c9dff6", "entities": []}
+{"id": "ru-ner-16e7f9f17342aa5a5d63", "entities": [{"start": 29, "end": 37, "label": "LOC"}, {"start": 40, "end": 47, "label": "LOC"}, {"start": 61, "end": 68, "label": "LOC"}, {"start": 74, "end": 82, "label": "LOC"}, {"start": 91, "end": 100, "label": "LOC"}]}
+{"id": "ru-ner-3e8c819d36c8a62e94b7", "entities": [{"start": 4, "end": 8, "label": "PER"}, {"start": 92, "end": 101, "label": "LOC"}, {"start": 102, "end": 112, "label": "PER"}, {"start": 211, "end": 225, "label": "PER"}, {"start": 242, "end": 255, "label": "ORG"}]}
+{"id": "ru-ner-818cd9481435a6fad46f", "entities": [{"start": 9, "end": 22, "label": "LOC"}, {"start": 23, "end": 30, "label": "ORG"}, {"start": 31, "end": 37, "label": "LOC"}]}
+{"id": "ru-ner-2237bf5392eb805bb8f5", "entities": [{"start": 36, "end": 40, "label": "LOC"}]}
+{"id": "ru-ner-3b4b5a76f4f8fde1edd8", "entities": []}
+{"id": "ru-ner-5d3e9124e002970e215d", "entities": [{"start": 69, "end": 75, "label": "PER"}]}
+{"id": "ru-ner-7e32cbc0d9902969e819", "entities": [{"start": 80, "end": 98, "label": "LOC"}]}
+{"id": "ru-ner-c438dbaf678f81b518e2", "entities": [{"start": 45, "end": 51, "label": "LOC"}, {"start": 71, "end": 89, "label": "ORG"}]}
+{"id": "ru-ner-97be4248558d95f97a24", "entities": [{"start": 27, "end": 31, "label": "PER"}]}
+{"id": "ru-ner-5e1766c9fd7833b1e3ad", "entities": [{"start": 31, "end": 42, "label": "LOC"}, {"start": 47, "end": 52, "label": "LOC"}]}
+{"id": "ru-ner-262f9b087f1c97c18656", "entities": []}
+{"id": "ru-ner-5fc611be7645b887b1d2", "entities": []}
+{"id": "ru-ner-0b08dc425a093cdab0a2", "entities": [{"start": 15, "end": 35, "label": "ORG"}]}
+{"id": "ru-ner-f3b212160d0d813cd54c", "entities": [{"start": 100, "end": 106, "label": "LOC"}]}
+{"id": "ru-ner-7fae06c70e08c9c171ae", "entities": [{"start": 2, "end": 8, "label": "LOC"}, {"start": 43, "end": 53, "label": "LOC"}, {"start": 65, "end": 74, "label": "ORG"}, {"start": 102, "end": 124, "label": "PER"}, {"start": 192, "end": 207, "label": "PER"}, {"start": 231, "end": 248, "label": "LOC"}, {"start": 251, "end": 259, "label": "LOC"}]}
+{"id": "ru-ner-8dad0b219bd48d76201a", "entities": [{"start": 78, "end": 91, "label": "LOC"}]}
+{"id": "ru-ner-290f963e557368ef14c2", "entities": [{"start": 6, "end": 14, "label": "ORG"}]}
+{"id": "ru-ner-3aa5761674cf607ff5f1", "entities": [{"start": 21, "end": 30, "label": "PER"}, {"start": 53, "end": 62, "label": "ORG"}, {"start": 185, "end": 205, "label": "ORG"}]}
+{"id": "ru-ner-3935fb44677cad444102", "entities": [{"start": 53, "end": 59, "label": "LOC"}]}
+{"id": "ru-ner-9c3ca7d603952a0af75a", "entities": [{"start": 21, "end": 28, "label": "LOC"}]}
+{"id": "ru-ner-fedaa07e5ae6e004932d", "entities": [{"start": 123, "end": 128, "label": "ORG"}]}
+{"id": "ru-ner-cfe39664cc3aa55808b7", "entities": [{"start": 66, "end": 96, "label": "ORG"}]}
+{"id": "ru-ner-4ed032a70c6208c6ec56", "entities": [{"start": 0, "end": 7, "label": "LOC"}, {"start": 10, "end": 27, "label": "LOC"}]}
+{"id": "ru-ner-96533f87dc19fabe2194", "entities": [{"start": 13, "end": 29, "label": "PER"}]}
+{"id": "ru-ner-8ccf447e21bff5cd1b69", "entities": []}
+{"id": "ru-ner-69b6875b776202390c2b", "entities": [{"start": 41, "end": 53, "label": "ORG"}]}
+{"id": "ru-ner-04dc38502f16f9ae198b", "entities": []}
+{"id": "ru-ner-ffe034e6a42ba30361fe", "entities": [{"start": 57, "end": 62, "label": "ORG"}]}
+{"id": "ru-ner-f928c1b47ab0371ed9f2", "entities": [{"start": 17, "end": 39, "label": "ORG"}, {"start": 68, "end": 76, "label": "ORG"}]}
+{"id": "ru-ner-1a3e078c73b612ae6f58", "entities": [{"start": 0, "end": 20, "label": "PER"}, {"start": 21, "end": 34, "label": "PER"}, {"start": 35, "end": 46, "label": "PER"}]}
+{"id": "ru-ner-ed11f1a136021d893e86", "entities": [{"start": 59, "end": 64, "label": "PER"}]}
+{"id": "ru-ner-4ff6d324de9879a918a5", "entities": [{"start": 28, "end": 34, "label": "PER"}]}
+{"id": "ru-ner-41997050d73d958b349a", "entities": [{"start": 13, "end": 29, "label": "LOC"}]}
+{"id": "ru-ner-dcb3db2f62a591be3664", "entities": [{"start": 35, "end": 44, "label": "ORG"}]}
+{"id": "ru-ner-4e4a6f6c41b568a52033", "entities": [{"start": 41, "end": 60, "label": "ORG"}]}
+{"id": "ru-ner-c5d993d55fd178dd5d7b", "entities": [{"start": 47, "end": 66, "label": "PER"}]}
+{"id": "ru-ner-46877bc2adba09672519", "entities": [{"start": 40, "end": 48, "label": "ORG"}]}
+{"id": "ru-ner-13ba5d83a53ea54f2de2", "entities": [{"start": 39, "end": 62, "label": "ORG"}]}
+{"id": "ru-ner-a403a1f4b823c5504caa", "entities": [{"start": 0, "end": 46, "label": "ORG"}]}
+{"id": "ru-ner-11fa0ce3bd30cc57c26f", "entities": [{"start": 33, "end": 40, "label": "ORG"}, {"start": 74, "end": 81, "label": "LOC"}]}
+{"id": "ru-ner-45fbcd7b5680259691d4", "entities": [{"start": 12, "end": 18, "label": "ORG"}, {"start": 30, "end": 60, "label": "ORG"}, {"start": 94, "end": 116, "label": "ORG"}]}
+{"id": "ru-ner-6e71b3a21875fc9344fd", "entities": [{"start": 0, "end": 31, "label": "PER"}, {"start": 63, "end": 68, "label": "LOC"}]}
+{"id": "ru-ner-ab2c463b024ef8b0dfa2", "entities": [{"start": 0, "end": 10, "label": "LOC"}, {"start": 11, "end": 44, "label": "ORG"}]}
+{"id": "ru-ner-7279ec22d831b5d007ba", "entities": [{"start": 34, "end": 42, "label": "LOC"}, {"start": 104, "end": 113, "label": "PER"}]}
+{"id": "ru-ner-0154415147b750bc99b1", "entities": [{"start": 63, "end": 69, "label": "ORG"}]}
+{"id": "ru-ner-79a6f8ef81ffed1f552b", "entities": [{"start": 45, "end": 60, "label": "PER"}]}
+{"id": "ru-ner-42b6a3a12064f899eac1", "entities": [{"start": 5, "end": 13, "label": "LOC"}, {"start": 27, "end": 48, "label": "PER"}, {"start": 60, "end": 83, "label": "PER"}, {"start": 146, "end": 154, "label": "PER"}]}
+{"id": "ru-ner-b72faeb3703e6c03c5f3", "entities": [{"start": 13, "end": 16, "label": "ORG"}, {"start": 43, "end": 73, "label": "ORG"}]}
+{"id": "ru-ner-b3fd95694932d0377e72", "entities": [{"start": 30, "end": 45, "label": "ORG"}]}
+{"id": "ru-ner-e4ec505b1f925b1815b3", "entities": []}
+{"id": "ru-ner-bba9c974f2154c5b1a8c", "entities": []}
+{"id": "ru-ner-b1c19e53651805bf5f66", "entities": []}
+{"id": "ru-ner-58f74c65d9f0363d311c", "entities": [{"start": 46, "end": 53, "label": "LOC"}]}
+{"id": "ru-ner-cf4060661d283ece670f", "entities": [{"start": 43, "end": 51, "label": "PER"}]}
+{"id": "ru-ner-78f4496181a005acc2ef", "entities": [{"start": 140, "end": 148, "label": "ORG"}]}
+{"id": "ru-ner-6f02634963b9a81315a6", "entities": [{"start": 33, "end": 42, "label": "LOC"}, {"start": 101, "end": 108, "label": "LOC"}, {"start": 109, "end": 121, "label": "PER"}, {"start": 165, "end": 174, "label": "LOC"}]}
+{"id": "ru-ner-33aee2ac000db28e11a8", "entities": [{"start": 26, "end": 47, "label": "LOC"}, {"start": 51, "end": 65, "label": "LOC"}, {"start": 69, "end": 81, "label": "LOC"}]}
+{"id": "ru-ner-5c435e7fb356e2afd418", "entities": []}
+{"id": "ru-ner-1d841d5a83bd8640f2d0", "entities": [{"start": 48, "end": 59, "label": "ORG"}]}
+{"id": "ru-ner-a927e61e5e72679ff30a", "entities": [{"start": 44, "end": 56, "label": "PER"}]}
+{"id": "ru-ner-b7fbeabaf39668ec01f8", "entities": []}
+{"id": "ru-ner-c2275b6f79ceeb306a09", "entities": [{"start": 10, "end": 37, "label": "ORG"}]}
+{"id": "ru-ner-ebb7884e246a1c5a42b3", "entities": [{"start": 31, "end": 45, "label": "PER"}]}
+{"id": "ru-ner-a34636be5526be217d40", "entities": [{"start": 41, "end": 57, "label": "ORG"}]}
+{"id": "ru-ner-abd6adac7f877f78c463", "entities": [{"start": 89, "end": 107, "label": "ORG"}]}
+{"id": "ru-ner-7fb01ea409d3740c65df", "entities": [{"start": 14, "end": 21, "label": "LOC"}, {"start": 22, "end": 26, "label": "PER"}]}
+{"id": "ru-ner-516954ab50c5c354b495", "entities": [{"start": 28, "end": 42, "label": "LOC"}, {"start": 45, "end": 56, "label": "LOC"}]}
+{"id": "ru-ner-de20fc1c27d0ba152fd7", "entities": [{"start": 0, "end": 24, "label": "PER"}, {"start": 60, "end": 68, "label": "LOC"}, {"start": 104, "end": 108, "label": "LOC"}]}
+{"id": "ru-ner-80aca105f5b4723f5426", "entities": [{"start": 39, "end": 44, "label": "LOC"}, {"start": 76, "end": 84, "label": "LOC"}]}
+{"id": "ru-ner-169b7d8cc2489f758b60", "entities": [{"start": 306, "end": 308, "label": "ORG"}, {"start": 309, "end": 315, "label": "ORG"}]}
+{"id": "ru-ner-291a23395ecba08be143", "entities": [{"start": 42, "end": 51, "label": "LOC"}, {"start": 52, "end": 64, "label": "PER"}, {"start": 83, "end": 101, "label": "PER"}, {"start": 160, "end": 169, "label": "LOC"}, {"start": 182, "end": 191, "label": "LOC"}]}
+{"id": "ru-ner-ca507c6cf6ca5552146c", "entities": [{"start": 35, "end": 42, "label": "LOC"}]}
+{"id": "ru-ner-d947bd0216f067776d7f", "entities": [{"start": 48, "end": 65, "label": "PER"}, {"start": 68, "end": 75, "label": "LOC"}, {"start": 76, "end": 81, "label": "PER"}]}
+{"id": "ru-ner-560490860fe641b7e151", "entities": [{"start": 44, "end": 52, "label": "ORG"}]}
+{"id": "ru-ner-3341c6673d0f38d1b9b8", "entities": []}
+{"id": "ru-ner-307c39ddcf8f7c9dc200", "entities": []}
+{"id": "ru-ner-fd9f908a2117854c6609", "entities": [{"start": 22, "end": 28, "label": "ORG"}, {"start": 29, "end": 40, "label": "ORG"}, {"start": 48, "end": 51, "label": "ORG"}]}
+{"id": "ru-ner-d13e2d1889a791f297a6", "entities": [{"start": 49, "end": 57, "label": "LOC"}]}
+{"id": "ru-ner-1641ec0c7515dc6be628", "entities": []}
+{"id": "ru-ner-818d1a4d555fb9568f0f", "entities": [{"start": 0, "end": 6, "label": "PER"}, {"start": 9, "end": 15, "label": "PER"}]}
+{"id": "ru-ner-1a561334e56b1c739d99", "entities": [{"start": 68, "end": 85, "label": "PER"}]}
+{"id": "ru-ner-953028d13a7e333afe1b", "entities": [{"start": 30, "end": 35, "label": "LOC"}, {"start": 38, "end": 44, "label": "LOC"}]}
+{"id": "ru-ner-a5fdcb016c4b4263af61", "entities": [{"start": 0, "end": 31, "label": "ORG"}, {"start": 40, "end": 60, "label": "ORG"}, {"start": 61, "end": 67, "label": "LOC"}, {"start": 117, "end": 131, "label": "PER"}]}
+{"id": "ru-ner-ba5a387152cdfd187531", "entities": [{"start": 9, "end": 26, "label": "PER"}]}
+{"id": "ru-ner-6b515f3070a357acb208", "entities": [{"start": 0, "end": 13, "label": "PER"}]}
+{"id": "ru-ner-40ede7b898b20bee50fd", "entities": [{"start": 6, "end": 35, "label": "ORG"}, {"start": 43, "end": 51, "label": "ORG"}, {"start": 119, "end": 128, "label": "PER"}]}
+{"id": "ru-ner-974ed3c892856748dc25", "entities": [{"start": 74, "end": 81, "label": "LOC"}]}
+{"id": "ru-ner-485ce6e72e7d9c814eaa", "entities": [{"start": 13, "end": 25, "label": "LOC"}]}
+{"id": "ru-ner-c1fcf40e394698a19126", "entities": [{"start": 0, "end": 15, "label": "ORG"}]}
+{"id": "ru-ner-766c95ad0c69aadde103", "entities": [{"start": 32, "end": 44, "label": "LOC"}, {"start": 90, "end": 97, "label": "LOC"}]}
+{"id": "ru-ner-dd440ae7e57083e75e38", "entities": []}
+{"id": "ru-ner-6df57e18a3396586d5b6", "entities": []}
+{"id": "ru-ner-642c023f5be878dd400c", "entities": []}
+{"id": "ru-ner-ad4bc0834d73ba2a2767", "entities": []}
+{"id": "ru-ner-e9e12d162f4f9be84e11", "entities": [{"start": 10, "end": 20, "label": "LOC"}, {"start": 27, "end": 38, "label": "ORG"}]}
+{"id": "ru-ner-a5b8daf2319cb6c0ecc5", "entities": [{"start": 27, "end": 36, "label": "ORG"}]}
+{"id": "ru-ner-7b762de4451c79a9aa4c", "entities": [{"start": 24, "end": 76, "label": "ORG"}]}
+{"id": "ru-ner-3d47c6fa4939f9308e7c", "entities": []}
+{"id": "ru-ner-b3b44dd5107d131f732e", "entities": [{"start": 0, "end": 13, "label": "LOC"}, {"start": 16, "end": 24, "label": "LOC"}, {"start": 27, "end": 33, "label": "LOC"}]}
+{"id": "ru-ner-a613e46ae1c11e0fb7e1", "entities": [{"start": 10, "end": 18, "label": "LOC"}, {"start": 69, "end": 75, "label": "LOC"}]}
+{"id": "ru-ner-af05d21e7dfb762d2e69", "entities": [{"start": 69, "end": 74, "label": "LOC"}]}
+{"id": "ru-ner-986a635aa786ab706aff", "entities": []}
+{"id": "ru-ner-b055e31fbfc85d050957", "entities": [{"start": 28, "end": 35, "label": "PER"}, {"start": 53, "end": 63, "label": "LOC"}]}
+{"id": "ru-ner-b48653b2a018d5c9aaea", "entities": [{"start": 10, "end": 17, "label": "PER"}]}
+{"id": "ru-ner-4407efd6f222d4e42f65", "entities": [{"start": 25, "end": 27, "label": "ORG"}, {"start": 30, "end": 37, "label": "LOC"}]}
+{"id": "ru-ner-7be73c36f274b2c3fba7", "entities": [{"start": 141, "end": 146, "label": "PER"}]}
+{"id": "ru-ner-67731531b3accb6026a5", "entities": [{"start": 41, "end": 46, "label": "ORG"}, {"start": 64, "end": 76, "label": "ORG"}]}
+{"id": "ru-ner-dbb85ac31d8cf885893f", "entities": []}
+{"id": "ru-ner-aa2fb1f8c806e74f26e9", "entities": []}
+{"id": "ru-ner-67c579f1d1df81a78e71", "entities": [{"start": 0, "end": 8, "label": "PER"}]}
+{"id": "ru-ner-726032dc0d17425ff2be", "entities": [{"start": 8, "end": 67, "label": "ORG"}]}
+{"id": "ru-ner-5b8eb1d063224d87b7e6", "entities": [{"start": 42, "end": 49, "label": "LOC"}]}
+{"id": "ru-ner-a03b14391d880eb29b98", "entities": [{"start": 13, "end": 28, "label": "ORG"}]}
+{"id": "ru-ner-7f4d4be4e948f4224326", "entities": [{"start": 0, "end": 17, "label": "PER"}, {"start": 69, "end": 86, "label": "PER"}]}
+{"id": "ru-ner-0107c4830dea0478cf9b", "entities": [{"start": 2, "end": 17, "label": "LOC"}]}
+{"id": "ru-ner-f69447dff629540d0d5e", "entities": [{"start": 21, "end": 24, "label": "ORG"}, {"start": 31, "end": 42, "label": "PER"}, {"start": 68, "end": 79, "label": "PER"}]}
+{"id": "ru-ner-c016edd223e591eef719", "entities": [{"start": 7, "end": 24, "label": "ORG"}]}
+{"id": "ru-ner-0db3f4db2c48bcec0065", "entities": [{"start": 27, "end": 41, "label": "LOC"}, {"start": 44, "end": 50, "label": "LOC"}, {"start": 53, "end": 59, "label": "LOC"}, {"start": 62, "end": 70, "label": "LOC"}, {"start": 73, "end": 79, "label": "LOC"}, {"start": 82, "end": 89, "label": "LOC"}, {"start": 92, "end": 99, "label": "LOC"}]}
+{"id": "ru-ner-276481a71d9aac412060", "entities": [{"start": 0, "end": 10, "label": "ORG"}, {"start": 26, "end": 42, "label": "PER"}, {"start": 62, "end": 78, "label": "PER"}, {"start": 142, "end": 148, "label": "PER"}, {"start": 151, "end": 175, "label": "PER"}, {"start": 284, "end": 300, "label": "PER"}, {"start": 359, "end": 367, "label": "LOC"}, {"start": 379, "end": 394, "label": "PER"}, {"start": 408, "end": 412, "label": "PER"}, {"start": 442, "end": 458, "label": "PER"}]}
+{"id": "ru-ner-8cd27a3844d0967072d7", "entities": [{"start": 45, "end": 54, "label": "ORG"}]}
+{"id": "ru-ner-163cc48b8bc5ea8cf015", "entities": []}
+{"id": "ru-ner-40ed144b93e70978435d", "entities": []}
+{"id": "ru-ner-4261b80d4122b9ca131c", "entities": [{"start": 34, "end": 39, "label": "ORG"}]}
+{"id": "ru-ner-625d7b2c7ea0df995989", "entities": [{"start": 72, "end": 84, "label": "PER"}]}
+{"id": "ru-ner-6aeff20b0db9004e03bb", "entities": []}
+{"id": "ru-ner-d5ae67504b405e3da3ba", "entities": []}
+{"id": "ru-ner-24cbad6dcd65641d0cd5", "entities": [{"start": 2, "end": 6, "label": "ORG"}]}
+{"id": "ru-ner-fae30dbf922daecc6236", "entities": [{"start": 10, "end": 31, "label": "ORG"}]}
+{"id": "ru-ner-23be4a99198a7d629b9f", "entities": [{"start": 52, "end": 63, "label": "ORG"}]}
+{"id": "ru-ner-794a74b269f75d11cd4f", "entities": [{"start": 0, "end": 12, "label": "PER"}, {"start": 20, "end": 27, "label": "PER"}]}
+{"id": "ru-ner-f7ba01bac85e92edec91", "entities": [{"start": 74, "end": 81, "label": "LOC"}, {"start": 102, "end": 108, "label": "LOC"}]}
+{"id": "ru-ner-532d029be5525cea4ce6", "entities": [{"start": 0, "end": 58, "label": "ORG"}]}
+{"id": "ru-ner-d13986fee0cf52156cd2", "entities": []}
+{"id": "ru-ner-7576f4d6168a2bd60205", "entities": [{"start": 7, "end": 18, "label": "PER"}]}
+{"id": "ru-ner-817ccb4b2613f7cf061a", "entities": [{"start": 32, "end": 38, "label": "ORG"}]}
+{"id": "ru-ner-23bf10ef6a0284a9c68e", "entities": [{"start": 42, "end": 98, "label": "ORG"}]}
+{"id": "ru-ner-c72577bb4ad822cca193", "entities": [{"start": 14, "end": 25, "label": "PER"}]}
+{"id": "ru-ner-9c59dbcfe000b60be8e3", "entities": [{"start": 22, "end": 28, "label": "PER"}]}
+{"id": "ru-ner-f9bf8688d688c1e8f667", "entities": [{"start": 24, "end": 29, "label": "LOC"}]}
+{"id": "ru-ner-a147185548c41cc2f149", "entities": [{"start": 13, "end": 27, "label": "LOC"}]}
+{"id": "ru-ner-2a89abc297da22752704", "entities": [{"start": 43, "end": 58, "label": "PER"}, {"start": 104, "end": 112, "label": "PER"}]}
+{"id": "ru-ner-4c19f9fc3031f0f9816b", "entities": [{"start": 28, "end": 36, "label": "LOC"}]}
+{"id": "ru-ner-1150fa4acb382b9556e0", "entities": [{"start": 13, "end": 20, "label": "ORG"}, {"start": 46, "end": 75, "label": "ORG"}]}
+{"id": "ru-ner-25a281f4800cd26e86b7", "entities": [{"start": 89, "end": 100, "label": "LOC"}]}
+{"id": "ru-ner-f171b5934b9f9b76a076", "entities": [{"start": 86, "end": 90, "label": "LOC"}]}
+{"id": "ru-ner-d1bf44c9d344c4ca6e46", "entities": [{"start": 28, "end": 36, "label": "LOC"}, {"start": 53, "end": 89, "label": "ORG"}, {"start": 92, "end": 116, "label": "ORG"}, {"start": 140, "end": 150, "label": "ORG"}]}
+{"id": "ru-ner-4b87a9dbd581b4f93387", "entities": [{"start": 59, "end": 68, "label": "LOC"}]}
+{"id": "ru-ner-b7a6a6951f095dfd0800", "entities": [{"start": 0, "end": 6, "label": "PER"}, {"start": 44, "end": 57, "label": "LOC"}, {"start": 60, "end": 67, "label": "LOC"}]}
+{"id": "ru-ner-65ad191298be0a7fa86a", "entities": [{"start": 24, "end": 33, "label": "LOC"}]}
+{"id": "ru-ner-461e3c9e62bfab68b0f5", "entities": [{"start": 21, "end": 32, "label": "ORG"}]}
+{"id": "ru-ner-18c2990f76b29f5eec5c", "entities": [{"start": 56, "end": 70, "label": "PER"}]}
+{"id": "ru-ner-2081e62959b5518ce46c", "entities": [{"start": 48, "end": 91, "label": "ORG"}, {"start": 94, "end": 100, "label": "ORG"}, {"start": 103, "end": 109, "label": "LOC"}]}
+{"id": "ru-ner-70dd8a4a999d07e2874c", "entities": [{"start": 112, "end": 127, "label": "PER"}]}
+{"id": "ru-ner-eeb8fbe93a5ef844dca0", "entities": [{"start": 21, "end": 38, "label": "PER"}, {"start": 41, "end": 56, "label": "PER"}, {"start": 59, "end": 71, "label": "PER"}]}
+{"id": "ru-ner-9e6dfef003b32bcd2e98", "entities": [{"start": 91, "end": 108, "label": "PER"}, {"start": 110, "end": 125, "label": "PER"}, {"start": 128, "end": 146, "label": "PER"}]}
+{"id": "ru-ner-c4a94dcf21944db1b3a7", "entities": [{"start": 15, "end": 45, "label": "ORG"}, {"start": 56, "end": 71, "label": "PER"}]}
+{"id": "ru-ner-787a04e76edcbc00afa5", "entities": [{"start": 0, "end": 45, "label": "ORG"}, {"start": 46, "end": 52, "label": "ORG"}]}
+{"id": "ru-ner-91bb32bbe3e437dff9be", "entities": [{"start": 6, "end": 13, "label": "PER"}, {"start": 72, "end": 78, "label": "LOC"}]}
+{"id": "ru-ner-6decf813eab126fe9836", "entities": [{"start": 10, "end": 23, "label": "PER"}, {"start": 26, "end": 44, "label": "PER"}]}
+{"id": "ru-ner-e1fc7ee3ec3172431746", "entities": [{"start": 19, "end": 27, "label": "LOC"}]}
+{"id": "ru-ner-aa2ff7bd664910939b03", "entities": [{"start": 9, "end": 12, "label": "ORG"}, {"start": 23, "end": 27, "label": "LOC"}]}
+{"id": "ru-ner-3095731f9488edab9ade", "entities": [{"start": 21, "end": 28, "label": "LOC"}, {"start": 33, "end": 41, "label": "LOC"}, {"start": 44, "end": 51, "label": "LOC"}, {"start": 54, "end": 61, "label": "LOC"}, {"start": 64, "end": 71, "label": "LOC"}]}
+{"id": "ru-ner-aba72ffae889d4b2a7b6", "entities": [{"start": 40, "end": 47, "label": "ORG"}, {"start": 48, "end": 60, "label": "ORG"}]}
+{"id": "ru-ner-d11b3a510db0495ee8bb", "entities": [{"start": 10, "end": 50, "label": "ORG"}]}
+{"id": "ru-ner-90e4c7df3562f6705958", "entities": []}
+{"id": "ru-ner-bb465a3b10ca4ae83992", "entities": [{"start": 20, "end": 42, "label": "ORG"}, {"start": 68, "end": 94, "label": "ORG"}]}
+{"id": "ru-ner-08ae3819be75e1d1f6d3", "entities": [{"start": 29, "end": 34, "label": "LOC"}, {"start": 51, "end": 56, "label": "LOC"}]}
+{"id": "ru-ner-cf0c9be488389f8018a9", "entities": []}
+{"id": "ru-ner-a16da9979a9c5aa50662", "entities": [{"start": 39, "end": 45, "label": "LOC"}, {"start": 48, "end": 55, "label": "LOC"}, {"start": 95, "end": 102, "label": "LOC"}, {"start": 108, "end": 116, "label": "LOC"}]}
+{"id": "ru-ner-cb9fb6b89b4b89ac3b1a", "entities": []}
+{"id": "ru-ner-eb85e73c2542e8561297", "entities": [{"start": 31, "end": 46, "label": "PER"}]}
+{"id": "ru-ner-223807d9b99ee37598d6", "entities": [{"start": 0, "end": 7, "label": "LOC"}, {"start": 10, "end": 20, "label": "LOC"}, {"start": 23, "end": 29, "label": "LOC"}, {"start": 32, "end": 39, "label": "LOC"}, {"start": 42, "end": 48, "label": "LOC"}, {"start": 51, "end": 59, "label": "LOC"}, {"start": 62, "end": 71, "label": "LOC"}]}
+{"id": "ru-ner-b7fc22f9fdca80b4f74e", "entities": [{"start": 48, "end": 56, "label": "LOC"}]}
+{"id": "ru-ner-844adb5709da2d068b15", "entities": [{"start": 46, "end": 58, "label": "ORG"}]}
+{"id": "ru-ner-9a97e5fa02d9017212dd", "entities": [{"start": 27, "end": 38, "label": "PER"}]}
+{"id": "ru-ner-2a194b254cf69caacacc", "entities": [{"start": 30, "end": 38, "label": "LOC"}]}
+{"id": "ru-ner-db220a00ed4f0f31bf46", "entities": [{"start": 22, "end": 33, "label": "PER"}]}
+{"id": "ru-ner-c2fd0c142ebddce53d7d", "entities": [{"start": 0, "end": 53, "label": "ORG"}]}
+{"id": "ru-ner-7bf9db2c7edaa6df9d01", "entities": [{"start": 101, "end": 109, "label": "ORG"}]}
+{"id": "ru-ner-f1d2a4ebbb0045b9b3e1", "entities": [{"start": 86, "end": 92, "label": "ORG"}]}
+{"id": "ru-ner-4ba5730737379ac2d5ab", "entities": [{"start": 59, "end": 87, "label": "LOC"}]}
+{"id": "ru-ner-f851b2d544c90af730eb", "entities": [{"start": 67, "end": 70, "label": "ORG"}]}
+{"id": "ru-ner-f596fc5e2b244ee6bccf", "entities": []}
+{"id": "ru-ner-e8b6a486b04433ed8c91", "entities": []}
+{"id": "ru-ner-ee7d00fd465f2c041eb3", "entities": [{"start": 32, "end": 49, "label": "ORG"}, {"start": 50, "end": 57, "label": "LOC"}]}
+{"id": "ru-ner-47d07b60b4be28f2d927", "entities": [{"start": 13, "end": 19, "label": "ORG"}, {"start": 50, "end": 56, "label": "ORG"}]}
+{"id": "ru-ner-878fa077b48ecea756c0", "entities": [{"start": 31, "end": 44, "label": "LOC"}]}
+{"id": "ru-ner-97351f805dd9c29d7562", "entities": [{"start": 18, "end": 23, "label": "LOC"}, {"start": 26, "end": 29, "label": "LOC"}, {"start": 32, "end": 36, "label": "LOC"}, {"start": 39, "end": 44, "label": "LOC"}, {"start": 47, "end": 54, "label": "LOC"}]}
+{"id": "ru-ner-1cd6992010de8abf8acc", "entities": [{"start": 13, "end": 20, "label": "LOC"}]}
+{"id": "ru-ner-5f61c19552f928558302", "entities": []}
+{"id": "ru-ner-b82e27ef64788317fca1", "entities": []}
+{"id": "ru-ner-ea9da43e1af10bda5184", "entities": [{"start": 71, "end": 92, "label": "ORG"}]}
+{"id": "ru-ner-4179028204ad63fec858", "entities": []}
+{"id": "ru-ner-131a7ef1d9e3f737b7a2", "entities": [{"start": 23, "end": 37, "label": "PER"}, {"start": 40, "end": 53, "label": "PER"}]}
+{"id": "ru-ner-97a946ccb4e0558a177d", "entities": [{"start": 27, "end": 37, "label": "PER"}]}
+{"id": "ru-ner-c638bb950f182293acce", "entities": [{"start": 17, "end": 24, "label": "ORG"}]}
+{"id": "ru-ner-dcd222b2504b8ae89c29", "entities": [{"start": 20, "end": 25, "label": "LOC"}, {"start": 136, "end": 140, "label": "LOC"}]}
+{"id": "ru-ner-f0749b004c8effda6a53", "entities": [{"start": 14, "end": 30, "label": "LOC"}, {"start": 31, "end": 52, "label": "LOC"}, {"start": 63, "end": 68, "label": "LOC"}]}
+{"id": "ru-ner-8914c117700ff0a395a5", "entities": [{"start": 35, "end": 74, "label": "ORG"}, {"start": 84, "end": 121, "label": "ORG"}]}
+{"id": "ru-ner-4f237dafcedad6e37c20", "entities": []}
+{"id": "ru-ner-5811f4e13b8edf896c82", "entities": [{"start": 0, "end": 4, "label": "PER"}, {"start": 76, "end": 91, "label": "PER"}, {"start": 94, "end": 106, "label": "PER"}]}
+{"id": "ru-ner-454dfc75029a89e8c909", "entities": [{"start": 22, "end": 32, "label": "PER"}]}
+{"id": "ru-ner-2deda8028fdc3c0aa34b", "entities": [{"start": 7, "end": 15, "label": "PER"}, {"start": 44, "end": 53, "label": "LOC"}, {"start": 55, "end": 62, "label": "LOC"}, {"start": 64, "end": 72, "label": "LOC"}]}
+{"id": "ru-ner-da9a5709212034210e17", "entities": [{"start": 51, "end": 63, "label": "PER"}, {"start": 95, "end": 99, "label": "PER"}, {"start": 142, "end": 157, "label": "PER"}, {"start": 160, "end": 175, "label": "PER"}]}
+{"id": "ru-ner-f44846c0359df9a8c082", "entities": [{"start": 17, "end": 46, "label": "ORG"}]}
+{"id": "ru-ner-e945d923a1466054d8fb", "entities": [{"start": 65, "end": 85, "label": "ORG"}]}
+{"id": "ru-ner-6fab2590adf94fab8399", "entities": [{"start": 27, "end": 45, "label": "ORG"}]}
+{"id": "ru-ner-6ef7f8e2111afc533935", "entities": [{"start": 34, "end": 45, "label": "ORG"}]}
+{"id": "ru-ner-11378fe95696002684ce", "entities": [{"start": 85, "end": 86, "label": "ORG"}]}
+{"id": "ru-ner-dcabb867419c3b24feee", "entities": [{"start": 24, "end": 31, "label": "LOC"}]}
+{"id": "ru-ner-79555386bced9128b5e3", "entities": []}
+{"id": "ru-ner-807ffb08586764b07597", "entities": [{"start": 67, "end": 80, "label": "ORG"}]}
+{"id": "ru-ner-131957b82d8b0d32bf94", "entities": [{"start": 23, "end": 48, "label": "PER"}]}
+{"id": "ru-ner-445ed287f4e491a2dbe7", "entities": [{"start": 96, "end": 113, "label": "PER"}]}
+{"id": "ru-ner-8639576930e0a637c5ba", "entities": [{"start": 138, "end": 156, "label": "LOC"}, {"start": 159, "end": 168, "label": "LOC"}, {"start": 174, "end": 194, "label": "LOC"}, {"start": 197, "end": 202, "label": "LOC"}, {"start": 205, "end": 217, "label": "LOC"}, {"start": 231, "end": 250, "label": "LOC"}, {"start": 255, "end": 263, "label": "LOC"}]}
+{"id": "ru-ner-4a57522d5ce5a5a57af3", "entities": [{"start": 59, "end": 72, "label": "PER"}, {"start": 75, "end": 95, "label": "PER"}, {"start": 98, "end": 114, "label": "PER"}]}
+{"id": "ru-ner-2c258c018fcaad0ff6cc", "entities": [{"start": 41, "end": 55, "label": "LOC"}]}

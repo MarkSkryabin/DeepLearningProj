@@ -1,0 +1,13 @@
+Русскоязычный датасет для ДЗ по распознаванию именованных сущностей.
+
+Выборка собрана из WikiANN (русский раздел), MultiNERD (русские записи) и NEREL.
+Сущности приведены к плоской разметке IOB2 с типами PER, ORG и LOC.
+Исходные разбиения сохранены. Обучающая часть разделена на размеченную часть и пул.
+
+Исходные наборы данных:
+WikiANN — https://huggingface.co/datasets/unimelb-nlp/wikiann
+MultiNERD — https://huggingface.co/datasets/Babelscape/multinerd
+NEREL — https://github.com/nerel-ds/NEREL
+
+Идентификаторы совпадают с исходной сборкой учебного датасета NER_RU_HW_v1.
+Границы заданы в символах Python, правая граница не входит в интервал.
